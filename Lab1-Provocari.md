@@ -48,35 +48,7 @@ Accesați o adresă care nu există și observați pagina afișată.
 
 ---
 
-## 2. Descoperiți ce apare cel mai des în jurnal
-
-Folosiți jurnalul Nginx:
-
-```bash
-/var/log/nginx/access.log
-```
-
-Încercați:
-
-```bash
-sudo sed -nE 's/^[^"]*"[^"]*" ([0-9]{3}) .*/\1/p' /var/log/nginx/access.log | sort | uniq -c
-```
-
-Comanda numără codurile de răspuns întâlnite în jurnal.
-
-Apoi încercați:
-
-```bash
-sudo sed -nE 's/^[^"]*"[A-Z]+ ([^ ]+) .*/\1/p' /var/log/nginx/access.log | sort | uniq -c
-```
-
-Aceasta numără resursele solicitate.
-
-**Provocare:** folosiți un AI pentru a vă explica pe rând ce fac `sed`, `sort`, `uniq` și caracterul `|`. Apoi verificați explicația folosind rezultatul obținut în terminal.
-
----
-
-## 3. Nginx în fața unui alt server
+## 2. Nginx în fața unui alt server
 
 În pagina bonus ați rulat două servere web pe porturi diferite.
 
