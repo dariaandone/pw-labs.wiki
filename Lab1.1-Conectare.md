@@ -135,4 +135,4 @@ SSH folosește implicit portul `22`. În laborator, mai multe containere ruleaz�
 
 </details>
 
-**Pasul următor:** [2. Terminal](Lab1-2-Terminal)
+**Pasul următor:** [2. Terminal](Lab1.2-Terminal)

@@ -106,4 +106,4 @@ Browser → Laptop → Docker → Container → Nginx
 
 Browserul este clientul, iar Nginx este serverul web care răspunde cererii.
 
-**Pasul următor:** [4. Cerere și răspuns](Lab1-4-Cerere-si-raspuns)
+**Pasul următor:** [4. Cerere și răspuns](Lab1.4-Cerere-si-raspuns)

@@ -137,4 +137,4 @@ O linie din `access.log` poate arăta astfel:
 * Ce adresă apare în jurnal pentru cererile făcute cu `curl localhost`?
 * Ce adresă apare pentru cererile făcute din browser?
 
-**Pasul următor:** [5. Pagina dumneavoastră](Lab1-5-Pagina-ta)
+**Pasul următor:** [5. Pagina dumneavoastră](Lab1.5-Pagina-ta)

@@ -10,17 +10,17 @@ La sfârșitul laboratorului veți avea propriul server web, instalat și config
 
 1. [Mediul de lucru](Lab1-0-Mediul-de-lucru) — containerul și mediul de laborator
 
-2. [Conectarea](Lab1-1-Conectare) — SSH și VS Code
+2. [Conectarea](Lab1.1-Conectare) — SSH și VS Code
 
-3. [Primii pași în terminal](Lab1-2-Terminal) — comenzile Linux de bază
+3. [Primii pași în terminal](Lab1.2-Terminal) — comenzile Linux de bază
 
-4. [Instalarea și pornirea Nginx](Lab1-3-Instalare-Nginx) — instalarea și verificarea serverului web
+4. [Instalarea și pornirea Nginx](Lab1.3-Instalare-Nginx) — instalarea și verificarea serverului web
 
-5. [Cerere și răspuns](Lab1-4-Cerere-si-raspuns) — HTTP și jurnalele Nginx
+5. [Cerere și răspuns](Lab1.4-Cerere-si-raspuns) — HTTP și jurnalele Nginx
 
-6. [Propria pagină](Lab1-5-Pagina-ta) — publicarea unei pagini HTML
+6. [Propria pagină](Lab1.5-Pagina-ta) — publicarea unei pagini HTML
 
-7. [Propriul server web: al doilea site](Lab1-6-Al-doilea-site) — configurarea unui al doilea site
+7. [Propriul server web: al doilea site](Lab1.6-Al-doilea-site) — configurarea unui al doilea site
 
 ### Opțional
 

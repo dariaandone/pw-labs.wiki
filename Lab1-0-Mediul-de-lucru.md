@@ -67,4 +67,4 @@ De exemplu, pentru repornirea Nginx:
 sudo service nginx restart
 ```
 
-**Pasul următor:** [1. Conectare](Lab1-1-Conectare)
+**Pasul următor:** [1. Conectare](Lab1.1-Conectare)
