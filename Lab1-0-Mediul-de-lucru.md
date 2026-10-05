@@ -39,6 +39,19 @@ Fiecare container are asociat un **port diferit pe laptop**. Docker redirecțion
 
 Astfel, mai multe servere Nginx pot rula în paralel fără să folosească același port pe laptop.
 
+## Porturile voastre
+
+La laborator veți primi câte un port pe laptop pentru fiecare serviciu de care aveți nevoie. Docker redirecționează doar aceste porturi:
+
+| Port primit   | Port în container | La ce folosește                  | Unde apare           |
+| ------------- | ----------------- | -------------------------------- | -------------------- |
+| `PORT_SSH`    | `22`              | Conectarea prin SSH              | Lab 1.1              |
+| `PORT_SITE`   | `80`              | Site-ul principal, prin HTTP     | Lab 1.3 și următoare |
+| `PORT_SITE2`  | `3000`            | Al doilea site                   | Lab 1.6              |
+| `PORT_HTTPS`  | `443`             | Site-ul prin HTTPS               | Lab 3.3 și următoare |
+
+Orice alt port din container (de exemplu `8080`) răspunde doar din interiorul containerului, nu și din browserul vostru.
+
 ## Particularități ale containerului
 
 Majoritatea comenzilor Linux pe care le veți folosi funcționează normal:

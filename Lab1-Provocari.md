@@ -1,11 +1,11 @@
-# Provocări opționale
+# Laborator 1: Provocări opționale
 
 > [!TIP]
-> Aceste exerciții sunt opționale. Dacă ați terminat laboratorul principal, alegeți una sau mai multe provocări.
+> Aceste exerciții sunt opționale. Dacă ați terminat laboratorul principal, încercați provocarea de mai jos.
 >
 > Verificați întotdeauna rezultatul în terminal sau în browser. Puteți folosi un AI pentru explicații și indicii, dar verificați comenzile înainte de a le executa.
 
-## 1. Creați propria pagină 404
+## Creați propria pagină 404
 
 Până acum ați văzut că Nginx returnează codul `404` atunci când o resursă nu există.
 
@@ -46,51 +46,6 @@ Accesați o adresă care nu există și observați pagina afișată.
 
 **Întrebare:** ce cod HTTP primește browserul?
 
----
+**Înapoi la:** [Pagina principală](Home)
 
-## 2. Nginx în fața unui alt server
-
-În pagina bonus ați rulat două servere web pe porturi diferite.
-
-Acum încercați să faceți Nginx să trimită cererile către un alt server.
-
-Folosiți serverul Apache din pagina bonus, care ascultă pe portul 8080. Verificați că răspunde:
-
-```bash
-curl -I localhost:8080
-```
-
-În configurația site-ului implicit, adăugați:
-
-```nginx
-location /app/ {
-    proxy_pass http://127.0.0.1:8080/;
-}
-```
-
-Testați configurația:
-
-```bash
-sudo nginx -t
-```
-
-Dacă testul este reușit:
-
-```bash
-sudo service nginx reload
-```
-
-Accesați:
-
-```text
-http://IP:PORT_SITE/app/
-```
-
-Observați că browserul comunică cu **Nginx**, iar Nginx transmite cererea către serverul Apache care rulează pe portul `8080`.
-
-**Întrebare:** cine primește direct cererea browserului și cine răspunde efectiv cu pagina?
-
-> [!NOTE]
-> Conceptul de reverse proxy va fi explicat în detaliu în laboratoarele următoare. Aici este suficient să observați cum funcționează.
-
-**Înapoi la:** [Bonus: Apache](Lab1-Bonus-Apache)
+**Laboratorul următor:** [Laborator 2: Apache lângă Nginx](Lab2.1-Apache)

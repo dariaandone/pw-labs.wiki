@@ -24,10 +24,59 @@ La sfârșitul laboratorului veți avea propriul server web, instalat și config
 
 ### Opțional
 
-8. [Bonus: Apache](Lab1-Bonus-Apache) — rularea unui al doilea server web
+* [Provocări opționale](Lab1-Provocari) — pagina 404 proprie
 
-9. [Provocări opționale](Lab1-Provocari) — exerciții suplimentare
+## Laborator 2: Mai multe servere, un singur punct de intrare
+
+La sfârșitul laboratorului, Nginx va primi toate cererile și le va împărți între mai multe site-uri și mai multe servere, așa cum funcționează multe site-uri reale.
+
+### Pașii laboratorului
+
+1. [Apache lângă Nginx](Lab2.1-Apache) — al doilea server web, pe alt port
+
+2. [Reverse proxy](Lab2.2-Reverse-proxy) — Nginx transmite cererile către Apache
+
+3. [Mai multe site-uri pe același port](Lab2.3-Virtual-hosts) — antetul `Host` și virtual hosts
+
+4. [Load balancing](Lab2.4-Load-balancing) — împărțirea cererilor între servere
+
+### Opțional
+
+* [Provocări opționale](Lab2-Provocari) — ponderi, redirecționări, securitate
+
+## Laborator 3: Securitate
+
+La sfârșitul laboratorului veți ști de ce un server refuză accesul, cum se protejează o zonă cu parolă și de ce parola are nevoie de HTTPS ca să fie cu adevărat protejată.
+
+### Pașii laboratorului
+
+1. [Permisiuni și 403](Lab3.1-Permisiuni) — cine are voie să citească fișierele și listarea folderelor
+
+2. [Autentificare Basic](Lab3.2-Autentificare) — utilizator, parolă și codul `401`
+
+3. [HTTPS](Lab3.3-HTTPS) — certificate și interceptarea traficului
+
+4. [Limitarea cererilor](Lab3.4-Limitarea-cererilor) — protecție împotriva cererilor în rafală
+
+### Opțional
+
+* [Provocări opționale](Lab3-Provocari) — redirecționare spre HTTPS, acces după adresă, fișiere ascunse
+
+## Laborator 4: Performanță și proiect final
+
+La sfârșitul laboratorului veți configura singuri un site complet și veți ști ce urmează după un server static.
+
+### Pașii laboratorului
+
+1. [Cache și compresie](Lab4.1-Cache-si-compresie) — `304`, `Cache-Control` și gzip
+
+2. [Analiza jurnalelor](Lab4.2-Analiza-jurnalelor) — o zi din viața unui site, în mii de linii
+
+3. [Proiect: site de producție](Lab4.3-Proiect) — totul, de la zero, cu verificare automată
+
+4. [Ce nu poate face un server static](Lab4.4-Limitele-serverului-static) — formulare și pasul spre programare
 
 ## Resurse
 
 * [Comenzi](Comenzi) — lista comenzilor folosite în laborator
+* [Probleme frecvente](Probleme-frecvente) — erorile întâlnite des și rezolvarea lor
