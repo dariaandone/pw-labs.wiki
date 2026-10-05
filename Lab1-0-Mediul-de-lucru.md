@@ -8,6 +8,14 @@ Serverul rulează într-un **container Docker**, găzduit pe laptopul laboratoru
 
 > **Important:** Pentru exercițiile din laborator, containerul se comportă în mare parte ca un server Linux obișnuit.
 
+## Înainte să începeți
+
+Nu căutați încă răspunsurile. Notați ce credeți și reveniți la ele la finalul laboratorului:
+
+1. Unde rulează serverul web: pe calculatorul vostru, pe laptopul laboratorului sau în altă parte?
+2. Browserul vostru vorbește direct cu serverul web sau trece printr-un intermediar?
+3. Ce credeți că este un „port”?
+
 ## Container sau mașină virtuală?
 
 Un **container** oferă un mediu izolat pentru aplicații și servicii, dar folosește nucleul sistemului de operare al gazdei.
@@ -38,19 +46,6 @@ flowchart LR
 Fiecare container are asociat un **port diferit pe laptop**. Docker redirecționează cererile primite pe acel port către **portul 80 din container**, unde ascultă serverul Nginx.
 
 Astfel, mai multe servere Nginx pot rula în paralel fără să folosească același port pe laptop.
-
-## Porturile voastre
-
-La laborator veți primi câte un port pe laptop pentru fiecare serviciu de care aveți nevoie. Docker redirecționează doar aceste porturi:
-
-| Port primit   | Port în container | La ce folosește                  | Unde apare           |
-| ------------- | ----------------- | -------------------------------- | -------------------- |
-| `PORT_SSH`    | `22`              | Conectarea prin SSH              | Lab 1.1              |
-| `PORT_SITE`   | `80`              | Site-ul principal, prin HTTP     | Lab 1.3 și următoare |
-| `PORT_SITE2`  | `3000`            | Al doilea site                   | Lab 1.6              |
-| `PORT_HTTPS`  | `443`             | Site-ul prin HTTPS               | Lab 3.3 și următoare |
-
-Orice alt port din container (de exemplu `8080`) răspunde doar din interiorul containerului, nu și din browserul vostru.
 
 ## Particularități ale containerului
 

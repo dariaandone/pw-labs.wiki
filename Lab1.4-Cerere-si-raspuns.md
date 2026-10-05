@@ -6,19 +6,43 @@ Când un client, cum ar fi un browser, solicită o pagină, trimite o **cerere H
 
 În această secțiune veți observa aceste cereri și răspunsuri direct în terminal.
 
+## Toată conversația
+
+Până acum ați văzut doar răspunsul serverului. Cu opțiunea `-v` (verbose), `curl` arată toată conversația:
+
+```bash
+curl -v localhost
+```
+
+| Liniile care încep cu | Ce reprezintă                                 |
+| --------------------- | --------------------------------------------- |
+| `*`                   | Informații de la `curl`: conexiune, adresă, port |
+| `>`                   | Cererea trimisă de `curl` către server        |
+| `<`                   | Antetele răspunsului primit de la server      |
+| fără prefix           | Conținutul răspunsului (pagina)              |
+
+Identificați în rezultat:
+
+* la ce adresă și pe ce port s-a conectat `curl`;
+* metoda și adresa cerută (`GET /`);
+* codul de răspuns;
+* programul care a răspuns (antetul `Server`).
+
+`curl -v` va fi instrumentul vostru principal de depanare în toate laboratoarele.
+
 ## Antetele răspunsului
 
 ### 1. Cereți doar antetele
 
 Executați:
 
-```bash id="q3x7br"
+```bash
 curl -I localhost
 ```
 
 Veți vedea un răspuns asemănător cu:
 
-```text id="8hr2d9"
+```text
 HTTP/1.1 200 OK
 Server: nginx
 Content-Type: text/html
@@ -30,15 +54,17 @@ Content-Type: text/html
 
 ### 2. Cereți o pagină care nu există
 
+**Predicție:** ce cod de răspuns veți primi? Va mai apărea linia `Server: nginx`?
+
 Executați:
 
-```bash id="f0f0tp"
+```bash
 curl -I http://localhost/nu-exista
 ```
 
 De această dată veți primi:
 
-```text id="c8z3uh"
+```text
 HTTP/1.1 404 Not Found
 ```
 
@@ -60,7 +86,7 @@ Nu este necesar să memorați toate codurile HTTP. În acest laborator sunt impo
 
 Nginx înregistrează cererile primite în:
 
-```text id="wy3m9g"
+```text
 /var/log/nginx/access.log
 ```
 
@@ -68,7 +94,7 @@ Nginx înregistrează cererile primite în:
 
 Executați:
 
-```bash id="i8j40f"
+```bash
 sudo tail -f /var/log/nginx/access.log
 ```
 
@@ -80,7 +106,7 @@ Terminalul va rămâne deschis și va afișa noile cereri pe măsură ce acestea
 
 În browser, accesați:
 
-```text id="st9dwr"
+```text
 http://IP:PORT_SITE
 ```
 
@@ -88,7 +114,7 @@ Reîmprospătați pagina de câteva ori folosind **F5**.
 
 Apoi accesați:
 
-```text id="ys8wz1"
+```text
 http://IP:PORT_SITE/nu-exista
 ```
 
@@ -106,7 +132,7 @@ pentru a opri comanda `tail -f`.
 
 O linie din `access.log` poate arăta astfel:
 
-```text id="8ctnrv"
+```text
 172.17.0.1 - - [03/Oct/2026:10:15:32 +0000] "GET / HTTP/1.1" 200 615 "-" "Mozilla/5.0 ..."
 ```
 
@@ -130,6 +156,8 @@ O linie din `access.log` poate arăta astfel:
 > Adresa IP afișată în jurnal pentru cererile din browser poate fi o adresă internă Docker, de exemplu `172.x.x.x`. Cererea trece prin Docker înainte să ajungă la Nginx.
 
 ## Întrebări
+
+* Comparați `curl localhost`, `curl -I localhost` și `curl -v localhost`. Ce informație vedeți cu fiecare și ce lipsește?
 
 * Ce cod de răspuns ați primit pentru pagina principală?
 * Ce cod de răspuns ați primit pentru `/nu-exista`?

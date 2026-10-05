@@ -16,13 +16,13 @@ Un client vrea un site de prezentare personală, la adresa `portofoliu.local`. I
 | 1   | Fișierele site-ului sunt în `/var/www/portofoliu`                                   | Lab 1.6                 |
 | 2   | Site-ul răspunde la numele `portofoliu.local`, nu pe un port separat                | Lab 2.3                 |
 | 3   | Site-ul funcționează prin HTTPS                                                     | Lab 3.3                 |
-| 4   | Cine accesează site-ul prin HTTP este trimis automat spre HTTPS                     | Lab 3, provocarea 1     |
+| 4   | Cine accesează site-ul prin HTTP este trimis automat spre HTTPS                     | Lab 3, provocarea 2     |
 | 5   | Există o pagină `index.html` și o pagină `despre.html`                              | Lab 1.5                 |
 | 6   | Paginile care nu există afișează o pagină 404 proprie                               | Lab 1, provocări        |
-| 7   | Adresa veche `/vechi.html` trimite permanent spre `/despre.html`                    | Lab 2, provocarea 2     |
+| 7   | Adresa veche `/vechi.html` trimite permanent spre `/despre.html`                    | Lab 2, provocarea 3     |
 | 8   | Zona `/admin/` este protejată cu utilizator și parolă                               | Lab 3.2                 |
 | 9   | Fișierele din `/stil/` sunt păstrate de browser o oră și sunt comprimate            | Lab 4.1                 |
-| 10  | Fișierele ascunse (care încep cu punct) nu pot fi descărcate                        | Lab 3, provocarea 3     |
+| 10  | Fișierele ascunse (care încep cu punct) nu pot fi descărcate                        | Lab 3, provocarea 4     |
 | 11  | Site-ul are propriul jurnal: `/var/log/nginx/portofoliu.access.log`                 | nou, vezi indiciul      |
 
 Puneți toată configurația într-un singur fișier: `/etc/nginx/sites-available/portofoliu`.
@@ -53,7 +53,7 @@ Din browser, puteți folosi fișierul `hosts` ca în [Lab 2.3](Lab2.3-Virtual-ho
 
 ## Indicii
 
-Încercați întâi fără ele.
+Încercați întâi fără ele. Pentru proiect nu există soluție completă publicată.
 
 <details>
 <summary>Cerința 4: redirecționarea spre HTTPS</summary>
@@ -122,9 +122,33 @@ Rulați-l oricât de des doriți. Când toate liniile sunt `OK`, arătați rezul
 > [!NOTE]
 > Scriptul nu poate verifica totul. De exemplu, nu știe parola voastră. Cadrul didactic poate cere să vedeți fișierul de configurare și să explicați fiecare bloc.
 
-## Întrebări
+## Demonstrația
 
-1. Ce cerință v-a dat cele mai multe probleme? Ce eroare ați primit și cum ați găsit cauza?
-2. Fișierul vostru de configurare are acum câteva zeci de linii. Explicați, pe rând, rolul fiecărui bloc `location`.
+Un site care trece toate verificările nu înseamnă automat că știți de ce funcționează. La evaluare, cadrul didactic va alege câteva cerințe și vă va cere, pentru fiecare:
+
+1. să o demonstrați cu o comandă `curl`, citind din rezultat linia care dovedește cerința;
+2. să arătați partea de configurație care o realizează;
+3. să explicați ce s-ar întâmpla dacă ați șterge acea parte.
+
+Pregătiți-vă: pentru fiecare cerință, notați comanda de demonstrare și linia din rezultat pe care o arătați.
+
+## Proba de depanare
+
+Lucrați în perechi. Fiecare strică, în secret, **un singur lucru** în site-ul colegului (o permisiune, o directivă, o legătură din `sites-enabled`, un serviciu oprit). Apoi schimbați rolurile:
+
+* rulați `verifica.sh` și observați simptomul;
+* formulați o ipoteză;
+* investigați cu instrumentele cunoscute (vedeți [Cum depanezi un server web](Depanare));
+* reparați și rulați din nou scriptul.
+
+Notați: simptomul, ipoteza, comenzile folosite, cauza, reparația.
+
+## Evaluare
+
+| Criteriu                                              | Pondere |
+| ----------------------------------------------------- | ------: |
+| Funcționalitate (`verifica.sh`)                       | 40%     |
+| Demonstrație și explicație                            | 40%     |
+| Proba de depanare                                     | 20%     |
 
 **Pasul următor:** [4. Ce nu poate face un server static](Lab4.4-Limitele-serverului-static)

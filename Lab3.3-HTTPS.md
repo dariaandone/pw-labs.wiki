@@ -1,54 +1,45 @@
 # 3. HTTPS
 
-**Obiectiv:** vedeți parola trimisă prin HTTP interceptată pe drum, apoi configurați HTTPS și verificați că aceeași cerere nu mai poate fi citită.
+**Obiectiv:** demonstrați că o parolă trimisă prin HTTP poate fi citită pe drum, configurați HTTPS și demonstrați că aceeași cerere nu mai poate fi citită.
 
-**HTTPS** este HTTP trimis printr-o conexiune criptată. Cererile și răspunsurile sunt aceleași, dar pe drum nu le mai poate citi nimeni în afară de client și server.
+Pentru această pagină folosiți un port nou, primit la laborator: `PORT_HTTPS`. Docker îl redirecționează către portul **443** din container, portul standard pentru HTTPS.
 
-Pentru acest pas veți folosi un port nou, primit la laborator: `PORT_HTTPS`. Docker îl redirecționează către portul **443** din container, portul standard pentru HTTPS.
+## Problema
 
-## 1. Interceptați o cerere HTTP
+În pagina anterioară ați văzut că parola călătorește în antetul `Authorization`, doar codificată. Acum o veți vedea interceptată.
 
-`tcpdump` este un program care afișează tot ce trece printr-o interfață de rețea. Instalați-l:
+`tcpdump` afișează pachetele care trec printr-o interfață de rețea:
 
 ```bash
 sudo apt install -y tcpdump
 ```
 
-Aveți nevoie de **două terminale** conectate la container.
+> [!NOTE]
+> Vom asculta pe interfața `lo` (loopback), prin care trec cererile trimise la `localhost` din container. Experimentul arată diferența dintre HTTP și HTTPS în condiții controlate. Nu înseamnă că oricine poate capta orice trafic din orice rețea, dar oricine se află pe drumul datelor (rețeaua Wi-Fi, un router) le poate vedea la fel.
 
-În primul terminal, porniți captura:
+## Experiment: HTTP
+
+Aveți nevoie de două terminale. În primul:
 
 ```bash
 sudo tcpdump -i lo -A 'tcp port 80'
 ```
 
-| Opțiune        | Ce face                                                           |
-| -------------- | ----------------------------------------------------------------- |
-| `-i lo`        | Ascultă pe interfața locală, cea folosită de cererile `localhost` |
-| `-A`           | Afișează conținutul pachetelor ca text                            |
-| `tcp port 80`  | Doar traficul pe portul 80                                        |
+`-i lo` alege interfața, `-A` afișează conținutul ca text, iar `tcp port 80` păstrează doar traficul pe portul 80.
 
-În al doilea terminal, trimiteți cererea cu parolă:
+**Predicție:** ce veți vedea în captură când trimiteți cererea cu parolă?
+
+În al doilea terminal:
 
 ```bash
 curl -u admin:PAROLA localhost/admin/
 ```
 
-În primul terminal căutați linia:
+Căutați în captură cererea și antetul `Authorization`. Opriți captura cu **Ctrl + C**.
 
-```text
-Authorization: Basic YWRtaW46cGFyb2xhMTIz
-```
+## Instrumentele HTTPS
 
-Așa vede cererea oricine se află pe drumul dintre client și server. Din pasul anterior știți că acest text se decodifică imediat.
-
-Opriți captura cu **Ctrl + C**.
-
-## 2. Creați un certificat
-
-HTTPS are nevoie de un **certificat**: un fișier care conține cheia publică a serverului și identitatea lui (numele site-ului).
-
-Pe internet, certificatele sunt emise de **autorități de certificare**, organizații în care browserele au încredere. În laborator vom crea un certificat **auto-semnat**: serverul își garantează singur identitatea.
+HTTPS are nevoie de un **certificat**: un fișier cu cheia publică a serverului și numele site-ului. Pe internet, certificatele sunt emise de **autorități de certificare**, în care browserele au încredere. În laborator creați un certificat **auto-semnat**: serverul își garantează singur identitatea.
 
 ```bash
 sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
@@ -57,134 +48,93 @@ sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
   -subj "/CN=$(hostname)"
 ```
 
-Comanda creează două fișiere:
-
-| Fișier           | Ce conține                                         | Cine îl vede             |
-| ---------------- | -------------------------------------------------- | ------------------------ |
-| `laborator.crt`  | Certificatul, cu cheia publică                     | Oricine se conectează    |
-| `laborator.key`  | Cheia privată                                      | Doar serverul            |
+| Fișier          | Ce conține                       | Cine îl vede          |
+| --------------- | -------------------------------- | --------------------- |
+| `laborator.crt` | Certificatul, cu cheia publică   | Oricine se conectează |
+| `laborator.key` | Cheia privată                    | Doar serverul         |
 
 > [!WARNING]
 > Cheia privată nu se trimite nimănui și nu se pune niciodată în folderul site-ului. Cine o are se poate da drept serverul vostru.
 
-Priviți certificatul:
+Directivele Nginx pentru HTTPS:
+
+| Directivă                          | Rol                                    |
+| ---------------------------------- | -------------------------------------- |
+| `listen 443 ssl;`                  | Ascultă pe 443 și folosește criptarea  |
+| `ssl_certificate CALE;`            | Certificatul                           |
+| `ssl_certificate_key CALE;`        | Cheia privată                          |
+
+## Rezolvare
+
+Creați un fișier nou, `/etc/nginx/sites-available/https`, cu un bloc `server` care:
+
+* ascultă pe 443 cu criptare;
+* servește aceleași fișiere ca site-ul implicit (`/var/www/html`);
+* protejează `/admin/` cu aceeași parolă ca în pagina anterioară.
+
+Activați, testați, aplicați.
+
+Blocați? Vedeți [indiciile pentru 3.3](Indicii-Lab3#lab-33).
+
+## Verificare
+
+**Predicție:** `curl` va accepta certificatul?
 
 ```bash
-openssl x509 -in /etc/ssl/certs/laborator.crt -noout -subject -issuer -dates
+curl -v https://localhost
 ```
 
-`subject` (pentru cine este) și `issuer` (cine l-a emis) sunt identice. Asta înseamnă „auto-semnat”.
-
-## 3. Configurați site-ul HTTPS
-
-Creați un fișier nou:
-
-```bash
-sudo nano /etc/nginx/sites-available/https
-```
-
-Introduceți:
-
-```nginx
-server {
-    listen 443 ssl;
-
-    ssl_certificate     /etc/ssl/certs/laborator.crt;
-    ssl_certificate_key /etc/ssl/private/laborator.key;
-
-    root /var/www/html;
-    index index.html;
-
-    location /admin/ {
-        auth_basic "Zona de administrare";
-        auth_basic_user_file /etc/nginx/.htpasswd;
-    }
-}
-```
-
-Este același site, cu aceleași fișiere și aceeași zonă protejată, dar pe portul 443 și cu criptare.
-
-```bash
-sudo ln -s /etc/nginx/sites-available/https /etc/nginx/sites-enabled/https
-sudo nginx -t
-sudo service nginx reload
-```
-
-## 4. Testați din container
-
-```bash
-curl https://localhost
-```
-
-```text
-curl: (60) SSL certificate problem: self-signed certificate
-```
-
-`curl` refuză conexiunea: nu are încredere într-un certificat semnat de server însuși.
-
-Opțiunea `-k` îi spune să continue oricum:
+Citiți eroarea. Apoi:
 
 ```bash
 curl -k https://localhost
 ```
 
-Acum primiți pagina.
+`-k` îi spune lui `curl` să continue chiar dacă nu are încredere în certificat.
 
-## 5. Testați din browser
+Din browser: `https://IP:PORT_HTTPS`. Înainte să treceți de avertisment, deschideți detaliile certificatului și găsiți pentru cine a fost emis și de cine.
 
-Accesați:
-
-```text
-https://IP:PORT_HTTPS
-```
-
-Browserul afișează un avertisment de securitate, de tipul „Conexiunea nu este privată”.
-
-Înainte să continuați, deschideți detaliile certificatului (de obicei, din avertisment sau din pictograma de lângă adresă). Găsiți numele pentru care a fost emis și emitentul.
-
-Apoi alegeți opțiunea de a continua (de exemplu **Avansat → Continuați**).
-
-> **Întrebare:** Conexiunea este criptată, dar browserul vă avertizează. Ce nu poate verifica browserul?
-
-<details>
-<summary>Indiciu</summary>
-
-HTTPS promite două lucruri: că nimeni nu citește datele pe drum și că vorbiți chiar cu site-ul pe care îl credeți. Al doilea lucru îl garantează autoritatea de certificare. Cine garantează pentru certificatul vostru?
-
-</details>
-
-## 6. Comparați cu un site real
+Comparați cu un site real:
 
 ```bash
+openssl x509 -in /etc/ssl/certs/laborator.crt -noout -subject -issuer
 curl -sv https://github.com -o /dev/null 2>&1 | grep -E "subject:|issuer:"
 ```
 
-La GitHub, emitentul este o autoritate de certificare, diferită de site. Browserul are încredere în ea, deci are încredere și în certificatul emis de ea.
+Ce diferență observați între `subject` și `issuer` la cele două certificate?
 
-## 7. Interceptați o cerere HTTPS
+## Experiment: HTTPS
 
-Reluați experimentul de la pasul 1, de data aceasta pe portul 443.
-
-În primul terminal:
+Repetați captura, de data aceasta pe portul 443.
 
 ```bash
 sudo tcpdump -i lo -A 'tcp port 443'
 ```
 
-În al doilea terminal:
-
 ```bash
 curl -k -u admin:PAROLA https://localhost/admin/
 ```
 
-În captură apar pachete, dar conținutul lor este de neînțeles. Nu mai există nicio linie `Authorization` și nici `GET /admin/`.
+**Predicție:** veți mai găsi antetul `Authorization`? Dar adresa `/admin/`?
 
-Opriți captura cu **Ctrl + C**.
+## Checkpoint
 
-## Întrebări
+* HTTPS promite două lucruri: că nimeni nu citește datele pe drum și că vorbiți cu serverul pe care îl credeți. Care dintre ele funcționează cu certificatul vostru? Care nu, și de ce?
+* Ce ar putea afla, totuși, cineva care interceptează o conexiune HTTPS? Gândiți-vă la ce apare în captură, chiar dacă nu puteți citi conținutul.
+* Accesați `http://IP:PORT_HTTPS` (cu `http`). Ce primiți și de ce?
+* De ce astăzi aproape toate site-urile folosesc HTTPS, chiar și cele fără parole?
 
-1. Ce ar putea vedea totuși cineva care interceptează o conexiune HTTPS? Gândiți-vă la ce apare în captură, chiar dacă nu puteți citi conținutul.
-2. Accesați `http://IP:PORT_HTTPS` (cu `http`, nu `https`). Ce mesaj primiți și de ce?
-3. De ce credeți că astăzi aproape toate site-urile folosesc HTTPS, chiar și cele fără parole?
+## Ce ați construit în acest laborator
 
-**Pasul următor:** [4. Limitarea cererilor](Lab3.4-Limitarea-cererilor)
+```text
+Browser ─┬─ http://IP:PORT_SITE    → Nginx :80
+         │     ├─ /documente/  → listare dezactivată
+         │     └─ /admin/      → parolă (vizibilă pe drum!)
+         │
+         └─ https://IP:PORT_HTTPS → Nginx :443, conexiune criptată
+               └─ /admin/      → parolă, protejată pe drum
+```
+
+**Pasul următor:** [Provocări opționale](Lab3-Provocari)
+
+**Laboratorul următor:** [Laborator 4: Cache și compresie](Lab4.1-Cache-si-compresie)

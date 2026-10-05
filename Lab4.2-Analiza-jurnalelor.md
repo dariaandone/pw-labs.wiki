@@ -1,145 +1,102 @@
 # 2. Analiza jurnalelor
 
-**Obiectiv:** extrageți informații dintr-un jurnal real de mii de linii folosind comenzi Linux, ca un administrator de server.
+**Obiectiv:** investigați un incident pe baza unui jurnal real de mii de linii și scrieți un raport cu dovezi.
 
-Până acum ați citit jurnalele linie cu linie. Un site real primește însă mii de cereri pe zi. Nimeni nu le citește una câte una. Se pun întrebări, iar comenzile dau răspunsul.
+## Incidentul
 
-## Povestea
+Proprietarul unei cafenele are site-ul `cafenea.local`. Vă scrie:
 
-Proprietarul unei cafenele are un site mic: `cafenea.local`. Vă trimite jurnalul serverului pe o zi întreagă și vă spune: „Mi se pare că site-ul merge greu uneori. Poți să te uiți?”
+> „Clienții se plâng că site-ul merge greu uneori, mai ales seara. Și ieri dimineață am găsit setările din panoul de administrare schimbate. Îți trimit jurnalul serverului pe o zi. Poți să te uiți?”
 
-## 1. Descărcați jurnalul
+Sarcina voastră: aflați ce s-a întâmplat și susțineți fiecare concluzie cu o comandă și rezultatul ei.
+
+## Descărcați jurnalul
 
 ```bash
 cd ~
 curl -O https://raw.githubusercontent.com/wiki/dariaandone/pw-labs/jurnal-exemplu.log
-```
-
-Verificați:
-
-```bash
 head -n 3 jurnal-exemplu.log
-wc -l jurnal-exemplu.log
 ```
 
-`head` afișează primele linii, iar `wc -l` le numără. Câte cereri a primit site-ul într-o zi?
-
-## 2. Instrumentele
-
-Veți combina câteva comenzi simple prin **`|`** (pipe). Rezultatul unei comenzi devine intrarea următoarei.
-
-| Comandă              | Ce face                                                         |
-| -------------------- | --------------------------------------------------------------- |
-| `awk '{print $9}'`   | Afișează coloana 9 din fiecare linie                            |
-| `sort`               | Ordonează liniile                                               |
-| `uniq -c`            | Numără liniile identice aflate una după alta                    |
-| `sort -rn`           | Ordonează numeric, descrescător                                 |
-| `head -n 5`          | Păstrează primele 5 linii                                       |
-| `grep text`          | Păstrează liniile care conțin textul                            |
-
-Coloanele unei linii, separate prin spații:
+Jurnalul folosește formatul Nginx pe care îl cunoașteți din Lab 1.4, cu un câmp în plus **la final**: timpul de răspuns, în secunde.
 
 ```text
-192.0.2.28 - - [12/Nov/2026:00:09:34 +0200] "GET /contact.html HTTP/1.1" 200 1210 ...
-    $1     $2 $3          $4           $5     $6       $7        $8      $9  $10
+192.0.2.28 - - [12/Nov/2026:00:09:34 +0200] "GET /contact.html HTTP/1.1" 200 1210 "-" "Mozilla/5.0 ..." 0.006
+    $1         $3           $4           $5     $6        $7        $8      $9  $10   $11      $12...    $NF
 ```
 
-## 3. Cum a mers site-ul?
+Câmpurile sunt separate prin spații. `$NF` înseamnă „ultimul câmp”, oricâte ar fi.
 
-Numărați răspunsurile după cod:
+## Instrumentele
+
+Comenzile se combină cu `|` (pipe): rezultatul uneia devine intrarea următoarei.
+
+| Comandă                     | Ce face                                              |
+| --------------------------- | ---------------------------------------------------- |
+| `wc -l fisier`              | Numără liniile                                       |
+| `grep text fisier`          | Păstrează liniile care conțin textul                 |
+| `awk '{print $9}'`          | Afișează câmpul 9 din fiecare linie                  |
+| `awk '$9 == 404'`           | Păstrează liniile în care câmpul 9 este `404`        |
+| `awk '$NF > 1'`             | Păstrează liniile în care ultimul câmp e mai mare ca 1 |
+| `awk '{print substr($4, 14, 2)}'` | Decupează ora din câmpul cu data             |
+| `sort`, `sort -rn`          | Ordonează; numeric, descrescător                     |
+| `uniq -c`                   | Numără liniile identice consecutive                  |
+| `head -n 5`, `tail -n 5`    | Primele, ultimele 5 linii                            |
+
+Un exemplu complet, de citit de la stânga la dreapta:
 
 ```bash
 awk '{print $9}' jurnal-exemplu.log | sort | uniq -c | sort -rn
 ```
 
-Citiți comanda de la stânga la dreapta: extrage codul, ordonează, numără, ordonează după număr.
+Extrage codul, ordonează, numără aparițiile, ordonează după număr. Rulați-l și înțelegeți fiecare pas, eliminând pe rând bucățile de la final.
 
-> **Întrebare:** Ce procent din cereri s-au terminat cu eroare? Ce coduri de eroare apar?
+## Investigația
 
-## 4. Ce pagini lipsesc?
+Pentru fiecare întrebare, construiți singuri comanda. Notați comanda și rezultatul.
 
-```bash
-awk '$9 == 404 {print $7}' jurnal-exemplu.log | sort | uniq -c | sort -rn | head -n 5
-```
+**Orientare**
 
-`$9 == 404` păstrează doar liniile cu codul `404`, iar `$7` afișează adresa cerută.
+1. Câte cereri a primit site-ul?
+2. Câte răspunsuri a dat pentru fiecare cod? Ce procent sunt erori?
 
-O adresă apare de sute de ori. Aflați **de unde** au venit aceste cereri:
+**„Merge greu”**
 
-```bash
-grep "logo.png" jurnal-exemplu.log | head -n 3
-```
+3. Câte cereri au durat mai mult de o secundă?
+4. Ce pagini au cerut acele cereri lente?
+5. La ce ore au avut loc?
+6. Ce dimensiune are răspunsul pentru pagina lentă (câmpul `$10`)? Comparați cu celelalte pagini.
 
-Uitați-vă la textul dintre ghilimele de după dimensiunea răspunsului: este pagina din care a venit cererea (antetul `Referer`).
+**Erorile**
 
-> **Întrebare:** Ce greșeală are site-ul cafenelei și cum ar repara-o proprietarul?
+7. Ce adrese produc cele mai multe `404`?
+8. Din ce pagină vin cererile pentru adresa cea mai frecventă? Căutați câmpul `Referer`, textul dintre ghilimele de după dimensiune.
 
-## 5. Când are site-ul cei mai mulți vizitatori?
+**Panoul de administrare**
 
-Ora se află în coloana 4, după data: `[12/Nov/2026:00:09:34`. `substr` decupează caracterele 14 și 15:
+9. Ce adrese IP au trimis cele mai multe cereri?
+10. Ce a făcut adresa care iese în evidență? Ce coduri a primit, în ce interval orar?
+11. A reușit? Ce a accesat după aceea?
 
-```bash
-awk '{print substr($4, 14, 2)}' jurnal-exemplu.log | sort | uniq -c | sort -rn | head -n 5
-```
+**Alți vizitatori**
 
-Rezultatul este surprinzător. O cafenea are mulți vizitatori seara, dar ce se întâmplă la ora `02`, în mijlocul nopții?
+12. Ce programe au accesat site-ul (câmpul `User-Agent`)? Pentru acest câmp e mai simplu să separați după ghilimele: `awk -F'"' '{print $6}'`.
+13. Ce adrese a încercat programul `zgrab`? Recunoașteți vreuna din Lab 3?
 
-## 6. Cine trimite cele mai multe cereri?
-
-```bash
-awk '{print $1}' jurnal-exemplu.log | sort | uniq -c | sort -rn | head -n 5
-```
-
-O adresă iese mult în evidență. Vedeți ce a făcut:
-
-```bash
-grep "203.0.113.99" jurnal-exemplu.log | head -n 5
-grep "203.0.113.99" jurnal-exemplu.log | awk '{print $9}' | sort | uniq -c
-```
-
-> **Întrebare:** Ce încerca această adresă? Folosiți ce ați învățat în Laboratorul 3 despre codul `401`.
-
-Acum priviți ultimele cereri ale aceleiași adrese:
-
-```bash
-grep "203.0.113.99" jurnal-exemplu.log | tail -n 3
-```
-
-> **Întrebare:** A reușit? Ce a obținut? Ce ar trebui să facă urgent proprietarul?
-
-## 7. Cine sunt vizitatorii?
-
-Ultimul câmp dintre ghilimele este programul care a făcut cererea (`User-Agent`). Separăm acum coloanele după ghilimele, cu `-F'"'`:
-
-```bash
-awk -F'"' '{print $6}' jurnal-exemplu.log | sort | uniq -c | sort -rn
-```
-
-Recunoașteți browsere de pe telefon și de pe calculator, robotul Google, dar și programe care nu sunt browsere.
-
-Căutați cererile programului `zgrab`:
-
-```bash
-grep "zgrab" jurnal-exemplu.log | awk '{print $7}' | sort -u
-```
-
-Este un **scanner**: un program care încearcă automat adrese unde se găsesc de obicei fișiere vulnerabile sau uitate. Recunoașteți vreuna din Laboratorul 3?
+Blocați? Vedeți [indiciile pentru 4.2](Indicii-Lab4#lab-42).
 
 > [!NOTE]
-> Orice server conectat la internet primește astfel de cereri, de obicei în primele minute de la pornire. Nu este un atac țintit asupra cafenelei, ci un robot care încearcă toate adresele pe rând.
+> Orice server conectat la internet primește cereri de la scannere, de obicei în primele minute de la pornire. Nu sunt atacuri țintite, ci roboți care încearcă toate adresele pe rând.
 
-## 8. Raportul pentru proprietar
+## Raportul
 
-Pe baza răspunsurilor de mai sus, scrieți 3–5 propoziții pentru proprietarul cafenelei: ce probleme are site-ul și ce ar trebui să facă. Pentru fiecare problemă, indicați ce ați învățat în laboratoarele anterioare care ar fi ajutat.
+Scrieți proprietarului un raport scurt, cu această structură, pentru fiecare problemă găsită:
 
-<details>
-<summary>Ce ar trebui să conțină raportul</summary>
+| Problema | Dovada (comanda și rezultatul) | Cauza probabilă | Ce recomandați |
+| -------- | ------------------------------ | --------------- | -------------- |
+|          |                                |                 |                |
 
-* imaginea `/imagini/logo.png` lipsește, dar este cerută de pagina principală la fiecare vizită;
-* cineva a încercat sute de parole pe `/admin/` și, la final, a reușit: parola trebuie schimbată imediat, iar zona protejată după adresă (Lab 3, provocarea 2) și prin limitarea cererilor (Lab 3.4);
-* un scanner a căutat fișiere sensibile; fișierele ascunse și copiile de siguranță nu trebuie ținute în folderul site-ului (Lab 3.1 și provocarea 3).
-
-</details>
+La recomandări, folosiți ce ați învățat în laboratoarele 1–4. La final, scrieți ce ați mai investiga, dacă ați avea acces la server.
 
 ## Și jurnalul vostru?
 
@@ -148,5 +105,7 @@ Aceleași comenzi funcționează pe jurnalul serverului vostru:
 ```bash
 sudo awk '{print $9}' /var/log/nginx/access.log | sort | uniq -c | sort -rn
 ```
+
+Jurnalul vostru nu are timpul de răspuns. Căutați în documentația Nginx variabila `$request_time` și directiva `log_format` dacă vreți să-l adăugați.
 
 **Pasul următor:** [3. Proiect: site de producție](Lab4.3-Proiect)

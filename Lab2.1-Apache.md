@@ -1,217 +1,105 @@
 # 1. Apache lângă Nginx
 
-**Obiectiv:** instalați un al doilea server web, Apache, observați de ce două programe nu pot folosi același port și rulați ambele servere în același container.
+**Obiectiv:** instalați un al doilea server web, Apache, și găsiți singuri cum îl faceți să funcționeze lângă Nginx.
 
-Nginx și Apache sunt cele mai folosite servere web. Amândouă primesc cereri HTTP și trimit răspunsuri, dar sunt programe diferite, cu fișiere de configurare diferite.
+Nginx și Apache sunt cele mai folosite servere web. În acest laborator, Apache va fi serverul „din spate”, la care Nginx trimite cererile. Mai întâi trebuie să-l faceți să pornească.
 
-În acest laborator, Apache va avea un rol special: va fi serverul „din spate”, la care Nginx trimite cererile. Pentru asta, mai întâi trebuie să-l instalăm și să-l pornim.
+## Problema
 
-## 1. Vedeți ce ocupă portul 80
-
-Nginx rulează deja pe portul 80. Verificați:
-
-```bash
-sudo ss -tlnp
-```
-
-Căutați linia care conține `:80` și observați că portul este folosit de `nginx`.
-
-> [!NOTE]
-> Dacă Nginx nu apare în listă, porniți-l cu `sudo service nginx start`.
-
-## 2. Salvați pagina voastră
-
-Faceți o copie de siguranță a paginii create în Laboratorul 1:
-
-```bash
-sudo cp /var/www/html/index.html ~/index.bak
-```
-
-Instalarea Apache folosește același folder, `/var/www/html`, așa că este mai sigur să aveți o copie.
-
-## 3. Instalați Apache
+Instalați Apache și încercați să-l porniți:
 
 ```bash
 sudo apt install -y apache2
-```
-
-Este posibil ca la finalul instalării să apară mesaje de eroare legate de pornirea serviciului. Este normal: Apache încearcă să pornească pe portul 80, care este ocupat.
-
-## 4. Încercați să porniți Apache
-
-```bash
 sudo service apache2 start
 ```
 
-Pornirea eșuează. Citiți mesajele afișate în terminal și căutați:
+> [!NOTE]
+> La instalare pot apărea mesaje de eroare legate de pornirea serviciului. Le veți înțelege imediat.
 
-```text
-(98)Address already in use: AH00072: make_sock: could not bind to address 0.0.0.0:80
-```
+## Predicție
 
-Apache nu a putut ocupa portul 80. Pentru că nu a pornit deloc, eroarea apare direct în terminal, nu în jurnalul lui.
+Înainte să citiți mesajele afișate, răspundeți: ce credeți că împiedică pornirea? Ce știți deja despre portul 80?
 
-> **Întrebare:** De ce nu pot două programe să asculte în același timp pe același port?
+## Investigație
 
-<details>
-<summary>Indiciu</summary>
+1. Citiți mesajul afișat de `service apache2 start`. Ce adresă și ce port încearcă Apache să folosească?
+2. Aflați cine folosește deja acel port. Ați văzut comanda în Lab 1.3.
+3. Găsiți în configurația Apache unde este stabilit portul. Toate fișierele lui sunt în `/etc/apache2`. Căutați cuvântul `Listen`:
 
-Un port poate fi privit ca o „ușă” prin care sistemul direcționează conexiunile către un program. Dacă un program folosește deja acea ușă, sistemul nu ar ști cui să-i dea o cerere nouă.
+   ```bash
+   grep -rn "Listen" /etc/apache2/
+   ```
 
-</details>
+   Căutați și unde apare portul în configurația site-ului implicit:
 
-## 5. Creați folderul propriu al lui Apache
+   ```bash
+   grep -rn ":80" /etc/apache2/sites-available/
+   ```
 
-Ca să vedem clar, în pașii următori, care server a răspuns, Apache va avea propriul folder și propria pagină:
+## Rezolvare
 
-```bash
-sudo mkdir -p /var/www/apache
-echo '<h1>Răspuns de la Apache</h1>' | sudo tee /var/www/apache/index.html
-```
+Faceți modificările astfel încât:
 
-## 6. Mutați Apache pe portul 8080
-
-Deschideți fișierul cu porturile lui Apache:
-
-```bash
-sudo nano /etc/apache2/ports.conf
-```
-
-Găsiți:
-
-```text
-Listen 80
-```
-
-și modificați în:
-
-```text
-Listen 8080
-```
-
-Salvați și închideți fișierul.
-
-Apoi deschideți configurația site-ului implicit:
-
-```bash
-sudo nano /etc/apache2/sites-available/000-default.conf
-```
-
-Faceți două modificări:
-
-| Găsiți                         | Înlocuiți cu                     |
-| ------------------------------ | -------------------------------- |
-| `<VirtualHost *:80>`           | `<VirtualHost *:8080>`           |
-| `DocumentRoot /var/www/html`   | `DocumentRoot /var/www/apache`   |
-
-Salvați și închideți fișierul.
+* Apache să asculte pe portul **8080**;
+* site-ul lui implicit să-și ia fișierele din folderul nou `/var/www/apache`, care conține o pagină `index.html` cu textul **Răspuns de la Apache**.
 
 > [!NOTE]
-> La Apache, `DocumentRoot` are același rol ca `root` la Nginx: folderul din care sunt servite fișierele.
+> 8080 este o alegere pentru acest laborator, nu o regulă. Orice port liber ar funcționa.
 
-## 7. Testați configurația și porniți Apache
+| Ce vreți                 | Directiva Apache | Echivalentul Nginx |
+| ------------------------ | ---------------- | ------------------ |
+| Portul de ascultare      | `Listen`         | `listen`           |
+| Site-ul pe un anumit port | `<VirtualHost *:PORT>` | `server { listen PORT; }` |
+| Folderul cu fișiere      | `DocumentRoot`   | `root`             |
 
-Ca la Nginx, verificați mai întâi configurația:
+După modificări, verificați configurația, apoi porniți serverul:
 
 ```bash
 sudo apache2ctl configtest
-```
-
-Trebuie să vedeți:
-
-```text
-Syntax OK
-```
-
-Un avertisment referitor la `ServerName` poate apărea. Nu împiedică pornirea serverului.
-
-Porniți Apache:
-
-```bash
 sudo service apache2 start
-service apache2 status
 ```
 
-## 8. Verificați ambele servere
+Un avertisment `AH00558` despre `ServerName` nu împiedică pornirea.
+
+Blocați? Vedeți [indiciile pentru 2.1](Indicii-Lab2#lab-21).
+
+## Verificare
 
 ```bash
-curl -i localhost
-curl -i localhost:8080
-```
-
-Opțiunea `-i` afișează și antetele, și conținutul. Comparați linia `Server:` și conținutul celor două răspunsuri.
-
-Verificați din nou porturile:
-
-```bash
+curl -I localhost
+curl -I localhost:8080
+curl localhost:8080
 sudo ss -tlnp
 ```
 
-Acum ambele servere ascultă în același container, pe porturi diferite:
+Ar trebui să aveți:
 
 ```text
 localhost:80    → Nginx  → /var/www/html
 localhost:8080  → Apache → /var/www/apache
 ```
 
-Verificați că pagina voastră din Laboratorul 1 este încă la locul ei:
+Verificați că pagina voastră din Lab 1 este tot pe portul 80.
 
-```bash
-curl localhost
-```
+## Experiment
 
-Dacă nu mai vedeți pagina voastră, restaurați-o din copie:
+**Predicție:** dacă accesați `http://IP:8080` din browser, ce se va întâmpla?
 
-```bash
-sudo cp ~/index.bak /var/www/html/index.html
-```
+Încercați. Explicați rezultatul folosind schema din [Mediul de lucru](Lab1-0-Mediul-de-lucru).
 
-## 9. Încercați din browser
+## Checkpoint
 
-Deschideți în browser:
+* De ce nu pot două programe să asculte simultan pe aceeași adresă și același port?
+* Cum ați demonstra cuiva, cu o singură comandă, ce server răspunde pe un port?
+* Apache rulează, dar nu poate fi accesat din browser. Este o problemă sau un avantaj? În pasul următor veți vedea de ce.
 
-```text
-http://IP:8080
-```
-
-Pagina nu se încarcă.
-
-> **Întrebare:** Apache funcționează, `curl localhost:8080` primește răspuns. De ce nu îl puteți accesa din browser?
-
-<details>
-<summary>Indiciu</summary>
-
-Recitiți pagina [Mediul de lucru](Lab1-0-Mediul-de-lucru). Ce porturi ale containerului sunt redirecționate de Docker către exterior?
-
-</details>
-
-Apache este acum un server „ascuns”: răspunde doar din interiorul containerului. În pasul următor, Nginx va deveni intermediarul prin care browserul ajunge la el.
-
-## Comparație
-
-Completați tabelul pe baza observațiilor voastre:
+Completați tabelul:
 
 |                                    | Nginx | Apache |
 | ---------------------------------- | ----- | ------ |
 | Portul folosit acum                |       |        |
-| Linia `Server:` din răspuns        |       |        |
-| Folderul cu fișierele site-ului    |       |        |
 | Folderul de configurare            |       |        |
 | Jurnalul de cereri                 |       |        |
 | Comanda de testare a configurației |       |        |
-
-<details>
-<summary>Verificați-vă răspunsurile</summary>
-
-|                                    | Nginx                       | Apache                        |
-| ---------------------------------- | --------------------------- | ----------------------------- |
-| Portul folosit acum                | `80`                        | `8080`                        |
-| Linia `Server:` din răspuns        | `nginx/...`                 | `Apache/...`                  |
-| Folderul cu fișierele site-ului    | `/var/www/html`             | `/var/www/apache`             |
-| Folderul de configurare            | `/etc/nginx`                | `/etc/apache2`                |
-| Jurnalul de cereri                 | `/var/log/nginx/access.log` | `/var/log/apache2/access.log` |
-| Comanda de testare a configurației | `sudo nginx -t`             | `sudo apache2ctl configtest`  |
-
-</details>
 
 **Pasul următor:** [2. Reverse proxy](Lab2.2-Reverse-proxy)

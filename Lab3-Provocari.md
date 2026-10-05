@@ -1,99 +1,58 @@
 # Laborator 3: Provocări opționale
 
 > [!TIP]
-> Aceste exerciții sunt opționale. Dacă ați terminat laboratorul principal, alegeți una sau mai multe provocări.
->
-> Verificați întotdeauna rezultatul în terminal sau în browser. Puteți folosi un AI pentru explicații și indicii, dar verificați comenzile înainte de a le executa.
+> Pentru fiecare provocare: formulați o predicție, faceți modificarea, demonstrați rezultatul cu o comandă. Puteți folosi un AI pentru explicații, dar verificați comenzile înainte de a le executa.
 
-## 1. Parola doar prin HTTPS
+## 1. Prea multe cereri
 
-Zona `/admin/` este încă accesibilă și prin HTTP, unde parola circulă în clar. Trimiteți automat vizitatorii spre varianta HTTPS.
+Un program trimite sute de cereri pe secundă către grupul `echipa` din Lab 2 și poate bloca serverele din spate.
 
-În `/etc/nginx/sites-available/default`, înlocuiți conținutul blocului `location /admin/` cu:
+Limitați cererile către `/echipa/` la **2 pe secundă de la fiecare adresă IP**. Cererile peste limită trebuie respinse cu codul `429 Too Many Requests`.
 
-```nginx
-	location /admin/ {
-		return 301 https://$host:PORT_HTTPS$request_uri;
-	}
-```
+Directivele de care aveți nevoie: `limit_req_zone`, `limit_req` și `limit_req_status`. Atenție: prima se pune într-un fișier din `/etc/nginx/conf.d/`, nu într-un bloc `server`.
 
-Înlocuiți `PORT_HTTPS` cu **numărul** portului vostru.
-
-Testați configurația, aplicați și accesați `http://IP:PORT_SITE/admin/` din browser.
-
-**Întrebări:**
-
-* Pe un server obișnuit, regula ar fi `return 301 https://$host$request_uri;`, fără port. De ce în laborator trebuie scris portul? (Revedeți [Probleme frecvente](Probleme-frecvente#lab-2), problema cu `/apache`.)
-* Browserul a trimis parola înainte să fie redirecționat?
-
----
-
-## 2. Zona de administrare doar din interior
-
-Pe lângă parolă, puteți restricționa zona `/admin/` și după adresa clientului.
-
-În `/etc/nginx/sites-available/https`, în blocul `location /admin/`, adăugați la început:
-
-```nginx
-        allow 127.0.0.1;
-        deny all;
-```
-
-Testați configurația și aplicați.
-
-Comparați:
+Demonstrați cu:
 
 ```bash
-curl -k -u admin:PAROLA https://localhost/admin/
+for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code} " localhost/echipa/; done; echo
 ```
 
-cu accesarea `https://IP:PORT_HTTPS/admin/` din browser.
+**Întrebări:** cererile respinse au ajuns la Apache? Demonstrați cu jurnalul lui. Ce problemă ar apărea dacă toți studenții unei facultăți ies pe internet prin aceeași adresă IP?
 
-**Întrebări:**
+## 2. Parola doar prin HTTPS
 
-* Ce cod primiți din browser? Vi se mai cere parola?
-* În ce ordine verifică Nginx adresa și parola?
+Zona `/admin/` e încă accesibilă prin HTTP, unde parola circulă în clar. Faceți ca orice cerere HTTP către `/admin/` să fie redirecționată permanent spre varianta HTTPS.
 
-<details>
-<summary>Verificați-vă răspunsul</summary>
+Atenție la port: browserul trebuie trimis pe `PORT_HTTPS`, nu pe 443. Revedeți problema cu `/apache` din [Probleme frecvente](Probleme-frecvente).
 
-Nginx verifică întâi adresa. Dacă adresa nu este permisă, răspunde imediat cu `403`, fără să mai ceară parola. Un atacator din afară nu ajunge nici măcar să încerce parole.
+**Întrebare:** browserul a trimis parola înainte să fie redirecționat?
 
-</details>
+## 3. Zona de administrare doar din interior
 
----
+Faceți ca `/admin/` de pe HTTPS să fie accesibilă doar de la `127.0.0.1`, pe lângă parolă. Căutați directivele `allow` și `deny`.
 
-## 3. Fișierele ascunse
+**Predicție:** din browser, vi se va mai cere parola? Verificați. În ce ordine verifică Nginx adresa și parola?
 
-Multe aplicații păstrează parole și chei în fișiere ale căror nume încep cu punct, de exemplu `.env`. Dacă un astfel de fișier ajunge în folderul site-ului, poate fi descărcat.
+## 4. Fișierele ascunse
 
-Creați unul:
+Multe aplicații păstrează parole în fișiere care încep cu punct, de exemplu `.env`.
 
 ```bash
 echo 'PAROLA_BAZA_DE_DATE=secret' | sudo tee /var/www/html/.env
 curl localhost/.env
 ```
 
-Blocați accesul la toate fișierele care încep cu punct, adăugând în site-ul implicit:
+Blocați accesul la **orice** fișier sau folder al cărui nume începe cu punct. Aveți nevoie de un `location` cu expresie regulată (`location ~ ...`).
 
-```nginx
-	location ~ /\. {
-		deny all;
-	}
-```
+**Întrebare:** cereți `/.nu-exista`. Primiți `403` sau `404`? De ce?
 
-Testați configurația, aplicați și cereți din nou fișierul.
+La final: `sudo rm /var/www/html/.env`
 
-**Întrebări:**
+## 5. Colecția de coduri
 
-* Ce cod primiți acum?
-* Ce înseamnă `~` după `location`? Căutați „nginx location regex”.
+Demonstrați, fiecare cu o singură comandă `curl`, câte un răspuns `401`, `403`, `404`, `429` și `502`. Pentru fiecare, explicați într-o propoziție cine l-a generat și de ce.
 
-La final, ștergeți fișierul:
-
-```bash
-sudo rm /var/www/html/.env
-```
+Soluțiile sunt în [Indicii pentru Lab 3](Indicii-Lab3), la finalul paginii.
 
 **Înapoi la:** [Pagina principală](Home)
 

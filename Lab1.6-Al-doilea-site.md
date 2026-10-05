@@ -12,13 +12,13 @@ Mai întâi, analizați configurația site-ului implicit.
 
 Executați:
 
-```bash id="g1r5vn"
+```bash
 ls /etc/nginx
 ```
 
 Apoi:
 
-```bash id="8d5wzq"
+```bash
 cat /etc/nginx/sites-available/default
 ```
 
@@ -35,19 +35,19 @@ cat /etc/nginx/sites-available/default
 
 Creați folderul:
 
-```bash id="xehx8c"
+```bash
 sudo mkdir -p /var/www/site2
 ```
 
 Creați pagina:
 
-```bash id="rxl2gy"
+```bash
 echo '<h1>Al doilea site al meu</h1>' | sudo tee /var/www/site2/index.html
 ```
 
 Verificați:
 
-```bash id="p2n2a9"
+```bash
 cat /var/www/site2/index.html
 ```
 
@@ -55,13 +55,13 @@ cat /var/www/site2/index.html
 
 Creați un nou fișier de configurare:
 
-```bash id="7q3qf4"
+```bash
 sudo nano /etc/nginx/sites-available/site2
 ```
 
 Introduceți:
 
-```nginx id="s04j1r"
+```nginx
 server {
     listen 3000;
 
@@ -89,13 +89,21 @@ server {
 > [!WARNING]
 > Fiți atenți la sintaxa configurației Nginx. Directivele se termină cu `;`, iar blocurile sunt delimitate de `{` și `}`.
 
+## Predicție
+
+Înainte să activați site-ul, răspundeți:
+
+* Dacă rulați acum `curl localhost:3000`, ce credeți că veți primi? Un răspuns de eroare sau `Connection refused`?
+
+Verificați. Explicați rezultatul folosind experimentul cu serverul oprit din pagina 3.
+
 ## 4. Activați site-ul
 
 Fișierele din `sites-available` nu sunt folosite automat de Nginx.
 
 Creați o legătură către configurația noului site:
 
-```bash id="2p8yhc"
+```bash
 sudo ln -s /etc/nginx/sites-available/site2 /etc/nginx/sites-enabled/site2
 ```
 
@@ -105,13 +113,13 @@ Astfel, configurația `site2` devine activă.
 
 **Înainte de a aplica modificarea**, verificați configurația Nginx:
 
-```bash id="9jzz3q"
+```bash
 sudo nginx -t
 ```
 
 Trebuie să apară mesaje asemănătoare cu:
 
-```text id="7vfjhr"
+```text
 syntax is ok
 test is successful
 ```
@@ -120,7 +128,7 @@ Dacă apare o eroare, Nginx va indica de obicei fișierul și linia în care a f
 
 Corectați eroarea și rulați din nou:
 
-```bash id="izj7gj"
+```bash
 sudo nginx -t
 ```
 
@@ -128,7 +136,7 @@ sudo nginx -t
 
 După ce testul a fost trecut cu succes, reîncărcați configurația:
 
-```bash id="5f67xs"
+```bash
 sudo service nginx reload
 ```
 
@@ -138,7 +146,7 @@ sudo service nginx reload
 
 Testați mai întâi din container:
 
-```bash id="lq7j3b"
+```bash
 curl localhost:3000
 ```
 
@@ -150,7 +158,7 @@ Ar trebui să primiți:
 
 Apoi deschideți în browser:
 
-```text id="yp9zpa"
+```text
 http://IP:PORT_SITE2
 ```
 

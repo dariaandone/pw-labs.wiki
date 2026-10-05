@@ -10,7 +10,7 @@
 
 Executați:
 
-```bash id="5g5vqd"
+```bash
 sudo apt update
 ```
 
@@ -24,7 +24,7 @@ La prima utilizare a `sudo`, vi se poate solicita parola.
 
 Executați:
 
-```bash id="oj3s9u"
+```bash
 sudo apt install -y nginx
 ```
 
@@ -36,7 +36,7 @@ Opțiunea `-y` confirmă automat întrebările de tip „Do you want to continue
 
 Executați:
 
-```bash id="q0m8tb"
+```bash
 nginx -v
 ```
 
@@ -46,17 +46,17 @@ Ar trebui să fie afișată versiunea instalată a Nginx.
 
 Executați:
 
-```bash id="a5m2vy"
+```bash
 sudo service nginx start
 ```
 
-În mediul nostru, Nginx trebuie pornit manual deoarece containerul nu rulează `systemd`.
+Pe un server Ubuntu obișnuit, `systemd` pornește Nginx automat, imediat după instalare și la fiecare repornire a serverului. Containerul nostru nu rulează `systemd`, deci nimic nu pornește serviciile în locul vostru: Nginx trebuie pornit manual după instalare și **din nou după fiecare repornire a containerului**.
 
 ### 5. Verificați dacă Nginx rulează
 
 Executați:
 
-```bash id="wz6ghk"
+```bash
 service nginx status
 ```
 
@@ -66,11 +66,21 @@ Ar trebui să apară un mesaj care indică faptul că Nginx rulează, de exemplu
 nginx is running
 ```
 
-### 6. Testați serverul din interiorul containerului
+### 6. Cine ascultă pe portul 80?
+
+Înainte să rulați comanda următoare, gândiți-vă: ce program ar trebui să apară lângă portul 80?
+
+```bash
+sudo ss -tlnp
+```
+
+Căutați linia care conține `:80`. Era ce ați prezis?
+
+### 7. Testați serverul din interiorul containerului
 
 Executați:
 
-```bash id="g3yrm8"
+```bash
 curl localhost
 ```
 
@@ -84,7 +94,7 @@ Welcome to nginx!
 
 > `localhost` se referă la calculatorul pe care este executată comanda. În cazul nostru, acesta este containerul vostru.
 
-### 7. Accesați serverul din browser
+### 8. Accesați serverul din browser
 
 Acum deschideți browserul de pe calculatorul vostru și accesați:
 
@@ -105,5 +115,36 @@ Browser → Laptop → Docker → Container → Nginx
 ```
 
 Browserul este clientul, iar Nginx este serverul web care răspunde cererii.
+
+## Experiment: serverul oprit
+
+**Predicție:** ce credeți că va afișa `curl` dacă Nginx nu rulează? O pagină de eroare? Un cod HTTP? Nimic?
+
+Opriți Nginx și încercați:
+
+```bash
+sudo service nginx stop
+curl -v localhost
+```
+
+Veți vedea un mesaj de tipul:
+
+```text
+connect to 127.0.0.1 port 80 failed: Connection refused
+```
+
+Nu există niciun cod HTTP: nimeni nu a răspuns. `Connection refused` înseamnă că pe acel port **nu ascultă niciun program**.
+
+Porniți Nginx la loc și repetați:
+
+```bash
+sudo service nginx start
+curl -v localhost
+```
+
+## Checkpoint
+
+* Care este diferența dintre `Connection refused` și un răspuns cu cod de eroare, de exemplu `404`?
+* Dacă un coleg vă spune „site-ul nu merge”, ce comandă rulați prima ca să aflați dacă serverul web rulează?
 
 **Pasul următor:** [4. Cerere și răspuns](Lab1.4-Cerere-si-raspuns)

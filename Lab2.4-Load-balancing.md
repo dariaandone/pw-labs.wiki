@@ -1,140 +1,72 @@
 # 4. Load balancing
 
-**Obiectiv:** configurați Nginx să împartă cererile între două servere și observați ce se întâmplă când unul dintre ele se oprește.
+**Obiectiv:** împărțiți cererile între două servere și observați ce se întâmplă când unul dintre ele cade.
 
-Un site cu mulți vizitatori nu poate rula pe un singur server. Se folosesc mai multe servere identice, iar în fața lor un **load balancer** împarte cererile între ele.
+## Problema
+
+Un site cu mulți vizitatori nu poate rula pe un singur server. Se folosesc mai multe servere identice, iar în fața lor un **load balancer** împarte cererile.
 
 ```mermaid
 flowchart LR
-    A[Browser] --> B[Nginx :80]
-    B -->|cererea 1, 3, 5...| C[Apache :8080]
-    B -->|cererea 2, 4, 6...| D[Server B :8081]
+    A[Client] --> B[Nginx :80]
+    B --> C[Apache :8080]
+    B --> D[Server B :8081]
 ```
 
-Pe un sistem real, serverele din spate ar fi pe calculatoare diferite. În laborator le simulăm pe porturi diferite, în același container.
+> [!NOTE]
+> În laborator, cele două servere din spate rulează în același container, pe porturi diferite. Este o **simulare** a arhitecturii. Pe un sistem real ar fi calculatoare separate.
 
-## 1. Creați al doilea server din spate
+## Pregătire
 
-Primul server este Apache, pe portul 8080. Al doilea va fi un site Nginx pe portul 8081:
+Al doilea server din spate va fi un site Nginx pe portul 8081, cu pagina **Răspuns de la Server B** în `/var/www/serverb`. Configurați-l singuri, ca pe al doilea site din Lab 1.6, într-un fișier nou: `/etc/nginx/sites-available/balansare`.
 
-```bash
-sudo mkdir -p /var/www/serverb
-echo '<h1>Răspuns de la Server B</h1>' | sudo tee /var/www/serverb/index.html
-```
+Verificați: `curl localhost:8081`.
 
-## 2. Configurați grupul de servere
+## Directiva nouă
 
-Creați un fișier nou:
-
-```bash
-sudo nano /etc/nginx/sites-available/balansare
-```
-
-Introduceți:
+Un grup de servere se definește cu `upstream`, iar numele grupului se folosește apoi în `proxy_pass`, în locul unei adrese:
 
 ```nginx
 upstream echipa {
     server 127.0.0.1:8080;
     server 127.0.0.1:8081;
 }
+```
 
-server {
-    listen 8081;
-    root /var/www/serverb;
-    index index.html;
+```nginx
+location /echipa/ {
+    proxy_pass http://echipa/;
 }
 ```
 
-| Bloc                | Rol                                                      |
-| ------------------- | -------------------------------------------------------- |
-| `upstream echipa`   | Definește un grup de servere, numit `echipa`             |
-| `server ...` din el | Fiecare server din grup                                  |
-| `server { }`        | Site-ul de pe portul 8081, adică „Server B”              |
+## Rezolvare
 
-Activați:
+Puneți blocul `upstream` în fișierul `balansare`, iar blocul `location` în site-ul implicit. Testați și aplicați.
 
-```bash
-sudo ln -s /etc/nginx/sites-available/balansare /etc/nginx/sites-enabled/balansare
-```
+Blocați? Vedeți [indiciile pentru 2.4](Indicii-Lab2#lab-24).
 
-## 3. Trimiteți cererile către grup
+## Verificare
 
-Deschideți configurația site-ului implicit:
+**Predicție:** din 6 cereri, câte vor ajunge la fiecare server și în ce ordine?
 
 ```bash
-sudo nano /etc/nginx/sites-available/default
+for i in $(seq 1 6); do curl -s localhost/echipa/; done
 ```
 
-Sub blocul `location /apache/` din pasul 2, adăugați:
+`for` repetă comanda de 6 ori, iar `-s` ascunde mesajele de progres ale lui `curl`. Metoda folosită se numește **round robin**: pe rând.
 
-```nginx
-	location /echipa/ {
-		proxy_pass http://echipa/;
-	}
-```
+## Experiment: un server cade
 
-Observați că după `http://` nu mai este o adresă, ci numele grupului.
-
-```bash
-sudo nginx -t
-sudo service nginx reload
-```
-
-## 4. Observați împărțirea
-
-Trimiteți șase cereri la rând:
-
-```bash
-for i in 1 2 3 4 5 6; do curl -s localhost/echipa/; done
-```
-
-`for` repetă comanda de șase ori. Opțiunea `-s` ascunde mesajele de progres ale lui `curl`.
-
-Răspunsurile alternează între Apache și Server B. Nginx împarte cererile pe rând, metodă numită **round robin**.
-
-Încercați și din browser: `http://IP:PORT_SITE/echipa/`, apoi apăsați **F5** de mai multe ori.
-
-## 5. Opriți un server
-
-Ce se întâmplă dacă un server din spate se defectează? Opriți Apache:
+**Predicție:** opriți Apache. Ce vor primi clienții care accesează `/echipa/`? Dar cei care accesează `/apache/`?
 
 ```bash
 sudo service apache2 stop
-```
-
-Trimiteți din nou cereri:
-
-```bash
-for i in 1 2 3 4 5 6; do curl -s localhost/echipa/; done
-```
-
-Toate răspunsurile vin acum de la Server B. Site-ul funcționează în continuare, iar vizitatorii nu observă nimic.
-
-Uitați-vă în jurnalul de erori al Nginx:
-
-```bash
-sudo tail -n 5 /var/log/nginx/error.log
-```
-
-Căutați un mesaj de tipul:
-
-```text
-connect() failed (111: Connection refused) while connecting to upstream
-```
-
-Nginx a încercat să contacteze Apache, a primit refuz și a trimis cererea la celălalt server.
-
-## 6. Când nu mai există alternativă
-
-Apache este încă oprit. Accesați adresa care duce **doar** la Apache:
-
-```bash
+for i in $(seq 1 6); do curl -s localhost/echipa/; done
 curl -I localhost/apache/
+sudo tail -n 3 /var/log/nginx/error.log
 ```
 
-Ce cod de răspuns primiți?
-
-`502 Bad Gateway` înseamnă: „eu, proxy-ul, funcționez, dar serverul din spatele meu nu răspunde”. Este o eroare pe care o veți întâlni pe site-uri reale.
+Comparați rezultatele cu predicția. Ce înseamnă codul primit pe `/apache/`? Ce scrie în jurnalul de erori?
 
 Porniți Apache la loc:
 
@@ -142,11 +74,12 @@ Porniți Apache la loc:
 sudo service apache2 start
 ```
 
-## Întrebări
+## Checkpoint
 
-1. De ce `/echipa/` a funcționat cu Apache oprit, iar `/apache/` nu?
-2. Ce cod de răspuns ați fi primit la `/echipa/` dacă ambele servere din spate ar fi fost oprite?
-3. Pe un site real, cele două servere din spate ar trebui să aibă exact același conținut. De ce?
+* De ce `/echipa/` a funcționat cu Apache oprit, iar `/apache/` nu?
+* Ce înseamnă `502 Bad Gateway`? Cine îl generează: Nginx sau serverul din spate?
+* Ce cod ar primi clienții dacă ambele servere din spate ar fi oprite? Verificați.
+* De ce serverele din spatele unui load balancer trebuie să aibă exact același conținut?
 
 ## Ce ați construit în acest laborator
 
@@ -157,8 +90,8 @@ Browser → Nginx :80 ─┬─ /            → /var/www/html
                      └─ /echipa/     → Apache :8080 + Server B :8081
 ```
 
-Un singur port expus către exterior, mai multe site-uri și mai multe servere în spate. Aceasta este, la scară mică, arhitectura multor site-uri reale.
+Un singur port expus, mai multe site-uri și mai multe servere în spate: la scară mică, arhitectura multor site-uri reale.
 
 **Pasul următor:** [Provocări opționale](Lab2-Provocari)
 
-**Laboratorul următor:** [Laborator 3: Permisiuni și 403](Lab3.1-Permisiuni)
+**Laboratorul următor:** [Laborator 3: Permisiuni](Lab3.1-Permisiuni)

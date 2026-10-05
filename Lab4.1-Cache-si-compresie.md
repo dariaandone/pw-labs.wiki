@@ -1,164 +1,92 @@
 # 1. Cache și compresie
 
-**Obiectiv:** reduceți datele trimise de server, evitând retrimiterea fișierelor neschimbate și comprimând fișierele text.
+**Obiectiv:** descoperiți cum evită serverul și browserul să trimită aceleași date de două ori și cum le micșorează pe cele trimise.
 
-Un site rapid nu înseamnă doar un server rapid. La fel de important este **cât** trimite serverul. În această secțiune veți vedea două metode prin care serverul trimite mai puțin.
+## Problema
 
-## 1. Fișierul s-a schimbat?
+Un site rapid nu înseamnă doar un server rapid, ci și un server care trimite **puțin**. Pagina principală a unui site e cerută de mii de ori, deși se schimbă rar. Și HTML-ul are multe repetiții.
 
-Cereți antetele paginii principale:
+> **Întrebare:** cum ar putea browserul să afle dacă o pagină s-a schimbat, fără s-o descarce din nou?
+
+## Investigație: validarea
 
 ```bash
 curl -I localhost
 ```
 
-Căutați două antete:
+Găsiți antetele `Last-Modified` și `ETag`. `ETag` este o „amprentă” a fișierului: se schimbă când se schimbă fișierul.
 
-```text
-Last-Modified: Mon, 12 Oct 2026 10:48:08 GMT
-ETag: "6ac38068-1c"
-```
-
-| Antet           | Ce înseamnă                                                  |
-| --------------- | ------------------------------------------------------------ |
-| `Last-Modified` | Data ultimei modificări a fișierului                         |
-| `ETag`          | O „amprentă” a fișierului, care se schimbă când se schimbă el |
-
-Browserul ține minte aceste valori. La următoarea cerere, le trimite înapoi și întreabă: „s-a schimbat ceva de atunci?”
-
-## 2. Puneți întrebarea și voi
-
-Copiați valoarea `ETag` din răspunsul vostru, **cu ghilimele**, și trimiteți-o în antetul `If-None-Match`:
+Browserul ține minte `ETag`-ul și, la cererea următoare, îl trimite înapoi în antetul `If-None-Match`, cu întrebarea „s-a schimbat?”. Puneți voi întrebarea: copiați valoarea `ETag`, **cu ghilimele**:
 
 ```bash
-curl -I -H 'If-None-Match: "6ac38068-1c"' localhost
+curl -I -H 'If-None-Match: "VALOAREA_ETAG"' localhost
 ```
 
-```text
-HTTP/1.1 304 Not Modified
-```
+**Predicție:** ce cod veți primi? Va conține răspunsul pagina?
 
-`304` înseamnă: „nu s-a schimbat nimic, folosiți ce aveți deja”. Răspunsul nu conține pagina, doar antetele.
+Modificați acum un cuvânt în `/var/www/html/index.html` și repetați **exact** aceeași comandă. Ce s-a schimbat?
 
-Modificați acum pagina (de exemplu, adăugați un cuvânt în `/var/www/html/index.html`) și repetați exact aceeași comandă.
+În browser: **F12 → Network** (Rețea), apoi reîncărcați cu **F5** și cu **Ctrl + F5**. Comparați coloana **Status**.
 
-Primiți `200` și un `ETag` nou.
+## Investigație: prospețimea
 
-## 3. Vedeți același lucru în browser
+Un `304` tot înseamnă o cerere și un răspuns. Pentru fișiere care se schimbă rar, serverul poate spune: „păstrează fișierul un timp și nu mă mai întreba deloc”. Asta face antetul `Cache-Control: max-age=SECUNDE`.
 
-Deschideți `http://IP:PORT_SITE` și apăsați **F12** pentru instrumentele de dezvoltare. Alegeți fila **Network** (Rețea).
+| Mecanism                   | Întrebarea la care răspunde                                 |
+| -------------------------- | ----------------------------------------------------------- |
+| `ETag` / `Last-Modified`   | „S-a schimbat resursa?” (browserul întreabă de fiecare dată) |
+| `Cache-Control: max-age`   | „Cât timp e bună copia fără să mai întreb?”                  |
 
-Reîncărcați pagina cu **F5**. În coloana **Status** apare `304` pentru pagină.
+## Rezolvare
 
-Reîncărcați acum cu **Ctrl + F5**. Toate răspunsurile sunt `200`: browserul a cerut totul de la zero, fără să trimită `If-None-Match`.
+Creați `/var/www/html/stil/stil.css` (orice regulă CSS, de exemplu `body { font-family: sans-serif; }`).
 
-## 4. Nici măcar nu mai întreba
+Faceți ca fișierele din `/stil/` să fie păstrate de browser **o oră**. Directiva Nginx este `expires`.
 
-Un `304` tot înseamnă o cerere și un răspuns. Pentru fișierele care se schimbă rar, cum sunt stilurile și imaginile, serverul îi poate spune browserului: „păstrează fișierul o oră și nu mă mai întreba”.
+Demonstrați cu `curl -I` că răspunsul conține `Cache-Control: max-age=3600`.
 
-Creați un fișier de stil:
+Blocați? Vedeți [indiciile pentru 4.1](Indicii-Lab4#lab-41).
 
-```bash
-sudo mkdir -p /var/www/html/stil
-echo 'body { font-family: sans-serif; }' | sudo tee /var/www/html/stil/stil.css
-```
+## Problema cache-ului
 
-În `/etc/nginx/sites-available/default`, adăugați un bloc nou:
+Ați schimbat culoarea în `stil.css`. Un vizitator care a intrat pe site acum 10 minute încă vede culoarea veche.
 
-```nginx
-	location /stil/ {
-		expires 1h;
-	}
-```
+> **Întrebare:** de ce? Cum ați putea forța browserul vizitatorului să descarce varianta nouă, fără să-i cereți să șteargă ceva? Gândiți-vă la numele fișierului.
 
-```bash
-sudo nginx -t
-sudo service nginx reload
-curl -I localhost/stil/stil.css
-```
+## Investigație: compresia
 
-Au apărut două antete noi:
-
-```text
-Expires: Mon, 12 Oct 2026 11:54:29 GMT
-Cache-Control: max-age=3600
-```
-
-`max-age=3600` înseamnă că, timp de 3600 de secunde, browserul folosește copia lui fără să mai contacteze serverul.
-
-> **Întrebare:** Ați modificat `stil.css` și ați schimbat culoarea fundalului. Un vizitator care a accesat site-ul acum 10 minute ce culoare vede? Cum ar putea afla cel care a creat site-ul că vizitatorii văd încă varianta veche?
-
-<details>
-<summary>Indiciu</summary>
-
-Browserul vizitatorului nu știe că fișierul s-a schimbat, pentru că nu mai întreabă. Site-urile mari rezolvă problema schimbând numele fișierului la fiecare modificare, de exemplu `stil.v2.css`.
-
-</details>
-
-## 5. Compresia
-
-Creați o pagină mare:
+Creați o pagină mare și un fișier CSS mare:
 
 ```bash
 for i in $(seq 1 2000); do echo "<p>Paragraful $i: un text care se repetă.</p>"; done | sudo tee /var/www/html/mare.html > /dev/null
+for i in $(seq 1 2000); do echo ".clasa-$i { color: #333; margin: 0 auto; }"; done | sudo tee /var/www/html/stil/mare.css > /dev/null
 ```
 
-Măsurați câți octeți primiți, fără și cu compresie:
+Măsurați câți octeți primiți fără și cu antetul `Accept-Encoding: gzip`, prin care clientul spune că acceptă răspunsuri comprimate:
 
 ```bash
 curl -s -o /dev/null -w "%{size_download}\n" localhost/mare.html
 curl -s -o /dev/null -w "%{size_download}\n" -H "Accept-Encoding: gzip" localhost/mare.html
 ```
 
-Cu antetul `Accept-Encoding: gzip`, clientul îi spune serverului că poate primi date comprimate. Browserele trimit acest antet la fiecare cerere.
+Repetați pentru `stil/mare.css`.
 
-Diferența este de zeci de ori. Textul HTML se repetă mult, iar repetițiile se comprimă foarte bine.
-
-Verificați antetul răspunsului:
+**Întrebare:** ce fișier e comprimat și ce fișier nu? Găsiți explicația în configurația efectivă a lui Nginx:
 
 ```bash
-curl -I -H "Accept-Encoding: gzip" localhost/mare.html
+sudo nginx -T | grep gzip
 ```
 
-```text
-Content-Encoding: gzip
-```
+`nginx -T` afișează toată configurația, din toate fișierele, așa cum o vede Nginx.
 
-## 6. Și fișierele CSS?
+## Rezolvare
 
-Creați un fișier CSS mare și repetați măsurătoarea:
+Faceți ca și fișierele CSS și JavaScript să fie comprimate. Puneți setarea într-un fișier nou, `/etc/nginx/conf.d/compresie.conf`, ca să se aplice tuturor site-urilor. Demonstrați cu măsurătoarea și cu antetul `Content-Encoding`.
 
-```bash
-for i in $(seq 1 2000); do echo ".clasa-$i { color: #333; margin: 0 auto; }"; done | sudo tee /var/www/html/stil/mare.css > /dev/null
-curl -s -o /dev/null -w "%{size_download}\n" localhost/stil/mare.css
-curl -s -o /dev/null -w "%{size_download}\n" -H "Accept-Encoding: gzip" localhost/stil/mare.css
-```
+## Checkpoint
 
-De data aceasta, valorile sunt identice. Nginx comprimă implicit doar paginile HTML.
-
-Creați un fișier de configurare:
-
-```bash
-sudo nano /etc/nginx/conf.d/compresie.conf
-```
-
-cu o singură linie:
-
-```nginx
-gzip_types text/css application/javascript;
-```
-
-```bash
-sudo nginx -t
-sudo service nginx reload
-```
-
-Repetați măsurătoarea. Acum și CSS-ul este comprimat.
-
-## Întrebări
-
-1. Cine decide dacă răspunsul se comprimă: clientul, serverul sau amândoi?
-2. Imaginile JPEG și PNG sunt deja comprimate. Ce credeți că s-ar întâmpla dacă le-ați comprima din nou cu gzip?
-3. Care metodă economisește mai mult pentru un vizitator care revine pe site a doua zi: `ETag` sau `max-age`?
+* Cine decide dacă un răspuns se comprimă: clientul, serverul sau amândoi?
+* Imaginile JPEG și PNG sunt deja comprimate. Ce s-ar întâmpla dacă le-ați comprima din nou?
+* Un vizitator revine a doua zi. Care mecanism îl ajută mai mult: `ETag` sau `max-age`? Dar dacă revine după 10 minute?
 
 **Pasul următor:** [2. Analiza jurnalelor](Lab4.2-Analiza-jurnalelor)

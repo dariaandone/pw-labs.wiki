@@ -4,7 +4,7 @@
 
 Nginx servește fișierele aflate în folderul:
 
-```text id="0w0gks"
+```text
 /var/www/html
 ```
 
@@ -16,13 +16,13 @@ Acesta este folderul din care vom publica paginile site-ului nostru.
 
 Executați:
 
-```bash id="w7p7ch"
+```bash
 ls -l /var/www/html
 ```
 
 Ar trebui să vedeți un fișier numit:
 
-```text id="lq7lq7"
+```text
 index.nginx-debian.html
 ```
 
@@ -32,13 +32,13 @@ Acesta este fișierul care conține pagina implicită **Welcome to nginx!**.
 
 Creați un fișier nou:
 
-```bash id="g0s2ps"
+```bash
 sudo nano /var/www/html/index.html
 ```
 
 Introduceți următorul cod:
 
-```html id="2o6e2e"
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -72,7 +72,7 @@ Ar trebui să vedeți acum pagina voastră în locul paginii **Welcome to nginx!
 
 Executați:
 
-```bash id="6n4xaq"
+```bash
 curl localhost
 ```
 
@@ -84,7 +84,7 @@ Atunci când este solicitată pagina principală `/`, Nginx caută un fișier de
 
 În cazul nostru, fișierul:
 
-```text id="o3s3a5"
+```text
 /var/www/html/index.html
 ```
 
@@ -98,7 +98,7 @@ Anterior, deoarece nu exista `index.html`, Nginx afișa pagina implicită `index
 
 Modificați textul din:
 
-```html id="4hsh2w"
+```html
 <h1>Salut din serverul meu!</h1>
 ```
 
@@ -106,7 +106,7 @@ Modificați textul din:
 
 De exemplu:
 
-```html id="1zpqky"
+```html
 <h1>Bine ați venit pe serverul meu!</h1>
 ```
 
