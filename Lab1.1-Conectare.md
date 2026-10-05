@@ -118,7 +118,7 @@ web5
 
 Dacă primiți numele containerului, conexiunea SSH funcționează.
 
-## Întrebare de reflecție
+## Întrebare
 
 Ce înseamnă `-p` în comanda:
 
