@@ -85,7 +85,7 @@ Verificați că pagina voastră din Lab 1 este tot pe portul 80.
 
 **Predicție:** dacă accesați `http://IP:8080` din browser, ce se va întâmpla?
 
-Încercați. Explicați rezultatul folosind schema din [Mediul de lucru](Lab1-0-Mediul-de-lucru).
+Încercați. Explicați rezultatul folosind schema din [Mediul de lucru](Lab1.0-Mediul-de-lucru).
 
 ## Checkpoint
 

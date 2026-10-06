@@ -8,7 +8,7 @@ La sfârșitul laboratorului veți avea propriul server web, instalat și config
 
 ### Pașii laboratorului
 
-1. [Mediul de lucru](Lab1-0-Mediul-de-lucru) — containerul și mediul de laborator
+1. [Mediul de lucru](Lab1.0-Mediul-de-lucru) — containerul și mediul de laborator
 
 2. [Conectarea](Lab1.1-Conectare) — SSH și VS Code
 
