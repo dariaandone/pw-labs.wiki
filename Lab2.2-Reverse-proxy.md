@@ -108,15 +108,6 @@ sudo tail -n 1 /var/log/apache2/access.log
 > [!WARNING]
 > Aceste antete trebuie tratate ca informații de încredere doar atunci când provin de la un proxy de încredere. Un client direct le poate falsifica.
 
-## Experiment: ce altceva pierde backend-ul?
-
-Pe lângă adresa clientului, Apache nu știe nici ce nume a scris clientul în bara de adrese, nici dacă a folosit HTTP sau HTTPS. Pentru acestea există antetele `X-Forwarded-Host` și `X-Forwarded-Proto`.
-
-1. Adăugați-le în blocul `location /apache/`, folosind variabilele Nginx potrivite.
-2. Adăugați-le în `LogFormat`-ul lui Apache, la fel ca `X-Forwarded-For`.
-3. **Predicție:** ce valori vor apărea când accesați `/apache/` din browser? Verificați în jurnal.
-
-> **Întrebare:** în Lab 3.3 veți configura HTTPS pe Nginx. Ce valoare ar primi atunci Apache în `X-Forwarded-Proto` și de ce ar putea avea nevoie de ea?
 
 ## Checkpoint
 
