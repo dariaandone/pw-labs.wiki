@@ -3,21 +3,15 @@
 > [!TIP]
 > Pentru fiecare provocare: formulați o predicție, faceți modificarea, demonstrați rezultatul cu o comandă. Puteți folosi un AI pentru explicații, dar verificați comenzile înainte de a le executa.
 
-## 1. Prea multe cereri
+## 1. Rafale permise
 
-Un program trimite sute de cereri pe secundă către grupul `echipa` din Lab 2 și poate bloca serverele din spate.
+Limita din [Lab 3.4](Lab3.4-Limitarea-cererilor) respinge și utilizatori obișnuiți: o pagină reală cere deodată HTML-ul, stilurile și imaginile, adică mai multe cereri în aceeași fracțiune de secundă.
 
-Limitați cererile către `/echipa/` la **2 pe secundă de la fiecare adresă IP**. Cererile peste limită trebuie respinse cu codul `429 Too Many Requests`.
+Păstrați limita de 2 cereri pe secundă, dar permiteți o **rafală scurtă** de până la 5 cereri peste limită, fără ca acestea să fie întârziate. Căutați în documentația directivei care aplică limita.
 
-Directivele de care aveți nevoie: `limit_req_zone`, `limit_req` și `limit_req_status`. Atenție: prima se pune într-un fișier din `/etc/nginx/conf.d/`, nu într-un bloc `server`.
+**Predicție:** din 20 de cereri trimise în rafală, câte vor trece acum? Verificați cu aceeași buclă ca în Lab 3.4.
 
-Demonstrați cu:
-
-```bash
-for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code} " localhost/echipa/; done; echo
-```
-
-**Întrebări:** cererile respinse au ajuns la Apache? Demonstrați cu jurnalul lui. Ce problemă ar apărea dacă toți studenții unei facultăți ies pe internet prin aceeași adresă IP?
+**Întrebare:** ce s-ar întâmpla cu cererile din rafală dacă ați permite rafala, dar fără opțiunea care le trimite imediat?
 
 ## 2. Parola doar prin HTTPS
 

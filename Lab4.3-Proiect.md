@@ -6,6 +6,8 @@ Până acum ați urmat pași dați. În acest proiect primiți doar **cerințele
 
 > [!TIP]
 > Toate cerințele au fost rezolvate deja, separat, în laboratoarele anterioare. Lângă fiecare cerință găsiți pagina unde a apărut. Recitiți-o dacă nu știți cum să începeți.
+>
+> Nu este obligatoriu să folosiți aceeași configurație ca în laboratoarele anterioare. Trebuie respectat comportamentul cerut.
 
 ## Comanda clientului
 

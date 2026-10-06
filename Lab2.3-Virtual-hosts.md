@@ -4,7 +4,7 @@
 
 ## Problema
 
-În Lab 1.6, al doilea site a primit un port separat (3000). Pe internet însă toate site-urile folosesc portul 80 (sau 443 pentru HTTPS), iar pe o singură adresă IP pot fi găzduite sute de site-uri.
+În Lab 1.6, al doilea site a primit un port separat (3000). Vizitatorii nu scriu însă porturi în bara de adrese. În mod obișnuit, HTTP folosește portul 80, iar HTTPS portul 443. Mai multe site-uri pot fi găzduite pe aceeași adresă IP folosind virtual hosts și informația din antetul `Host`. Pe o singură adresă IP pot exista sute de site-uri.
 
 > **Întrebare:** Dacă adresa IP și portul sunt aceleași pentru toate site-urile, ce altă informație ar putea folosi serverul ca să le deosebească?
 

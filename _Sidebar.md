@@ -22,6 +22,7 @@
 - [1. Permisiuni](Lab3.1-Permisiuni)
 - [2. Autentificare](Lab3.2-Autentificare)
 - [3. HTTPS](Lab3.3-HTTPS)
+- [4. Limitarea cererilor](Lab3.4-Limitarea-cererilor)
 - [Provocări](Lab3-Provocari) · [Indicii](Indicii-Lab3)
 
 **Laborator 4**

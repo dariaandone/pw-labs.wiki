@@ -56,7 +56,7 @@ sudo tail -n 20 /var/log/nginx/error.log
 sudo tail -f /var/log/nginx/access.log
 ```
 
-Jurnalul de erori spune aproape mereu cauza exactă: fișierul, permisiunea, serverul din spate care nu răspunde.
+Jurnalul de erori oferă adesea informația care lipsește din răspunsul HTTP și poate indica serverul, fișierul, permisiunea sau backend-ul implicat.
 
 **6. Serverul din spate răspunde?**
 

@@ -32,10 +32,12 @@ Modificați acum un cuvânt în `/var/www/html/index.html` și repetați **exact
 
 Un `304` tot înseamnă o cerere și un răspuns. Pentru fișiere care se schimbă rar, serverul poate spune: „păstrează fișierul un timp și nu mă mai întreba deloc”. Asta face antetul `Cache-Control: max-age=SECUNDE`.
 
-| Mecanism                   | Întrebarea la care răspunde                                 |
-| -------------------------- | ----------------------------------------------------------- |
-| `ETag` / `Last-Modified`   | „S-a schimbat resursa?” (browserul întreabă de fiecare dată) |
-| `Cache-Control: max-age`   | „Cât timp e bună copia fără să mai întreb?”                  |
+| Mecanism                   | Rol            | Întrebarea la care răspunde                                 |
+| -------------------------- | -------------- | ----------------------------------------------------------- |
+| `ETag` / `Last-Modified`   | **validator**  | „S-a schimbat resursa față de copia mea?”                   |
+| `Cache-Control: max-age`   | **prospețime** | „Cât timp poate fi folosită copia fără să mai întreb?”      |
+
+`ETag` și `Last-Modified` permit validarea unei reprezentări atunci când clientul face o cerere de validare (cu `If-None-Match` sau `If-Modified-Since`). `max-age` stabilește perioada în care reprezentarea poate fi considerată proaspătă (*fresh*), fără o nouă validare. Abia după expirarea ei browserul folosește validatorul.
 
 ## Rezolvare
 
@@ -71,7 +73,7 @@ curl -s -o /dev/null -w "%{size_download}\n" -H "Accept-Encoding: gzip" localhos
 
 Repetați pentru `stil/mare.css`.
 
-**Întrebare:** ce fișier e comprimat și ce fișier nu? Găsiți explicația în configurația efectivă a lui Nginx:
+**Întrebare:** ce fișier e comprimat și ce fișier nu? Nu presupuneți ce comprimă Nginx „de obicei”. În configurația acestui laborator, observați ce tipuri sunt comprimate și inspectați configurația efectivă:
 
 ```bash
 sudo nginx -T | grep gzip
@@ -88,5 +90,14 @@ Faceți ca și fișierele CSS și JavaScript să fie comprimate. Puneți setarea
 * Cine decide dacă un răspuns se comprimă: clientul, serverul sau amândoi?
 * Imaginile JPEG și PNG sunt deja comprimate. Ce s-ar întâmpla dacă le-ați comprima din nou?
 * Un vizitator revine a doua zi. Care mecanism îl ajută mai mult: `ETag` sau `max-age`? Dar dacă revine după 10 minute?
+* Ce comandă ați folosit pentru a demonstra că un răspuns este comprimat? Ce linie din rezultat o dovedește?
+
+## Challenge
+
+Pagina principală `index.html` se schimbă des, iar fișierele din `/stil/` au versiunea în nume (de exemplu `stil.v2.css`).
+
+1. Faceți ca browserul să **revalideze** `index.html` la fiecare utilizare (să-l poată păstra, dar să întrebe serverul de fiecare dată). Căutați valorile posibile ale antetului `Cache-Control` și directiva Nginx care adaugă un antet la răspuns.
+2. **Predicție:** cu această setare, ce cod veți vedea în **F12 → Network** la reîncărcarea paginii, dacă `index.html` nu s-a schimbat?
+3. Demonstrați cu `curl -I` antetul primit pentru `index.html` și pentru `stil/stil.css`.
 
 **Pasul următor:** [2. Analiza jurnalelor](Lab4.2-Analiza-jurnalelor)

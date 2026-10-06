@@ -14,7 +14,7 @@ flowchart LR
 ```
 
 > [!NOTE]
-> În laborator, cele două servere din spate rulează în același container, pe porturi diferite. Este o **simulare** a arhitecturii. Pe un sistem real ar fi calculatoare separate.
+> În laborator, cele două servere din spate rulează în același container, pe porturi diferite. Este o **simulare pedagogică** a arhitecturii, nu o configurație de producție: dacă acest container se oprește, cad toate serverele deodată. Pe un sistem real, serverele din spate ar fi calculatoare separate.
 
 ## Pregătire
 
@@ -22,26 +22,13 @@ Al doilea server din spate va fi un site Nginx pe portul 8081, cu pagina **Răsp
 
 Verificați: `curl localhost:8081`.
 
-## Directiva nouă
+## Găsiți mecanismul
 
-Un grup de servere se definește cu `upstream`, iar numele grupului se folosește apoi în `proxy_pass`, în locul unei adrese:
-
-```nginx
-upstream echipa {
-    server 127.0.0.1:8080;
-    server 127.0.0.1:8081;
-}
-```
-
-```nginx
-location /echipa/ {
-    proxy_pass http://echipa/;
-}
-```
+În Lab 2.2, `proxy_pass` a primit adresa unui singur server. Acum Nginx trebuie să trimită cererile către două backend-uri. Găsiți mecanismul Nginx care reprezintă un grup de servere backend și cum se folosește grupul în `proxy_pass`.
 
 ## Rezolvare
 
-Puneți blocul `upstream` în fișierul `balansare`, iar blocul `location` în site-ul implicit. Testați și aplicați.
+Definiți grupul, cu numele `echipa`, în fișierul `balansare`. Faceți ca cererile care încep cu `/echipa/` din site-ul implicit să fie trimise către acest grup, la fel cum `/apache/` e trimis către Apache. Testați și aplicați.
 
 Blocați? Vedeți [indiciile pentru 2.4](Indicii-Lab2#lab-24).
 
@@ -57,16 +44,28 @@ for i in $(seq 1 6); do curl -s localhost/echipa/; done
 
 ## Experiment: un server cade
 
-**Predicție:** opriți Apache. Ce vor primi clienții care accesează `/echipa/`? Dar cei care accesează `/apache/`?
+Opriți unul dintre backend-uri și preziceți ce va primi clientul înainte să testați.
 
 ```bash
 sudo service apache2 stop
-for i in $(seq 1 6); do curl -s localhost/echipa/; done
-curl -I localhost/apache/
-sudo tail -n 3 /var/log/nginx/error.log
 ```
 
-Comparați rezultatele cu predicția. Ce înseamnă codul primit pe `/apache/`? Ce scrie în jurnalul de erori?
+**Predicție:** notați ce vor primi clienții care accesează `/echipa/` și ce vor primi cei care accesează `/apache/`. Abia apoi testați:
+
+```bash
+for i in $(seq 1 6); do curl -s localhost/echipa/; done
+curl -I localhost/apache/
+```
+
+Comparați rezultatele cu predicția.
+
+**Investigație:** ce cod a primit `/apache/`? Găsiți în jurnalele Nginx dovada care explică acest cod:
+
+* ce scrie în `/var/log/nginx/error.log` despre conexiunea către backend?
+* ce cod apare pentru aceste cereri în `/var/log/nginx/access.log`?
+* a ajuns vreuna dintre cereri în jurnalul lui Apache?
+
+Formulați cauza într-o propoziție: cine a generat răspunsul `502 Bad Gateway` și de ce.
 
 Porniți Apache la loc:
 

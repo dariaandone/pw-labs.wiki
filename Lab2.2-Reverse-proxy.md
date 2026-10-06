@@ -23,21 +23,15 @@ flowchart LR
 
 Un server care primește cererile și le trimite altui server se numește **reverse proxy**. Majoritatea site-urilor mari funcționează așa: un server în față, aplicațiile în spate.
 
-## Directiva nouă
+## Găsiți directiva
 
-În Nginx, un bloc `location` poate trimite cererile mai departe, în loc să servească fișiere:
-
-```nginx
-location /adresa/ {
-    proxy_pass http://ADRESA:PORT;
-}
-```
+Până acum, un bloc `location` a servit fișiere dintr-un folder. Acum Nginx trebuie să primească cererea și să o trimită către backend-ul Apache. Găsiți directiva Nginx necesară pentru această operație. Căutați în documentația Nginx, la modulul `ngx_http_proxy_module`.
 
 ## Rezolvare
 
-În configurația site-ului implicit (`/etc/nginx/sites-available/default`), adăugați un bloc care trimite toate cererile care încep cu `/apache/` către Apache.
+În configurația site-ului implicit (`/etc/nginx/sites-available/default`), adăugați un bloc `location` care trimite toate cererile care încep cu `/apache/` către Apache.
 
-Scrieți `proxy_pass` **fără `/` la final** (`http://127.0.0.1:8080`). Testați, aplicați și verificați:
+Scrieți adresa lui Apache **fără `/` la final** (`http://127.0.0.1:8080`). Testați, aplicați și verificați:
 
 ```bash
 sudo nginx -t
@@ -57,7 +51,14 @@ Primiți o eroare `404`. Dar cine a generat-o?
 
 ## Experiment: o singură bară
 
-**Predicție:** ce se schimbă dacă scrieți `proxy_pass http://127.0.0.1:8080/;`, cu `/` la final?
+Comparați cele două variante:
+
+```nginx
+proxy_pass http://127.0.0.1:8080;
+proxy_pass http://127.0.0.1:8080/;
+```
+
+**Predicție:** ce se schimbă dacă scrieți a doua variantă, cu `/` la final?
 
 Modificați, aplicați și repetați `curl` și citirea jurnalului Apache.
 
@@ -83,13 +84,12 @@ Accesați `/apache/` din browser de câteva ori. Comparați prima coloană din c
 
 ## Rezolvare: transmiteți adresa reală
 
-Nginx poate adăuga la cerere antetul standard `X-Forwarded-For`, cu adresa clientului real:
+Faceți ca Nginx să adauge la cererea trimisă lui Apache antetul `X-Forwarded-For`, cu adresa clientului real. Aveți nevoie de:
 
-```nginx
-proxy_set_header X-Forwarded-For $remote_addr;
-```
+* directiva din modulul proxy care setează un antet al cererii trimise mai departe;
+* variabila Nginx care conține adresa clientului.
 
-Adăugați directiva în blocul vostru. Apoi, ca s-o vedeți, schimbați formatul jurnalului Apache. În `/etc/apache2/sites-available/000-default.conf`, înlocuiți linia `CustomLog` cu:
+Ca să vedeți rezultatul, schimbați formatul jurnalului Apache. În `/etc/apache2/sites-available/000-default.conf`, înlocuiți linia `CustomLog` cu:
 
 ```apache
 LogFormat "%h -> client real: %{X-Forwarded-For}i \"%r\" %>s" proxy
@@ -119,6 +119,19 @@ Blocați? Vedeți [indiciile pentru 2.2](Indicii-Lab2#lab-22).
 curl -H "X-Forwarded-For: 1.2.3.4" localhost:8080
 sudo tail -n 1 /var/log/apache2/access.log
 ```
+
+> [!WARNING]
+> Aceste antete trebuie tratate ca informații de încredere doar atunci când provin de la un proxy de încredere. Un client direct le poate falsifica.
+
+## Experiment: ce altceva pierde backend-ul?
+
+Pe lângă adresa clientului, Apache nu știe nici ce nume a scris clientul în bara de adrese, nici dacă a folosit HTTP sau HTTPS. Pentru acestea există antetele `X-Forwarded-Host` și `X-Forwarded-Proto`.
+
+1. Adăugați-le în blocul `location /apache/`, folosind variabilele Nginx potrivite.
+2. Adăugați-le în `LogFormat`-ul lui Apache, la fel ca `X-Forwarded-For`.
+3. **Predicție:** ce valori vor apărea când accesați `/apache/` din browser? Verificați în jurnal.
+
+> **Întrebare:** în Lab 3.3 veți configura HTTPS pe Nginx. Ce valoare ar primi atunci Apache în `X-Forwarded-Proto` și de ce ar putea avea nevoie de ea?
 
 ## Checkpoint
 

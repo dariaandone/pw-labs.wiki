@@ -71,6 +71,34 @@ Completați tabelul:
 | „Bună, Ana!” după autentificare                      |                |                                 |
 | Verificarea orei introduse, înainte de trimitere     |                |                                 |
 
+## Server web și server de aplicație
+
+O aplicație web are, de obicei, mai multe componente, fiecare cu altă responsabilitate:
+
+```text
+Browser
+   ↓
+Nginx (server web)
+   ↓
+Server de aplicație
+   ↓
+Bază de date
+```
+
+Asociați fiecare cerință cu componenta responsabilă:
+
+| Cerință                                                   | Componenta responsabilă |
+| --------------------------------------------------------- | ----------------------- |
+| Fișiere statice (HTML, CSS, imagini care nu se schimbă)    |                         |
+| Logică (de exemplu, verificarea că ora rezervării e liberă) |                         |
+| Autentificare (cine este utilizatorul)                    |                         |
+| Date (rezervările, conturile)                             |                         |
+| Personalizare („Bună, Ana!”)                              |                         |
+
+> **Întrebare:** în Lab 3.2, autentificarea a făcut-o chiar Nginx. De ce nu ajunge acel mecanism pentru „Bună, Ana!”?
+
+Verificați răspunsurile în [indiciile pentru 4.4](Indicii-Lab4#lab-44).
+
 ## Arhitectura unei aplicații web
 
 Desenați cum ar trebui să arate sistemul pentru cererile proprietarului. Folosiți ce știți despre reverse proxy din Lab 2.2.

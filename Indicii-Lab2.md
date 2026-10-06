@@ -29,7 +29,9 @@ Folderul `/var/www/apache` nu există. Creați-l, puneți în el `index.html`, a
 </details>
 
 <details>
-<summary>Soluția completă</summary>
+<summary>Arată soluția completă</summary>
+
+Soluția folosește portul 8080, cel din exemplele paginilor următoare. Orice port liber, verificat cu `sudo ss -tlnp`, funcționează la fel.
 
 ```bash
 sudo mkdir -p /var/www/apache
@@ -52,6 +54,8 @@ sudo service apache2 start
 curl localhost:8080
 ```
 
+Apache nu putea porni pentru că încerca să asculte pe `0.0.0.0:80`, combinație deja ocupată de Nginx.
+
 </details>
 
 ## Lab 2.2
@@ -59,9 +63,9 @@ curl localhost:8080
 Reverse proxy.
 
 <details>
-<summary>Indiciul 1</summary>
+<summary>Indiciul 1: directiva</summary>
 
-Blocul nou se pune în interiorul blocului `server { }` din `/etc/nginx/sites-available/default`, de exemplu imediat după acolada de închidere a blocului `location / { }`.
+Directiva este `proxy_pass`. Primește adresa serverului din spate, de exemplu `http://127.0.0.1:8080`. Blocul nou se pune în interiorul blocului `server { }` din `/etc/nginx/sites-available/default`, de exemplu imediat după acolada de închidere a blocului `location / { }`.
 
 </details>
 
@@ -73,7 +77,14 @@ Fără `/` la final, Nginx trimite adresa întreagă (`/apache/`). Cu `/` la fin
 </details>
 
 <details>
-<summary>Soluția completă</summary>
+<summary>Indiciul 3: antetele</summary>
+
+Directiva este `proxy_set_header NUME VALOARE;`. Variabilele Nginx potrivite: `$remote_addr` (adresa clientului), `$host` (numele cerut de client), `$scheme` (`http` sau `https`). În `LogFormat`, un antet al cererii se scrie `%{Nume-Antet}i`.
+
+</details>
+
+<details>
+<summary>Arată soluția completă</summary>
 
 În `/etc/nginx/sites-available/default`:
 
@@ -81,6 +92,8 @@ Fără `/` la final, Nginx trimite adresa întreagă (`/apache/`). Cu `/` la fin
 	location /apache/ {
 		proxy_pass http://127.0.0.1:8080/;
 		proxy_set_header X-Forwarded-For $remote_addr;
+		proxy_set_header X-Forwarded-Host $host;
+		proxy_set_header X-Forwarded-Proto $scheme;
 	}
 ```
 
@@ -90,6 +103,14 @@ Fără `/` la final, Nginx trimite adresa întreagă (`/apache/`). Cu `/` la fin
 	LogFormat "%h -> client real: %{X-Forwarded-For}i \"%r\" %>s" proxy
 	CustomLog ${APACHE_LOG_DIR}/access.log proxy
 ```
+
+Pentru experimentul cu `X-Forwarded-Host` și `X-Forwarded-Proto`, formatul extins:
+
+```apache
+	LogFormat "%h -> client real: %{X-Forwarded-For}i host: %{X-Forwarded-Host}i proto: %{X-Forwarded-Proto}i \"%r\" %>s" proxy
+```
+
+Prin HTTP, `X-Forwarded-Proto` este `http`. Dacă Nginx primește cererea prin HTTPS și o trimite mai departe prin HTTP, Apache vede o conexiune HTTP; doar antetul îi spune că, de fapt, clientul a folosit HTTPS, de exemplu ca să construiască adrese corecte în pagini.
 
 ```bash
 sudo nginx -t && sudo service nginx reload
@@ -121,7 +142,14 @@ sudo ln -s /etc/nginx/sites-available/vhosts /etc/nginx/sites-enabled/vhosts
 </details>
 
 <details>
-<summary>Soluția completă</summary>
+<summary>Indiciul 3: numele necunoscut</summary>
+
+Pe linia `listen` din `/etc/nginx/sites-available/default` apare un cuvânt în plus după port. Căutați în documentația directivei `listen` ce înseamnă.
+
+</details>
+
+<details>
+<summary>Arată soluția completă</summary>
 
 ```bash
 sudo mkdir -p /var/www/blog /var/www/magazin
@@ -160,21 +188,28 @@ Pentru un nume necunoscut răspunde site-ul implicit, cel marcat cu `default_ser
 Load balancing.
 
 <details>
-<summary>Indiciul 1</summary>
+<summary>Indiciul 1: mecanismul</summary>
+
+Un grup de servere se definește cu un bloc `upstream NUME { ... }`, care conține câte o linie `server ADRESA:PORT;` pentru fiecare backend. În `proxy_pass` scrieți apoi `http://NUME/`, în locul unei adrese.
+
+</details>
+
+<details>
+<summary>Indiciul 2: unde se pun blocurile</summary>
 
 Fișierul `balansare` poate conține atât blocul `upstream`, cât și blocul `server` pentru portul 8081. Blocul `location /echipa/` merge în site-ul implicit, lângă `location /apache/`.
 
 </details>
 
 <details>
-<summary>Indiciul 2</summary>
+<summary>Indiciul 3: eroarea de la nginx -t</summary>
 
 `upstream` nu se pune în interiorul unui bloc `server`. Este un bloc separat, la același nivel cu `server`.
 
 </details>
 
 <details>
-<summary>Soluția completă</summary>
+<summary>Arată soluția completă</summary>
 
 ```bash
 sudo mkdir -p /var/www/serverb
@@ -208,7 +243,7 @@ sudo ln -s /etc/nginx/sites-available/balansare /etc/nginx/sites-enabled/balansa
 sudo nginx -t && sudo service nginx reload
 ```
 
-Cu Apache oprit, `/echipa/` merge (Nginx încearcă celălalt server), iar `/apache/` răspunde `502 Bad Gateway`: Nginx funcționează, dar serverul din spate nu răspunde. Cu ambele oprite, și `/echipa/` răspunde `502`.
+Cu Apache oprit, `/echipa/` merge (Nginx încearcă celălalt server), iar `/apache/` răspunde `502 Bad Gateway`: Nginx funcționează, dar serverul din spate nu răspunde. Dovada este în jurnalul de erori Nginx, o linie de tipul `connect() failed (111: Connection refused) while connecting to upstream`. În jurnalul Apache nu apare nimic: cererea nu a ajuns la el. Cu ambele oprite, și `/echipa/` răspunde `502`.
 
 </details>
 

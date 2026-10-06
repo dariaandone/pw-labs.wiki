@@ -2,7 +2,162 @@
 
 Căutați **simptomul**, adică ce vedeți, nu laboratorul. Pentru metoda generală, vedeți [Cum depanezi un server web](Depanare).
 
-## Conectarea
+Pagina nu vă dă reparația gata făcută. Pentru fiecare simptom găsiți ce înseamnă, ce să verificați și ce ipoteze să testați. Reparația o alegeți după ce ați găsit dovada.
+
+## Simptomele principale
+
+### `Connection refused`
+
+**Ce înseamnă:** conexiunea a fost refuzată înainte de orice cerere HTTP. Niciun program nu ascultă pe acea adresă și acel port. Nu există cod HTTP, pentru că nimeni nu a răspuns.
+
+**Ce verificați:** rulează serverul? Pe ce port ascultă de fapt? Ați încercat portul corect?
+
+**Comenzi:**
+
+```bash
+curl -v http://localhost:PORT
+sudo ss -tlnp
+service nginx status
+```
+
+**Jurnal:** `/var/log/nginx/error.log`, pentru erori de la pornire.
+
+**Ipoteze posibile:**
+
+* serviciul este oprit (de exemplu după repornirea containerului);
+* serverul ascultă pe alt port decât cel încercat;
+* site-ul nu este activat în `sites-enabled` sau nu s-a făcut `reload`;
+* (prin `proxy_pass`) Nginx primește `Connection refused` de la backend și îl transformă în `502`, vedeți mai jos.
+
+### `Address already in use`
+
+**Ce înseamnă:** un server nu poate porni pentru că altcineva ascultă deja pe aceeași combinație adresă IP + port. Apare ca `bind() ... failed (98: Address already in use)` la Nginx sau `could not bind to address` la Apache.
+
+**Ce verificați:** cine ocupă portul? Pe ce port încearcă să asculte serverul care nu pornește și unde este stabilit acel port în configurația lui?
+
+**Comenzi:**
+
+```bash
+sudo ss -tlnp
+grep -rn "Listen" /etc/apache2/
+grep -rn "listen" /etc/nginx/sites-enabled/
+```
+
+**Jurnal:** mesajul afișat la `service ... start`, `/var/log/nginx/error.log`, `/var/log/apache2/error.log`.
+
+**Ipoteze posibile:**
+
+* două servere diferite configurate pe același port;
+* același port definit în două fișiere ale aceluiași server;
+* o instanță veche a serverului încă rulează.
+
+### `403 Forbidden`
+
+**Ce înseamnă:** serverul a înțeles cererea, dar refuză să o servească, oricine ați fi.
+
+**Ce verificați:** ce scrie în jurnalul de erori pentru această cerere? Poate `www-data` să citească fișierul și să traverseze **toate** folderele de pe drum? Există o regulă care blochează cererea?
+
+**Comenzi:**
+
+```bash
+curl -I localhost/CALE
+ls -l /var/www/.../fisier
+ls -ld /var/www/.../folder
+namei -l /var/www/.../fisier
+```
+
+**Jurnal:** `sudo tail -n 3 /var/log/nginx/error.log`. Mesajul diferă după cauză:
+
+| Mesaj în jurnal                    | Direcția de investigat                       |
+| ---------------------------------- | -------------------------------------------- |
+| `Permission denied`                | permisiunile fișierului sau ale folderelor   |
+| `directory index ... is forbidden` | ați cerut un folder fără fișier de index     |
+| `access forbidden by rule`         | o regulă `deny` din configurație             |
+
+**Ipoteze posibile:** fișier fără drept de citire pentru „ceilalți”, folder fără `x`, folder fără `index.html`, regulă `deny`.
+
+### `404 Not Found`
+
+**Ce înseamnă:** serverul nu a găsit resursa cerută. Atenție: nu spune **care** server și nici **de ce**.
+
+**Ce verificați:** cererea ajunge la site-ul corect? Ce cale a căutat serverul pe disc? Cine a generat 404-ul, Nginx sau un backend?
+
+**Comenzi:**
+
+```bash
+curl -v -H "Host: NUME" localhost/CALE
+sudo nginx -T | grep -n "server_name\|root"
+namei -l /var/www/.../fisier
+```
+
+**Jurnal:** `/var/log/nginx/error.log` (de exemplu `open() ... failed (2: No such file or directory)` sau `stat() ... failed (13: Permission denied)`), iar pentru `proxy_pass` și jurnalul backend-ului, de exemplu `/var/log/apache2/access.log`.
+
+**Ipoteze posibile:**
+
+* a răspuns alt site (`server_name`, antetul `Host`, `default_server`);
+* `root` indică alt folder;
+* un folder de pe drum nu are drept de traversare, iar `try_files` raportează asta ca `404`;
+* cu `proxy_pass`, backend-ul a primit altă cale decât credeți (bara de la final).
+
+### `401 Unauthorized`
+
+**Ce înseamnă:** zona cere autentificare, iar cererea nu a trimis date valide. „Nu știu cine sunteți”, spre deosebire de `403`.
+
+**Ce verificați:** răspunsul conține antetul `WWW-Authenticate`? Cererea trimite antetul `Authorization`? Utilizatorul există în fișierul de parole?
+
+**Comenzi:**
+
+```bash
+curl -v localhost/admin/
+curl -v -u utilizator:parola localhost/admin/
+sudo cat /etc/nginx/.htpasswd
+```
+
+**Jurnal:** `/var/log/nginx/error.log` (de exemplu `user "..." was not found` sau `password mismatch`), iar în `access.log` utilizatorul apare pe a treia coloană.
+
+**Ipoteze posibile:**
+
+* nu s-au trimis utilizatorul și parola;
+* fișierul de parole a fost suprascris (un al doilea utilizator creat tot cu `-c`);
+* `auth_basic_user_file` indică alt fișier;
+* browserul retrimite o parolă veche, ținută minte (testați într-o fereastră privată).
+
+### `429 Too Many Requests`
+
+**Ce înseamnă:** clientul a trimis mai multe cereri decât permite limita. Este un răspuns al lui Nginx, nu al backend-ului. Dacă limita e configurată fără un cod explicit, Nginx răspunde `503 Service Unavailable`.
+
+**Ce verificați:** există o limită pe acest `location`? Ce rată permite? Ce cod e configurat pentru cererile respinse?
+
+**Comenzi:**
+
+```bash
+for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code} " localhost/CALE; done; echo
+sudo nginx -T | grep -n "limit_req"
+```
+
+**Jurnal:** în `/var/log/nginx/error.log` apare `limiting requests ... by zone "..."`.
+
+**Ipoteze posibile:** limita este comportamentul dorit; limita e prea strictă pentru utilizatori reali; mai mulți clienți ies prin aceeași adresă IP.
+
+### `502 Bad Gateway`
+
+**Ce înseamnă:** Nginx funcționează, dar nu a primit un răspuns valid de la serverul din spate. Codul este generat de Nginx.
+
+**Ce verificați:** rulează backend-ul? Ascultă pe adresa și portul din `proxy_pass` sau `upstream`? Răspunde dacă îl întrebați direct?
+
+**Comenzi:**
+
+```bash
+curl -v http://localhost:PORT_BACKEND
+sudo ss -tlnp
+service apache2 status
+```
+
+**Jurnal:** în `/var/log/nginx/error.log` apare de obicei `connect() failed (111: Connection refused) while connecting to upstream`. În jurnalul backend-ului cererea nu apare deloc.
+
+**Ipoteze posibile:** backend oprit, port greșit în `proxy_pass` sau `upstream`, toate serverele unui grup căzute.
+
+## Alte simptome
 
 ### `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!`
 
@@ -18,26 +173,6 @@ Conectați-vă din nou și răspundeți `yes`.
 
 În PowerShell, `curl` este alt program. Folosiți `curl.exe`.
 
-## Nu primesc niciun răspuns HTTP
-
-### `Connection refused`
-
-Niciun program nu ascultă pe acel port.
-
-* Rulează serverul? `service nginx status`
-* Ascultă pe portul pe care îl încercați? `sudo ss -tlnp`
-* Ați activat site-ul (legătura din `sites-enabled`) și ați rulat `reload`?
-
-### Serverul nu pornește: `Address already in use`
-
-Alt program folosește deja portul:
-
-```bash
-sudo ss -tlnp
-```
-
-La Apache, portul apare în două fișiere: `ports.conf` și `000-default.conf`.
-
 ### `nginx -t` afișează o eroare
 
 Mesajul indică fișierul și linia. Cauze frecvente: lipsește `;`, o acoladă nu are pereche, o directivă e scrisă greșit sau e pusă în locul greșit (de exemplu `upstream` sau `limit_req_zone` în interiorul unui `server`). Nu rulați `reload` până nu trece testul.
@@ -50,8 +185,6 @@ Același nume e definit de două ori, de obicei într-un fișier copiat sau o le
 ls -l /etc/nginx/sites-enabled
 ```
 
-## Răspunde, dar cu eroare
-
 ### `400 The plain HTTP request was sent to HTTPS port`
 
 Ați accesat portul HTTPS cu `http://`. Folosiți `https://`.
@@ -60,47 +193,9 @@ Ați accesat portul HTTPS cu `http://`. Folosiți `https://`.
 
 Invers: ați accesat cu `https://` un port care vorbește HTTP simplu. Verificați portul și că `listen 443` este urmat de `ssl`.
 
-### `401 Unauthorized`
-
-Zona cere parolă.
-
-* Ați trimis utilizatorul și parola? (`curl -u utilizator:parola`)
-* Parola corectă e refuzată? Dacă ați creat un al doilea utilizator tot cu `-c`, fișierul a fost suprascris. Verificați cu `sudo cat /etc/nginx/.htpasswd`.
-* În browser, parola veche e ținută minte până la închidere. Folosiți o fereastră privată.
-
-### `403 Forbidden`
-
-Uitați-vă în jurnalul de erori: `sudo tail -n 3 /var/log/nginx/error.log`.
-
-* `Permission denied` → `www-data` nu poate citi fișierul. Verificați cu `ls -l` și `namei -l`.
-* `directory index ... is forbidden` → ați cerut un folder fără `index.html`.
-* `access forbidden by rule` → o regulă `deny` blochează cererea.
-
-### `404 Not Found`, deși fișierul există
-
-* Cererea ajunge la site-ul corect? Verificați antetul `Host` și `server_name`.
-* `root` din configurație indică folderul corect?
-* În jurnalul de erori apare `stat() ... Permission denied`? Un folder de pe drum nu are drept de traversare (`x`). Verificați cu `namei -l`.
-* Cu `proxy_pass`, cine a generat 404-ul? Verificați jurnalul serverului din spate.
-
 ### `405 Not Allowed`
 
 Ați trimis date (`POST`) către un fișier static. Un server static nu are ce face cu ele.
-
-### `429 Too Many Requests` sau `503 Service Unavailable` la cereri repetate
-
-Ați atins limita de cereri (`limit_req`). Este comportamentul dorit. În jurnalul de erori apare `limiting requests`.
-
-### `502 Bad Gateway`
-
-Nginx funcționează, dar serverul din spate nu răspunde. Testați-l direct:
-
-```bash
-curl -v http://localhost:8080
-service apache2 status
-```
-
-## Răspunde, dar nu ce aștept
 
 ### Apare alt site decât cel configurat
 

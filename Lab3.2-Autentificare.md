@@ -34,7 +34,7 @@ Priviți fișierul:
 sudo cat /etc/nginx/.htpasswd
 ```
 
-Parola nu este păstrată în clar, ci ca **hash**: un rezultat calculat din parolă. Un hash bun nu poate fi „întors” direct în parolă. O parolă slabă poate fi totuși ghicită: un atacator calculează hash-ul pentru milioane de parole probabile și le compară. Bcrypt e făcut intenționat lent, ca acest lucru să dureze mult.
+Parola nu este păstrată în clar, ci ca **hash**: un rezultat calculat din parolă. Un hash criptografic bun nu este conceput pentru a fi inversat direct, dar parolele slabe pot fi ghicite și verificate prin hash: un atacator calculează hash-ul pentru milioane de parole probabile și le compară cu cel din fișier. Bcrypt e făcut intenționat lent, ca acest lucru să dureze mult.
 
 În Nginx, zona protejată se configurează cu două directive:
 
@@ -74,15 +74,24 @@ Ce a apărut în jurnal pe a treia coloană, unde până acum era `-`?
 curl -v -u admin:PAROLA localhost/admin/
 ```
 
-Găsiți linia trimisă de `curl` care începe cu `> Authorization`. Textul de după `Basic` pare criptat. Copiați-l și decodificați-l:
+Liniile care încep cu `>` sunt trimise de `curl`. Găsiți antetul prin care ajung la server utilizatorul și parola. Ce cuvânt apare la începutul valorii lui? Textul de după acest cuvânt pare criptat.
+
+> **Întrebare:** Este Base64 criptare? Formulați un răspuns înainte de experiment.
+
+Copiați textul și decodificați-l:
 
 ```bash
 echo TEXTUL_COPIAT | base64 -d
 ```
 
-Ce apare?
+Ce apare? Ați avut nevoie de vreo cheie sau parolă ca să-l decodificați?
 
-**Base64 este o codificare, nu o criptare.** Este doar altă scriere a acelorași caractere, pe care oricine o poate inversa, fără nicio cheie.
+<details>
+<summary>Verificați răspunsul</summary>
+
+**Nu. Base64 este encoding, nu encryption.** Este doar altă scriere a acelorași caractere, pe care oricine o poate inversa, fără nicio cheie. Antetul este `Authorization: Basic ...`, iar textul codificat este `utilizator:parola`.
+
+</details>
 
 ## Checkpoint
 

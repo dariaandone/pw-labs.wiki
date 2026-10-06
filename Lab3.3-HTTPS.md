@@ -15,7 +15,7 @@ sudo apt install -y tcpdump
 ```
 
 > [!NOTE]
-> Vom asculta pe interfața `lo` (loopback), prin care trec cererile trimise la `localhost` din container. Experimentul arată diferența dintre HTTP și HTTPS în condiții controlate. Nu înseamnă că oricine poate capta orice trafic din orice rețea, dar oricine se află pe drumul datelor (rețeaua Wi-Fi, un router) le poate vedea la fel.
+> `tcpdump -i lo` capturează traficul de pe interfața loopback, prin care trec cererile trimise la `localhost` din container. Experimentul demonstrează diferența dintre HTTP în clar și traficul TLS într-un mediu controlat; nu demonstrează că orice trafic din rețea poate fi capturat. Pe o rețea reală, traficul HTTP necriptat poate fi citit de cine controlează un echipament aflat pe drumul datelor.
 
 ## Experiment: HTTP
 
@@ -36,6 +36,16 @@ curl -u admin:PAROLA localhost/admin/
 ```
 
 Căutați în captură cererea și antetul `Authorization`. Opriți captura cu **Ctrl + C**.
+
+## Ce garantează HTTPS
+
+HTTPS înseamnă HTTP transmis printr-o conexiune **TLS**. Nu se reduce la „ascunderea parolei”. TLS oferă trei proprietăți:
+
+| Proprietate                   | Ce înseamnă                                                                 |
+| ----------------------------- | --------------------------------------------------------------------------- |
+| **Confidențialitate**         | Cine interceptează conexiunea nu poate citi conținutul                      |
+| **Integritate**               | O modificare a datelor pe drum este detectată                               |
+| **Autentificarea serverului** | Clientul poate verifica, prin certificat, că vorbește cu serverul pe care îl crede |
 
 ## Instrumentele HTTPS
 
@@ -119,22 +129,10 @@ curl -k -u admin:PAROLA https://localhost/admin/
 
 ## Checkpoint
 
-* HTTPS promite două lucruri: că nimeni nu citește datele pe drum și că vorbiți cu serverul pe care îl credeți. Care dintre ele funcționează cu certificatul vostru? Care nu, și de ce?
+* Care dintre proprietățile HTTPS (confidențialitate, integritate, autentificarea serverului) este demonstrată direct de experimentul realizat în laborator?
+* Care dintre ele funcționează cu certificatul vostru auto-semnat? Care nu, și de ce?
 * Ce ar putea afla, totuși, cineva care interceptează o conexiune HTTPS? Gândiți-vă la ce apare în captură, chiar dacă nu puteți citi conținutul.
 * Accesați `http://IP:PORT_HTTPS` (cu `http`). Ce primiți și de ce?
 * De ce astăzi aproape toate site-urile folosesc HTTPS, chiar și cele fără parole?
 
-## Ce ați construit în acest laborator
-
-```text
-Browser ─┬─ http://IP:PORT_SITE    → Nginx :80
-         │     ├─ /documente/  → listare dezactivată
-         │     └─ /admin/      → parolă (vizibilă pe drum!)
-         │
-         └─ https://IP:PORT_HTTPS → Nginx :443, conexiune criptată
-               └─ /admin/      → parolă, protejată pe drum
-```
-
-**Pasul următor:** [Provocări opționale](Lab3-Provocari)
-
-**Laboratorul următor:** [Laborator 4: Cache și compresie](Lab4.1-Cache-si-compresie)
+**Pasul următor:** [4. Limitarea cererilor](Lab3.4-Limitarea-cererilor)

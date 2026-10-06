@@ -17,6 +17,7 @@ Această pagină este o **fișă de referință** pentru comenzile folosite în 
 | `sudo comanda`        | Execută comanda cu drepturi de administrator  |
 | `hostname`            | Arată numele serverului                       |
 | `ls -l fisier`        | Arată permisiunile și proprietarul            |
+| `ls -ld folder`       | Arată permisiunile folderului însuși          |
 | `namei -l cale`       | Arată permisiunile fiecărui folder de pe cale |
 | `chmod 644 fisier`    | Schimbă permisiunile unui fișier              |
 | `ps -eo user,cmd`     | Arată programele care rulează și utilizatorul |

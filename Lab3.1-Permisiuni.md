@@ -86,20 +86,60 @@ open() "/var/www/html/secret.html" failed (13: Permission denied)
 
 ## 5. Reparați
 
-`chmod 644` înseamnă: proprietarul citește și scrie, toți ceilalți doar citesc.
+`chmod` primește permisiunile ca trei cifre: proprietar, grup, ceilalți. Fiecare cifră este suma `r` = 4, `w` = 2, `x` = 1. De exemplu, `600` = `rw-------`.
+
+Alegeți permisiunile **minime** cu care `www-data` poate citi pagina, fără să o poată modifica. Aplicați-le cu `sudo chmod`, apoi verificați:
 
 ```bash
-sudo chmod 644 /var/www/html/secret.html
 ls -l /var/www/html/secret.html
 curl localhost/secret.html
 ```
 
-Acum primiți pagina.
+Blocați? Vedeți [indiciile pentru 3.1](Indicii-Lab3#lab-31).
 
 > [!TIP]
 > Când vedeți `403` și nu înțelegeți de ce, uitați-vă întâi în jurnalul de erori. Mesajul `Permission denied` înseamnă aproape mereu permisiuni greșite.
 
-## 6. Un folder fără pagină de index
+## 6. Raportul dispărut
+
+Un coleg a publicat un raport:
+
+```bash
+sudo mkdir -p /var/www/html/rapoarte/2026
+echo '<h1>Raport anual</h1>' | sudo tee /var/www/html/rapoarte/2026/raport.html
+sudo chmod 644 /var/www/html/rapoarte/2026/raport.html
+sudo chmod 700 /var/www/html/rapoarte/2026
+```
+
+Vă scrie: „Am pus raportul pe site și i-am dat permisiuni de citire pentru toată lumea, dar nu se deschide.”
+
+**Predicție:** ce cod va primi o cerere pentru `/rapoarte/2026/raport.html`?
+
+```bash
+curl -I localhost/rapoarte/2026/raport.html
+```
+
+> **Întrebare:** Fișierul poate avea permisiuni aparent corecte. Poate totuși Nginx să nu poată traversa calea către el? De ce?
+
+**Investigație:**
+
+1. Verificați permisiunile fișierului: `ls -l /var/www/html/rapoarte/2026/raport.html`. Sunt corecte?
+2. Verificați permisiunile folderului care îl conține: `ls -ld /var/www/html/rapoarte/2026`. Opțiunea `-d` arată folderul însuși, nu conținutul lui.
+3. Verificați **toate** folderele de pe drum, de la `/` până la fișier:
+
+   ```bash
+   namei -l /var/www/html/rapoarte/2026/raport.html
+   ```
+
+4. Citiți jurnalul de erori. Ce mesaj apare și cu ce nivel (`[error]`, `[crit]`)? Este același mesaj ca la pagina secretă?
+
+Pentru un folder, `x` înseamnă dreptul de a **intra** în el (de a-l traversa). Fără `x` pe un folder de pe drum, `www-data` nu poate ajunge la fișier, oricare ar fi permisiunile fișierului.
+
+**Rezolvare:** modificați permisiunile astfel încât `www-data` să poată ajunge la raport, fără să-i dați drept de scriere. Verificați cu `curl` și cu `namei -l`.
+
+> **Întrebare:** de ce a răspuns Nginx cu `404`, și nu cu `403`, deși cauza este tot o permisiune? Uitați-vă la linia `try_files` din site-ul implicit.
+
+## 7. Un folder fără pagină de index
 
 Creați un folder cu câteva fișiere:
 
@@ -127,7 +167,7 @@ directory index of "/var/www/html/documente/" is forbidden
 
 În folder nu există `index.html`, iar Nginx nu afișează implicit lista fișierelor.
 
-## 7. Activați listarea
+## 8. Activați listarea
 
 Deschideți configurația site-ului implicit:
 
@@ -156,9 +196,9 @@ Vedeți lista tuturor fișierelor din folder. Faceți clic pe `parole-vechi.txt`
 
 Pe internet există motoare de căutare care indexează exact astfel de pagini. Căutarea `intitle:"Index of"` găsește mii de foldere expuse din greșeală.
 
-## 8. Dezactivați listarea
+## 9. Dezactivați listarea
 
-În blocul adăugat la pasul 7, schimbați `on` în `off`:
+În blocul adăugat la pasul 8, schimbați `on` în `off`:
 
 ```nginx
 	location /documente/ {
@@ -185,5 +225,15 @@ Verificați că `/documente/` răspunde din nou cu `403`.
 Un fișier aflat în `/var/www/html` poate fi cerut de oricine îi ghicește numele. Fișierele care nu sunt pentru public nu au ce căuta în folderul site-ului.
 
 </details>
+
+## Checkpoint
+
+Completați tabelul pentru cele trei incidente:
+
+| Incident        | Ce ați observat (cod) | Cauza | Comanda cu care ați verificat | De ce funcționează reparația |
+| --------------- | --------------------- | ----- | ----------------------------- | ---------------------------- |
+| Pagina secretă  |                       |       |                               |                              |
+| Raportul        |                       |       |                               |                              |
+| Folderul        |                       |       |                               |                              |
 
 **Pasul următor:** [2. Autentificare](Lab3.2-Autentificare)

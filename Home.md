@@ -2,6 +2,17 @@
 
 Aici găsiți materialele pentru laboratoarele de tehnologii web. La finalul fiecărei pagini veți găsi linkul către pasul următor.
 
+## Progresia
+
+| Laborator | Ce faceți                                  |
+| --------- | ------------------------------------------ |
+| 1         | Învățați instrumentele                     |
+| 2         | Investigați probleme                       |
+| 3         | Depanați și securizați                     |
+| 4         | Analizați incidente și proiectați          |
+
+Pe măsură ce avansați, laboratoarele devin **intenționat mai puțin ghidate**. În Laboratorul 1 primiți comenzile pas cu pas. Din Laboratorul 2 primiți o problemă și instrumentele, iar soluția o găsiți voi. În Laboratorul 4 și în proiect primiți doar cerințele. Scopul este trecerea de la executarea unor comenzi la depanare și proiectare: să puteți rezolva și probleme pe care nu le-ați mai văzut.
+
 ## Laborator 1: Server web cu Nginx
 
 La sfârșitul laboratorului veți avea propriul server web, instalat și configurat de voi, pe un server Linux accesibil de la distanță.
@@ -30,13 +41,15 @@ La sfârșitul laboratorului veți avea propriul server web, instalat și config
 
 Din Laboratorul 2, paginile nu mai dau toate comenzile. Fiecare exercițiu pornește de la o problemă:
 
-1. **Predicție:** înainte de o comandă, spuneți ce credeți că se va întâmpla.
-2. **Investigație:** folosiți `curl -v`, jurnalele și configurația ca să aflați ce se întâmplă de fapt.
-3. **Rezolvare:** faceți modificarea.
-4. **Verificare:** demonstrați cu o comandă că funcționează.
-5. **Checkpoint:** explicați de ce funcționează.
+1. **Problema:** ce nu funcționează sau ce trebuie construit.
+2. **Predicție:** înainte de o comandă, spuneți ce credeți că se va întâmpla.
+3. **Investigație:** folosiți `curl -v`, jurnalele și configurația ca să aflați ce se întâmplă de fapt.
+4. **Rezolvare:** faceți modificarea.
+5. **Verificare:** demonstrați cu o comandă că funcționează.
+6. **Checkpoint:** explicați de ce funcționează.
+7. **Challenge:** aplicați ideea într-o situație nouă (provocările opționale).
 
-Dacă vă blocați, fiecare laborator are o pagină de indicii, cu ajutor pas cu pas și soluția completă ca ultim pas. Încercați întâi singuri.
+Paginile laboratoarelor vă dau informația necesară pentru a înțelege conceptul, dar nu și soluția problemei. Dacă vă blocați, fiecare laborator are o pagină de indicii, cu ajutor pas cu pas și soluția completă ca ultim pas. Încercați întâi singuri.
 
 ## Laborator 2: Mai multe servere, un singur punct de intrare
 
@@ -59,7 +72,7 @@ La sfârșitul laboratorului, Nginx va primi toate cererile și le va împărți
 
 ## Laborator 3: Securitate
 
-La sfârșitul laboratorului veți ști să diagnosticați un acces refuzat, să protejați o zonă cu parolă și să demonstrați de ce parola are nevoie de HTTPS.
+La sfârșitul laboratorului veți ști să diagnosticați un acces refuzat, să protejați o zonă cu parolă, să demonstrați de ce parola are nevoie de HTTPS și să limitați cererile unui client.
 
 ### Pașii laboratorului
 
@@ -69,9 +82,11 @@ La sfârșitul laboratorului veți ști să diagnosticați un acces refuzat, să
 
 3. [HTTPS](Lab3.3-HTTPS) — certificate și interceptarea traficului
 
+4. [Limitarea cererilor](Lab3.4-Limitarea-cererilor) — prea multe cereri și codul `429`
+
 ### Opțional
 
-* [Provocări opționale](Lab3-Provocari) — limitarea cererilor, HTTPS obligatoriu, acces după adresă, fișiere ascunse
+* [Provocări opționale](Lab3-Provocari) — rafale permise, HTTPS obligatoriu, acces după adresă, fișiere ascunse
 * [Indicii pentru Lab 3](Indicii-Lab3)
 
 ## Laborator 4: Performanță, incidente și proiect final

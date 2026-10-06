@@ -22,18 +22,14 @@ Permisiuni.
 </details>
 
 <details>
-<summary>Indiciul 3: listarea</summary>
+<summary>Indiciul 3: 404 în loc de 403</summary>
 
-```nginx
-	location /documente/ {
-		autoindex on;
-	}
-```
+Site-ul implicit conține `try_files $uri $uri/ =404;`. Ce face `try_files` când nu poate verifica dacă un fișier există? Comparați nivelul mesajului din jurnal (`[crit]`) cu cel de la pagina secretă (`[error]`).
 
 </details>
 
 <details>
-<summary>Soluția completă</summary>
+<summary>Arată soluția completă</summary>
 
 ```bash
 sudo chmod 644 /var/www/html/secret.html
@@ -66,7 +62,14 @@ Blocul `location /admin/ { }` merge în site-ul implicit și conține cele două
 </details>
 
 <details>
-<summary>Soluția completă</summary>
+<summary>Indiciul 2</summary>
+
+`auth_basic` primește între ghilimele textul afișat de browser, iar `auth_basic_user_file` calea completă către fișierul creat cu `htpasswd`. Antetul cu parola este `Authorization`, iar valoarea lui începe cu `Basic`.
+
+</details>
+
+<details>
+<summary>Arată soluția completă</summary>
 
 ```nginx
 	location /admin/ {
@@ -104,7 +107,7 @@ Nu uitați legătura din `sites-enabled` și `ssl` după `listen 443`. Fără `s
 </details>
 
 <details>
-<summary>Soluția completă</summary>
+<summary>Arată soluția completă</summary>
 
 ```nginx
 server {
@@ -132,12 +135,37 @@ Cu certificatul auto-semnat, datele sunt criptate, dar identitatea serverului nu
 
 În captura HTTPS se văd în continuare adresele, porturile, momentul și dimensiunea pachetelor, dar nu și conținutul: nici adresa paginii, nici antetele, nici parola.
 
+Experimentul cu `tcpdump` demonstrează direct **confidențialitatea**. Integritatea nu a fost testată (nu ați modificat date pe drum), iar autentificarea serverului nu funcționează cu un certificat auto-semnat: `curl` l-a respins până ați folosit `-k`.
+
 </details>
 
-## Provocări Lab 3
+## Lab 3.4
+
+Limitarea cererilor.
 
 <details>
-<summary>1. Limitarea cererilor</summary>
+<summary>Indiciul 1: modulul</summary>
+
+Modulul este `ngx_http_limit_req_module`. Are două directive principale: una care **definește** regula (o zonă de memorie, cheia după care se numără și rata) și una care o **aplică** într-un `location`.
+
+</details>
+
+<details>
+<summary>Indiciul 2: unde se pun directivele</summary>
+
+`limit_req_zone` este permisă doar în contextul `http`, deci nu într-un bloc `server`. Puneți-o într-un fișier nou din `/etc/nginx/conf.d/`. `limit_req` se pune în `location /echipa/`. Cheia pentru „un client” este adresa lui: `$binary_remote_addr`.
+
+</details>
+
+<details>
+<summary>Indiciul 3: codul de răspuns</summary>
+
+Implicit, Nginx respinge cererile peste limită cu `503 Service Unavailable`. Codul se schimbă cu directiva `limit_req_status`.
+
+</details>
+
+<details>
+<summary>Arată soluția completă</summary>
 
 `/etc/nginx/conf.d/limitare.conf`:
 
@@ -155,7 +183,35 @@ limit_req_zone $binary_remote_addr zone=lent:10m rate=2r/s;
 	}
 ```
 
-Fără `limit_req_status`, Nginx răspunde `503`, ceea ce sugerează greșit că serverul e defect. Cererile respinse nu apar în jurnalul Apache: Nginx le oprește înainte. Limita pe adresă IP îi tratează ca pe un singur client pe toți cei care ies prin aceeași adresă.
+```bash
+sudo nginx -t && sudo service nginx reload
+for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code} " localhost/echipa/; done; echo
+```
+
+| Parte                 | Ce înseamnă                                                 |
+| --------------------- | ----------------------------------------------------------- |
+| `$binary_remote_addr` | Limita se aplică separat pentru fiecare adresă IP           |
+| `zone=lent:10m`       | Numele regulii (`lent`) și memoria folosită pentru evidență |
+| `rate=2r/s`           | Cel mult 2 cereri pe secundă                                |
+
+Nginx măsoară rata la nivel de milisecunde: `2r/s` înseamnă o cerere la fiecare 500 ms. De aceea, într-o rafală trimisă cât de repede posibil, trece de obicei doar prima cerere, nu două.
+
+Fără `limit_req_status`, Nginx răspunde `503`, ceea ce sugerează greșit că serverul e defect. În jurnalul de erori apare `limiting requests, excess: ... by zone "lent"`. Cererile respinse nu apar în jurnalul Apache: Nginx le oprește înainte. Limita pe adresă IP îi tratează ca pe un singur client pe toți cei care ies prin aceeași adresă.
+
+</details>
+
+## Provocări Lab 3
+
+<details>
+<summary>1. Rafale permise</summary>
+
+În site-ul implicit, în `location /echipa/`:
+
+```nginx
+		limit_req zone=lent burst=5 nodelay;
+```
+
+`burst=5` permite până la 5 cereri peste rată. Cu `nodelay`, ele sunt servite imediat; fără `nodelay`, Nginx le pune în așteptare și le trimite mai departe în ritmul ratei (una la 500 ms), deci clientul le primește întârziat. Din 20 de cereri în rafală trec aproximativ 6 (prima plus cele 5 din rafală), restul primesc `429`.
 
 </details>
 

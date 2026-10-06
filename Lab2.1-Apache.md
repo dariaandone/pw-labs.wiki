@@ -36,15 +36,19 @@ sudo service apache2 start
    grep -rn ":80" /etc/apache2/sites-available/
    ```
 
-## Rezolvare
+4. Cum verificați, înainte de modificare, că portul pe care vreți să-l folosiți este liber?
 
-Faceți modificările astfel încât:
-
-* Apache să asculte pe portul **8080**;
-* site-ul lui implicit să-și ia fișierele din folderul nou `/var/www/apache`, care conține o pagină `index.html` cu textul **Răspuns de la Apache**.
+**Ipoteză:** formulați într-o propoziție de ce nu pornește Apache și ce trebuie schimbat.
 
 > [!NOTE]
-> 8080 este o alegere pentru acest laborator, nu o regulă. Orice port liber ar funcționa.
+> Un port poate fi ocupat de un singur program pentru aceeași combinație **adresă IP + port**. Adresa `0.0.0.0` înseamnă „toate adresele serverului”, deci un program care ascultă pe `0.0.0.0:80` ocupă portul 80 pe toate adresele.
+
+## Rezolvare
+
+Alegeți un port liber și configurați Apache astfel încât să nu mai intre în conflict cu Nginx. În plus, site-ul lui implicit trebuie să-și ia fișierele din folderul nou `/var/www/apache`, care conține o pagină `index.html` cu textul **Răspuns de la Apache**.
+
+> [!NOTE]
+> Exemplele din paginile următoare folosesc portul **8080** pentru Apache. Dacă alegeți alt port, înlocuiți-l peste tot. Evitați 8081, pe care îl veți folosi în Lab 2.4.
 
 | Ce vreți                 | Directiva Apache | Echivalentul Nginx |
 | ------------------------ | ---------------- | ------------------ |
@@ -65,30 +69,40 @@ Blocați? Vedeți [indiciile pentru 2.1](Indicii-Lab2#lab-21).
 
 ## Verificare
 
+`PORT_APACHE` este portul ales de voi.
+
 ```bash
 curl -I localhost
-curl -I localhost:8080
-curl localhost:8080
+curl -I localhost:PORT_APACHE
+curl localhost:PORT_APACHE
 sudo ss -tlnp
 ```
 
 Ar trebui să aveți:
 
 ```text
-localhost:80    → Nginx  → /var/www/html
-localhost:8080  → Apache → /var/www/apache
+localhost:80           → Nginx  → /var/www/html
+localhost:PORT_APACHE  → Apache → /var/www/apache
 ```
 
 Verificați că pagina voastră din Lab 1 este tot pe portul 80.
 
 ## Experiment
 
-**Predicție:** dacă accesați `http://IP:8080` din browser, ce se va întâmpla?
+**Predicție:** dacă accesați `http://IP:PORT_APACHE` din browser, ce se va întâmpla?
 
 Încercați. Explicați rezultatul folosind schema din [Mediul de lucru](Lab1.0-Mediul-de-lucru).
 
+<details>
+<summary>Comparați explicația voastră</summary>
+
+Docker redirecționează spre container doar porturile stabilite la crearea containerului (de exemplu `PORT_SITE` → 80). Faptul că Apache ascultă pe un port **în container** nu face acel port accesibil din exterior: pe laptopul laboratorului nu există nicio regulă care să trimită cereri către el.
+
+</details>
+
 ## Checkpoint
 
+* Explicați de ce Apache nu putea porni înainte de modificarea portului.
 * De ce nu pot două programe să asculte simultan pe aceeași adresă și același port?
 * Cum ați demonstra cuiva, cu o singură comandă, ce server răspunde pe un port?
 * Apache rulează, dar nu poate fi accesat din browser. Este o problemă sau un avantaj? În pasul următor veți vedea de ce.

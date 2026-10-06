@@ -24,12 +24,12 @@ Cu `ETag`-ul corect primiți `304 Not Modified`, fără conținut. După modific
 <details>
 <summary>Indiciul 3: compresia</summary>
 
-În `nginx -T`, linia `gzip on;` este activă, dar `gzip_types` este comentată. Fără `gzip_types`, Nginx comprimă doar `text/html`. Directiva primește tipurile MIME: CSS este `text/css`, JavaScript este `application/javascript`.
+În configurația din laborator (`nginx -T`), linia `gzip on;` este activă, dar `gzip_types` este comentată. Fără `gzip_types`, Nginx comprimă doar `text/html`, tip care este comprimat întotdeauna când gzip este activ. Directiva primește tipurile MIME: CSS este `text/css`, JavaScript este `application/javascript`.
 
 </details>
 
 <details>
-<summary>Soluția completă</summary>
+<summary>Arată soluția completă</summary>
 
 În site-ul implicit:
 
@@ -57,6 +57,23 @@ Pentru vizitatorul care încă vede stilul vechi, schimbați numele fișierului 
 
 </details>
 
+<details>
+<summary>Challenge 4.1</summary>
+
+În site-ul implicit:
+
+```nginx
+	location = /index.html {
+		add_header Cache-Control "no-cache";
+	}
+```
+
+`no-cache` nu înseamnă „nu păstra”, ci „păstrează, dar validează înainte de fiecare utilizare”. Dacă fișierul nu s-a schimbat, răspunsul este `304`. Pentru a interzice complet păstrarea, valoarea ar fi `no-store`.
+
+`location = /index.html` se potrivește doar când adresa cerută este exact `/index.html`. O cerere pentru `/` primește tot `index.html` (prin directiva `index`), dar Nginx o redirecționează intern, iar cererea internă trece și ea prin acest `location`. Verificați cu `curl -I localhost/` și `curl -I localhost/index.html`.
+
+</details>
+
 ## Lab 4.2
 
 Analiza jurnalelor.
@@ -76,7 +93,7 @@ Rețeta de bază este „extrage câmpul → `sort` → `uniq -c` → `sort -rn`
 </details>
 
 <details>
-<summary>Comenzile</summary>
+<summary>Arată soluția completă: comenzile</summary>
 
 ```bash
 wc -l jurnal-exemplu.log                                                    # 1
@@ -97,19 +114,60 @@ grep "zgrab" jurnal-exemplu.log | awk '{print $7}' | sort -u                    
 </details>
 
 <details>
-<summary>Concluziile</summary>
+<summary>Arată soluția completă: concluziile</summary>
 
 | Problema | Dovada | Cauza probabilă | Recomandare |
 | -------- | ------ | --------------- | ----------- |
 | Site lent seara | 101 cereri peste 1 s, toate pentru `/meniu.html`, toate între 19 și 21 | Pagina meniului are aproape 3 MB; la ora de vârf, transferul durează secunde | Imagini micșorate, compresie și cache (Lab 4.1) |
 | Logo lipsă | 387 de `404` pentru `/imagini/logo.png`, toate venite de la `/` | Pagina principală cere o imagine care nu există pe server | Încărcarea imaginii sau corectarea adresei din pagină |
-| Panou compromis | `203.0.113.99`: 310 × `401` între 02:02 și 02:08, apoi `200` cu utilizatorul `admin` la 02:09 și acces la `/admin/setari.html` | Parolă ghicită prin încercări repetate (`python-requests`) | Schimbarea imediată a parolei, acces doar din anumite adrese, limitarea cererilor (Lab 3 provocările 1 și 3), doar prin HTTPS |
+| Panou compromis | `203.0.113.99`: 310 × `401` între 02:02 și 02:08, apoi `200` cu utilizatorul `admin` la 02:09 și acces la `/admin/setari.html` | Parolă ghicită prin încercări repetate (`python-requests`) | Schimbarea imediată a parolei, acces doar din anumite adrese, limitarea cererilor (Lab 3.4 și provocarea 3 din Lab 3), doar prin HTTPS |
 | Scanner | `198.51.100.66` (`zgrab`) a căutat `/.env`, `/.git/config`, `/backup.zip` și altele | Robot automat, prezent pe orice server public | Blocarea fișierelor ascunse, fără copii de siguranță în folderul site-ului (Lab 3.1, provocarea 4) |
 
 Ora de vârf a jurnalului e seara (19–20), dar ora `02` e pe locul trei, numai din cauza atacului.
 
 </details>
 
+<details>
+<summary>Challenge 4.2</summary>
+
+`/etc/nginx/conf.d/jurnal.conf` (contextul `http`):
+
+```nginx
+log_format cu_timp '$remote_addr - $remote_user [$time_local] "$request" '
+                   '$status $body_bytes_sent "$http_referer" "$http_user_agent" $request_time';
+```
+
+În blocul `server` al site-ului implicit:
+
+```nginx
+	access_log /var/log/nginx/access.log cu_timp;
+```
+
+Primele câmpuri reproduc formatul implicit (`combined`), deci comenzile de până acum funcționează la fel. Cele mai lente 3 cereri:
+
+```bash
+sudo awk '{print $NF, $7}' /var/log/nginx/access.log | sort -rn | head -n 3
+```
+
+Liniile scrise înainte de modificare nu au timpul la final; pentru ele, `$NF` nu este un număr.
+
+</details>
+
 ## Lab 4.3
 
 Pentru proiect, indiciile sunt în pagina proiectului. Nu există soluție completă publicată: proiectul se evaluează prin demonstrație.
+
+## Lab 4.4
+
+<details>
+<summary>Asocierea cerințelor cu componentele</summary>
+
+| Cerință               | Componenta responsabilă                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Fișiere statice       | Nginx (serverul web)                                                                    |
+| Logică                | Serverul de aplicație                                                                   |
+| Autentificare         | Serverul de aplicație, cu conturile din baza de date. Nginx poate face doar o protecție simplă (Basic, Lab 3.2), fără să știe cine e „Ana” pentru pagină |
+| Date                  | Baza de date                                                                            |
+| Personalizare         | Serverul de aplicație, folosind datele din baza de date                                 |
+
+</details>
