@@ -8,7 +8,6 @@
 
 > **Întrebare:** Dacă adresa IP și portul sunt aceleași pentru toate site-urile, ce altă informație ar putea folosi serverul ca să le deosebească?
 
-Notați răspunsul, apoi continuați.
 
 ## Investigație
 
