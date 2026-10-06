@@ -26,7 +26,7 @@ Creați folderul și pagina:
 
 ```bash
 sudo mkdir -p /var/www/serverb
-echo '<h1>Răspuns de la Server B</h1>' | sudo tee /var/www/serverb/index.html
+echo '<h1>Raspuns de la Server B</h1>' | sudo tee /var/www/serverb/index.html
 ```
 
 Creați fișierul de configurare:
