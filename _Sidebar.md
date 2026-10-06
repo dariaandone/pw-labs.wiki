@@ -1,6 +1,6 @@
 **Laborator 1**
 
-- [Mediul de lucru](Lab1-0-Mediul-de-lucru)
+- [Mediul de lucru](Lab1.0-Mediul-de-lucru)
 - [1. Conectare](Lab1.1-Conectare)
 - [2. Terminal](Lab1.2-Terminal)
 - [3. Instalare Nginx](Lab1.3-Instalare-Nginx)
