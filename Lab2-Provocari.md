@@ -1,8 +1,5 @@
 # Laborator 2: Provocări opționale
 
-> [!TIP]
-> Aceste exerciții sunt opționale. Pentru fiecare, formulați o predicție înainte de test și demonstrați rezultatul cu o comandă. Puteți folosi un AI pentru explicații, dar verificați comenzile înainte de a le executa.
-
 ## 1. Un server mai puternic
 
 Server B rulează pe un calculator de trei ori mai puternic decât Apache. Faceți ca el să primească de trei ori mai multe cereri. Căutați opțiunea `weight` din `upstream`.
