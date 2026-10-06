@@ -104,18 +104,6 @@ Directiva este `proxy_set_header NUME VALOARE;`. Variabilele Nginx potrivite: `$
 	CustomLog ${APACHE_LOG_DIR}/access.log proxy
 ```
 
-Pentru experimentul cu `X-Forwarded-Host` și `X-Forwarded-Proto`, formatul extins:
-
-```apache
-	LogFormat "%h -> client real: %{X-Forwarded-For}i host: %{X-Forwarded-Host}i proto: %{X-Forwarded-Proto}i \"%r\" %>s" proxy
-```
-
-Prin HTTP, `X-Forwarded-Proto` este `http`. Dacă Nginx primește cererea prin HTTPS și o trimite mai departe prin HTTP, Apache vede o conexiune HTTP; doar antetul îi spune că, de fapt, clientul a folosit HTTPS, de exemplu ca să construiască adrese corecte în pagini.
-
-```bash
-sudo nginx -t && sudo service nginx reload
-sudo apache2ctl configtest && sudo service apache2 reload
-```
 
 </details>
 
@@ -161,6 +149,7 @@ sudo nano /etc/nginx/sites-available/vhosts
 ```nginx
 server {
     listen 80;
+    listen [::]:80;
     server_name blog.local;
     root /var/www/blog;
     index index.html;
@@ -168,6 +157,7 @@ server {
 
 server {
     listen 80;
+    listen [::]:80;
     server_name magazin.local;
     root /var/www/magazin;
     index index.html;
