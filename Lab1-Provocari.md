@@ -1,10 +1,5 @@
 # Laborator 1: Provocări opționale
 
-> [!TIP]
-> Aceste exerciții sunt opționale. Dacă ați terminat laboratorul principal, încercați provocarea de mai jos.
->
-> Verificați întotdeauna rezultatul în terminal sau în browser. Puteți folosi un AI pentru explicații și indicii, dar verificați comenzile înainte de a le executa.
-
 ## Creați propria pagină 404
 
 Până acum ați văzut că Nginx returnează codul `404` atunci când o resursă nu există.
