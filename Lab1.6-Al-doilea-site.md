@@ -95,8 +95,6 @@ server {
 
 * Dacă rulați acum `curl localhost:3000`, ce credeți că veți primi? Un răspuns de eroare sau `Connection refused`?
 
-Verificați. Explicați rezultatul folosind experimentul cu serverul oprit din pagina 3.
-
 ## 4. Activați site-ul
 
 Fișierele din `sites-available` nu sunt folosite automat de Nginx.
