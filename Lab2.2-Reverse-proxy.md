@@ -6,21 +6,6 @@
 
 Apache rulează, dar browserul nu îl poate accesa: Docker expune doar portul 80. Vreți ca vizitatorii să folosească în continuare **un singur port**, dar anumite pagini să vină de la Apache.
 
-Desenați pe hârtie drumul pe care ar trebui să-l facă o cerere pentru `http://IP:PORT_SITE/apache/`.
-
-<details>
-<summary>Comparați cu schema</summary>
-
-```mermaid
-flowchart LR
-    A[Browser] -->|/apache/| B[Nginx :80]
-    B -->|cerere nouă| C[Apache :8080]
-    C -->|răspuns| B
-    B -->|răspuns| A
-```
-
-</details>
-
 Un server care primește cererile și le trimite altui server se numește **reverse proxy**. Majoritatea site-urilor mari funcționează așa: un server în față, aplicațiile în spate.
 
 ## Găsiți directiva
