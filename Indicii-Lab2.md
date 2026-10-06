@@ -174,62 +174,68 @@ Pentru un nume necunoscut răspunde site-ul implicit, cel marcat cu `default_ser
 Load balancing.
 
 <details>
-<summary>Indiciul 1: mecanismul</summary>
+<summary>Indiciul 1: eroarea "upstream" directive is not allowed here</summary>
 
-Un grup de servere se definește cu un bloc `upstream NUME { ... }`, care conține câte o linie `server ADRESA:PORT;` pentru fiecare backend. În `proxy_pass` scrieți apoi `http://NUME/`, în locul unei adrese.
+Ați pus blocul `upstream` în interiorul blocului `server`. Deschideți `/etc/nginx/sites-available/balansare` și verificați acoladele: fișierul trebuie să aibă două blocuri separate, unul sub altul.
+
+```nginx
+upstream echipa {
+    ...
+}
+
+server {
+    ...
+}
+```
+
+Numărul liniei din mesajul lui `nginx -t` vă arată unde a găsit Nginx directiva.
 
 </details>
 
 <details>
-<summary>Indiciul 2: unde se pun blocurile</summary>
+<summary>Indiciul 2: alte erori la nginx -t</summary>
 
-Fișierul `balansare` poate conține atât blocul `upstream`, cât și blocul `server` pentru portul 8081. Blocul `location /echipa/` merge în site-ul implicit, lângă `location /apache/`.
+* `host not found in upstream "echipa"`: Nginx nu găsește grupul. Verificați că legătura `balansare` există în `/etc/nginx/sites-enabled/` și că numele din `upstream` este scris exact ca în `proxy_pass`.
+* `unexpected "}"` sau `unexpected end of file`: lipsește un `;` la finalul unei linii sau o acoladă.
 
 </details>
 
 <details>
-<summary>Indiciul 3: eroarea de la nginx -t</summary>
+<summary>Indiciul 3: experimentul 2</summary>
 
-`upstream` nu se pune în interiorul unui bloc `server`. Este un bloc separat, la același nivel cu `server`.
+Când Nginx încearcă să se conecteze la un server din grup și conexiunea este refuzată, nu trimite eroarea clientului. Încearcă imediat următorul server din `upstream`. Clientul primește răspunsul de la serverul care a funcționat, fără să afle că a existat o problemă.
+
+Pentru `/apache/` nu există un „următor server”: `proxy_pass` are o singură adresă.
 
 </details>
 
 <details>
 <summary>Arată soluția completă</summary>
 
-```bash
-sudo mkdir -p /var/www/serverb
-echo '<h1>Răspuns de la Server B</h1>' | sudo tee /var/www/serverb/index.html
-sudo nano /etc/nginx/sites-available/balansare
-```
+**Experimentul 1.** Răspunsurile alternează: Apache, Server B, Apache, Server B, Apache, Server B. Fiecare server primește 3 cereri din 6. Aceasta este metoda **round robin**, cea implicită în `upstream`.
 
-```nginx
-upstream echipa {
-    server 127.0.0.1:8080;
-    server 127.0.0.1:8081;
-}
+Dacă ordinea nu este perfect alternativă, cauza este că Nginx rulează mai multe procese worker și fiecare ține propria evidență a rândului. Pe ansamblu, cererile se împart tot în mod egal.
 
-server {
-    listen 8081;
-    root /var/www/serverb;
-    index index.html;
-}
-```
+**Experimentul 2 (Apache oprit).**
 
-În `/etc/nginx/sites-available/default`:
+* `/echipa/`: toate cele 6 cereri primesc pagina **Răspuns de la Server B**. Clientul nu vede nicio eroare. Nginx a încercat Apache, conexiunea a fost refuzată, iar cererea a fost trimisă la Server B. După un eșec, Nginx consideră serverul indisponibil pentru 10 secunde și nici nu mai încearcă să-l contacteze.
+* `/apache/`: `HTTP/1.1 502 Bad Gateway`. Antetul `Server` este `nginx`.
+* În `/var/log/nginx/error.log` apar linii de tipul:
 
-```nginx
-	location /echipa/ {
-		proxy_pass http://echipa/;
-	}
-```
+  ```text
+  connect() failed (111: Connection refused) while connecting to upstream, ... upstream: "http://127.0.0.1:8080/"
+  ```
 
-```bash
-sudo ln -s /etc/nginx/sites-available/balansare /etc/nginx/sites-enabled/balansare
-sudo nginx -t && sudo service nginx reload
-```
+  `111: Connection refused` înseamnă că pe portul 8080 nu ascultă nimeni. Liniile apar și pentru cererile `/echipa/`, chiar dacă acolo clientul a primit pagina corect.
 
-Cu Apache oprit, `/echipa/` merge (Nginx încearcă celălalt server), iar `/apache/` răspunde `502 Bad Gateway`: Nginx funcționează, dar serverul din spate nu răspunde. Dovada este în jurnalul de erori Nginx, o linie de tipul `connect() failed (111: Connection refused) while connecting to upstream`. În jurnalul Apache nu apare nimic: cererea nu a ajuns la el. Cu ambele oprite, și `/echipa/` răspunde `502`.
+* În jurnalul Apache nu apare nimic: cererile nu au ajuns la el.
+
+**Experimentul 3 (ambele oprite).**
+
+* `curl localhost:8081` afișează `Failed to connect ... Connection refused`.
+* `/echipa/` răspunde tot `502 Bad Gateway`. În jurnal apar încercările eșuate pentru ambele adrese (8080 și 8081). Dacă repetați cererea în mai puțin de 10 secunde, poate apărea în schimb `no live upstreams while connecting to upstream`: Nginx știe deja că niciun server nu funcționează și nici nu mai încearcă.
+
+**Ce înseamnă 502.** `502 Bad Gateway` este generat de **Nginx**, nu de serverul din spate. Nginx funcționează și a primit cererea, dar nu a obținut un răspuns valid de la serverul către care trebuia să o trimită. Un `502` vă spune să căutați problema în spatele proxy-ului, nu în Nginx.
 
 </details>
 
