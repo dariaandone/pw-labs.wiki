@@ -29,10 +29,10 @@ Când accesați serverul din browser, cererea trece prin laptopul laboratorului 
 
 ```mermaid
 flowchart LR
-    A[Browser] -->|Cerere HTTP| B[Laptopul laboratorului]
-    B -->|Docker: redirecționare port| C[Containerul vostru]
-    C -->|Port 80| D[Nginx]
-    D -->|Răspuns HTTP| A
+    A[Browserul vostru] -->|cerere HTTP| B[Laptopul laboratorului<br>Docker]
+    B -->|portul vostru → portul 80| C[Containerul vostru<br>Nginx]
+    C -->|răspuns HTTP| B
+    B -->|răspuns HTTP| A
 ```
 
 Fiecare container are asociat un **port diferit pe laptop**. Docker redirecționează cererile primite pe acel port către **portul 80 din container**, unde ascultă serverul Nginx.
