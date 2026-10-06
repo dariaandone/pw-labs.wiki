@@ -8,14 +8,6 @@ Serverul rulează într-un **container Docker**, găzduit pe laptopul laboratoru
 
 > **Important:** Pentru exercițiile din laborator, containerul se comportă în mare parte ca un server Linux obișnuit.
 
-## Înainte să începeți
-
-Nu căutați încă răspunsurile. Notați ce credeți și reveniți la ele la finalul laboratorului:
-
-1. Unde rulează serverul web: pe calculatorul vostru, pe laptopul laboratorului sau în altă parte?
-2. Browserul vostru vorbește direct cu serverul web sau trece printr-un intermediar?
-3. Ce credeți că este un „port”?
-
 ## Container sau mașină virtuală?
 
 Un **container** oferă un mediu izolat pentru aplicații și servicii, dar folosește nucleul sistemului de operare al gazdei.
