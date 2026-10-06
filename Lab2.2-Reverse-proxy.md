@@ -4,7 +4,7 @@
 
 ## Problema
 
-Apache rulează, dar browserul nu îl poate accesa: Docker expune doar portul 80. Vreți ca vizitatorii să folosească în continuare **un singur port**, dar anumite pagini să vină de la Apache.
+Apache rulează, dar browserul nu îl poate accesa: Docker nu expune portul lui Apache. Vreți ca vizitatorii să folosească în continuare **un singur port**, dar anumite pagini să vină de la Apache.
 
 Un server care primește cererile și le trimite altui server se numește **reverse proxy**. Majoritatea site-urilor mari funcționează așa: un server în față, aplicațiile în spate.
 

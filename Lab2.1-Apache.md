@@ -36,7 +36,7 @@ sudo service apache2 start
    grep -rn ":80" /etc/apache2/sites-available/
    ```
 
-4. Cum verificați, înainte de modificare, că portul pe care vreți să-l folosiți este liber?
+4. Cum verificați, înainte de modificare, că portul 8080 este liber?
 
 **Ipoteză:** formulați într-o propoziție de ce nu pornește Apache și ce trebuie schimbat.
 
@@ -45,10 +45,10 @@ sudo service apache2 start
 
 ## Rezolvare
 
-Alegeți un port liber și configurați Apache astfel încât să nu mai intre în conflict cu Nginx. În plus, site-ul lui implicit trebuie să-și ia fișierele din folderul nou `/var/www/apache`, care conține o pagină `index.html` cu textul **Răspuns de la Apache**.
+Mutați Apache pe portul **8080**, astfel încât să nu mai intre în conflict cu Nginx. În plus, site-ul lui implicit trebuie să-și ia fișierele din folderul nou `/var/www/apache`, care conține o pagină `index.html` cu textul **Răspuns de la Apache**.
 
 > [!NOTE]
-> Exemplele din paginile următoare folosesc portul **8080** pentru Apache. Dacă alegeți alt port, înlocuiți-l peste tot. Evitați 8081, pe care îl veți folosi în Lab 2.4.
+> Paginile următoare folosesc portul 8080 pentru Apache. Docker nu expune acest port, deci browserul nu poate ajunge direct la Apache. Restul laboratorului se bazează pe asta.
 
 | Ce vreți                 | Directiva Apache | Echivalentul Nginx |
 | ------------------------ | ---------------- | ------------------ |
@@ -69,27 +69,27 @@ Blocați? Vedeți [indiciile pentru 2.1](Indicii-Lab2#lab-21).
 
 ## Verificare
 
-`PORT_APACHE` este portul ales de voi.
-
 ```bash
 curl -I localhost
-curl -I localhost:PORT_APACHE
-curl localhost:PORT_APACHE
+curl -I localhost:8080
+curl localhost:8080
 sudo ss -tlnp
 ```
 
 Ar trebui să aveți:
 
 ```text
-localhost:80           → Nginx  → /var/www/html
-localhost:PORT_APACHE  → Apache → /var/www/apache
+localhost:80    → Nginx  → /var/www/html
+localhost:8080  → Apache → /var/www/apache
 ```
 
 Verificați că pagina voastră din Lab 1 este tot pe portul 80.
 
 ## Experiment
 
-**Predicție:** dacă accesați `http://IP:PORT_APACHE` din browser, ce se va întâmpla?
+**Predicție:** dacă accesați `http://IP:8080` din browser, ce se va întâmpla?
+
+Încercați și explicați rezultatul.
 
 ## Checkpoint
 

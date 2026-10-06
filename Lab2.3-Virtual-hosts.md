@@ -4,7 +4,7 @@
 
 ## Problema
 
-În Lab 1.6, al doilea site a primit un port separat (3000). Vizitatorii nu scriu însă porturi în bara de adrese. În mod obișnuit, HTTP folosește portul 80, iar HTTPS portul 443. Mai multe site-uri pot fi găzduite pe aceeași adresă IP folosind virtual hosts și informația din antetul `Host`. Pe o singură adresă IP pot exista sute de site-uri.
+În Lab 1.6, al doilea site a primit un port separat (3000). Vizitatorii nu scriu însă porturi în bara de adrese. În mod obișnuit, HTTP folosește portul 80, iar HTTPS portul 443. Totuși, pe o singură adresă IP pot exista sute de site-uri.
 
 > **Întrebare:** Dacă adresa IP și portul sunt aceleași pentru toate site-urile, ce altă informație ar putea folosi serverul ca să le deosebească?
 
@@ -26,7 +26,7 @@ Cu opțiunea `-H` puteți pune orice valoare în antetul `Host`:
 curl -v -H "Host: orice.local" localhost
 ```
 
-Browserul pune în `Host` numele din bara de adrese. Astfel, serverul știe ce site ați cerut, chiar dacă toate au aceeași adresă și același port.
+Browserul pune în `Host` numele din bara de adrese. Astfel, serverul știe ce site ați cerut, chiar dacă toate au aceeași adresă și același port. Site-urile găzduite astfel pe aceeași adresă și același port, deosebite după antetul `Host`, se numesc **virtual hosts**.
 
 ## Directiva nouă
 
@@ -35,10 +35,13 @@ Browserul pune în `Host` numele din bara de adrese. Astfel, serverul știe ce s
 ```nginx
 server {
     listen 80;
+    listen [::]:80;
     server_name exemplu.local;
     ...
 }
 ```
+
+`listen 80;` ascultă pe adresele IPv4, iar `listen [::]:80;` pe cele IPv6. Aveți nevoie de ambele: `curl localhost` poate folosi IPv6 (`::1`), iar dacă blocul vostru nu ascultă și acolo, răspunde site-ul implicit.
 
 ## Rezolvare
 

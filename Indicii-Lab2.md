@@ -31,8 +31,6 @@ Folderul `/var/www/apache` nu există. Creați-l, puneți în el `index.html`, a
 <details>
 <summary>Arată soluția completă</summary>
 
-Soluția folosește portul 8080, cel din exemplele paginilor următoare. Orice port liber, verificat cu `sudo ss -tlnp`, funcționează la fel.
-
 ```bash
 sudo mkdir -p /var/www/apache
 echo '<h1>Răspuns de la Apache</h1>' | sudo tee /var/www/apache/index.html
@@ -79,7 +77,7 @@ Fără `/` la final, Nginx trimite adresa întreagă (`/apache/`). Cu `/` la fin
 <details>
 <summary>Indiciul 3: antetele</summary>
 
-Directiva este `proxy_set_header NUME VALOARE;`. Variabilele Nginx potrivite: `$remote_addr` (adresa clientului), `$host` (numele cerut de client), `$scheme` (`http` sau `https`). În `LogFormat`, un antet al cererii se scrie `%{Nume-Antet}i`.
+Directiva este `proxy_set_header NUME VALOARE;`. Variabila Nginx care conține adresa clientului este `$remote_addr`. În `LogFormat`, un antet al cererii se scrie `%{Nume-Antet}i`.
 
 </details>
 
@@ -92,8 +90,6 @@ Directiva este `proxy_set_header NUME VALOARE;`. Variabilele Nginx potrivite: `$
 	location /apache/ {
 		proxy_pass http://127.0.0.1:8080/;
 		proxy_set_header X-Forwarded-For $remote_addr;
-		proxy_set_header X-Forwarded-Host $host;
-		proxy_set_header X-Forwarded-Proto $scheme;
 	}
 ```
 
@@ -114,7 +110,7 @@ Virtual hosts.
 <details>
 <summary>Indiciul 1</summary>
 
-Aveți nevoie de **două** blocuri `server` în același fișier. Ambele au `listen 80;`, dar fiecare are alt `server_name` și alt `root`.
+Aveți nevoie de **două** blocuri `server` în același fișier. Ambele au `listen 80;` și `listen [::]:80;`, dar fiecare are alt `server_name` și alt `root`.
 
 </details>
 
@@ -268,6 +264,7 @@ Jurnalul Apache arată cererile `/nu-exista` care au ajuns la el. Cererile cătr
 ```nginx
 server {
     listen 80;
+    listen [::]:80;
     server_name vechi.local;
     return 301 http://blog.local$request_uri;
 }
