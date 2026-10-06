@@ -91,21 +91,11 @@ Verificați că pagina voastră din Lab 1 este tot pe portul 80.
 
 **Predicție:** dacă accesați `http://IP:PORT_APACHE` din browser, ce se va întâmpla?
 
-Încercați. Explicați rezultatul folosind schema din [Mediul de lucru](Lab1.0-Mediul-de-lucru).
-
-<details>
-<summary>Comparați explicația voastră</summary>
-
-Docker redirecționează spre container doar porturile stabilite la crearea containerului (de exemplu `PORT_SITE` → 80). Faptul că Apache ascultă pe un port **în container** nu face acel port accesibil din exterior: pe laptopul laboratorului nu există nicio regulă care să trimită cereri către el.
-
-</details>
-
 ## Checkpoint
 
 * Explicați de ce Apache nu putea porni înainte de modificarea portului.
 * De ce nu pot două programe să asculte simultan pe aceeași adresă și același port?
 * Cum ați demonstra cuiva, cu o singură comandă, ce server răspunde pe un port?
-* Apache rulează, dar nu poate fi accesat din browser. Este o problemă sau un avantaj? În pasul următor veți vedea de ce.
 
 Completați tabelul:
 
