@@ -1,6 +1,6 @@
 # 1. Apache lângă Nginx
 
-**Obiectiv:** instalați un al doilea server web, Apache, și găsiți singuri cum îl faceți să funcționeze lângă Nginx.
+**Obiectiv:** instalați un al doilea server web, Apache.
 
 Nginx și Apache sunt cele mai folosite servere web. În acest laborator, Apache va fi serverul „din spate”, la care Nginx trimite cererile. Mai întâi trebuie să-l faceți să pornească.
 
