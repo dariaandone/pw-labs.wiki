@@ -26,7 +26,7 @@ Antetul `Location` trebuie să fie `http://blog.local/articol`.
 
 În container, Apache nu e accesibil din exterior datorită Docker. Pe un server real însă, portul 8080 ar putea fi deschis spre internet. Faceți ca Apache să accepte conexiuni **doar** de la `127.0.0.1`.
 
-Demonstrați diferența cu `sudo ss -tlnp`, înainte și după. Legați rezultatul de experimentul cu antetul mincinos din pagina 2.
+Demonstrați diferența cu `sudo ss -tlnp`, înainte și după.
 
 Soluțiile sunt în [Indicii pentru Lab 2](Indicii-Lab2), la finalul paginii.
 

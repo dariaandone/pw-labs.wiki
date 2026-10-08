@@ -56,53 +56,6 @@ Apache nu putea porni pentru că încerca să asculte pe `0.0.0.0:80`, combinaț
 
 </details>
 
-## Lab 2.2
-
-Reverse proxy.
-
-<details>
-<summary>Indiciul 1: directiva</summary>
-
-Directiva este `proxy_pass`. Primește adresa serverului din spate, de exemplu `http://127.0.0.1:8080`. Blocul nou se pune în interiorul blocului `server { }` din `/etc/nginx/sites-available/default`, de exemplu imediat după acolada de închidere a blocului `location / { }`.
-
-</details>
-
-<details>
-<summary>Indiciul 2: experimentul cu bara</summary>
-
-Fără `/` la final, Nginx trimite adresa întreagă (`/apache/`). Cu `/` la final, înlocuiește partea potrivită de `location` (`/apache/`) cu `/`. Apache caută `/var/www/apache/apache/` în primul caz și `/var/www/apache/` în al doilea.
-
-</details>
-
-<details>
-<summary>Indiciul 3: antetele</summary>
-
-Directiva este `proxy_set_header NUME VALOARE;`. Variabila Nginx care conține adresa clientului este `$remote_addr`. În `LogFormat`, un antet al cererii se scrie `%{Nume-Antet}i`.
-
-</details>
-
-<details>
-<summary>Arată soluția completă</summary>
-
-În `/etc/nginx/sites-available/default`:
-
-```nginx
-	location /apache/ {
-		proxy_pass http://127.0.0.1:8080/;
-		proxy_set_header X-Forwarded-For $remote_addr;
-	}
-```
-
-În `/etc/apache2/sites-available/000-default.conf`, în locul liniei `CustomLog ... combined`:
-
-```apache
-	LogFormat "%h -> client real: %{X-Forwarded-For}i \"%r\" %>s" proxy
-	CustomLog ${APACHE_LOG_DIR}/access.log proxy
-```
-
-
-</details>
-
 ## Lab 2.3
 
 Virtual hosts.
@@ -283,6 +236,6 @@ server {
 <details>
 <summary>4. Apache doar local</summary>
 
-În `/etc/apache2/ports.conf`: `Listen 127.0.0.1:8080`. În `ss -tlnp`, adresa se schimbă din `0.0.0.0:8080` (toate interfețele) în `127.0.0.1:8080` (doar local). Un client din exterior nu mai poate trimite direct un `X-Forwarded-For` fals.
+În `/etc/apache2/ports.conf`: `Listen 127.0.0.1:8080`. În `ss -tlnp`, adresa se schimbă din `0.0.0.0:8080` (toate interfețele) în `127.0.0.1:8080` (doar local).
 
 </details>
