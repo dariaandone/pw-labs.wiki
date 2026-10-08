@@ -47,7 +47,7 @@ Introduceți următorul cod:
 </head>
 <body>
     <h1>Salut din serverul meu!</h1>
-    <p>Numele meu este ... și acesta este serverul meu Nginx.</p>
+    <p>Numele meu este ... si acesta este serverul meu Nginx.</p>
 </body>
 </html>
 ```
@@ -107,7 +107,7 @@ Modificați textul din:
 De exemplu:
 
 ```html
-<h1>Bine ați venit pe serverul meu!</h1>
+<h1>Bine ati venit pe serverul meu!</h1>
 ```
 
 Salvați fișierul și reîmprospătați pagina în browser.

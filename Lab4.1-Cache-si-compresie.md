@@ -60,7 +60,7 @@ Ați schimbat culoarea în `stil.css`. Un vizitator care a intrat pe site acum 1
 Creați o pagină mare și un fișier CSS mare:
 
 ```bash
-for i in $(seq 1 2000); do echo "<p>Paragraful $i: un text care se repetă.</p>"; done | sudo tee /var/www/html/mare.html > /dev/null
+for i in $(seq 1 2000); do echo "<p>Paragraful $i: un text care se repeta.</p>"; done | sudo tee /var/www/html/mare.html > /dev/null
 for i in $(seq 1 2000); do echo ".clasa-$i { color: #333; margin: 0 auto; }"; done | sudo tee /var/www/html/stil/mare.css > /dev/null
 ```
 

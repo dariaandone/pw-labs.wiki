@@ -45,7 +45,7 @@ sudo service apache2 start
 
 ## Rezolvare
 
-Mutați Apache pe portul **8080**, astfel încât să nu mai intre în conflict cu Nginx. În plus, site-ul lui implicit trebuie să-și ia fișierele din folderul nou `/var/www/apache`, care conține o pagină `index.html` cu textul **Răspuns de la Apache**.
+Mutați Apache pe portul **8080**, astfel încât să nu mai intre în conflict cu Nginx. În plus, site-ul lui implicit trebuie să-și ia fișierele din folderul nou `/var/www/apache`, care conține o pagină `index.html` cu textul **Raspuns de la Apache**.
 
 > [!NOTE]
 > Paginile următoare folosesc portul 8080 pentru Apache. Docker nu expune acest port, deci browserul nu poate ajunge direct la Apache. Restul laboratorului se bazează pe asta.
@@ -65,7 +65,56 @@ sudo service apache2 start
 
 Un avertisment `AH00558` despre `ServerName` nu împiedică pornirea.
 
-Blocați? Vedeți [indiciile pentru 2.1](Indicii-Lab2#lab-21).
+Blocați? Deschideți indiciile pe rând și încercați din nou după fiecare. Soluția completă este ultima variantă, nu prima.
+
+<details>
+<summary>Indiciul 1: portul ocupat</summary>
+
+Mesajul `could not bind to address 0.0.0.0:80` înseamnă că portul 80 este ocupat. `sudo ss -tlnp` vă arată de cine.
+
+</details>
+
+<details>
+<summary>Indiciul 2: unde se schimbă portul</summary>
+
+Portul apare în **două** fișiere: `/etc/apache2/ports.conf` (directiva `Listen`) și `/etc/apache2/sites-available/000-default.conf` (în `<VirtualHost *:80>`). Trebuie modificat în ambele.
+
+</details>
+
+<details>
+<summary>Indiciul 3: folderul site-ului</summary>
+
+Folderul `/var/www/apache` nu există. Creați-l, puneți în el `index.html`, apoi schimbați `DocumentRoot` în `000-default.conf`.
+
+</details>
+
+<details>
+<summary>Arată soluția completă</summary>
+
+```bash
+sudo mkdir -p /var/www/apache
+echo '<h1>Raspuns de la Apache</h1>' | sudo tee /var/www/apache/index.html
+sudo nano /etc/apache2/ports.conf
+```
+
+`Listen 80` → `Listen 8080`
+
+```bash
+sudo nano /etc/apache2/sites-available/000-default.conf
+```
+
+`<VirtualHost *:80>` → `<VirtualHost *:8080>`
+`DocumentRoot /var/www/html` → `DocumentRoot /var/www/apache`
+
+```bash
+sudo apache2ctl configtest
+sudo service apache2 start
+curl localhost:8080
+```
+
+Apache nu putea porni pentru că încerca să asculte pe `0.0.0.0:80`, combinație deja ocupată de Nginx.
+
+</details>
 
 ## Verificare
 

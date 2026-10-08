@@ -26,7 +26,7 @@ sudo nano /var/www/html/rezervare.html
     <title>Rezervare</title>
 </head>
 <body>
-    <h1>Rezervați o masă</h1>
+    <h1>Rezervati o masa</h1>
     <form action="/multumim.html" method="get">
         <p>Nume: <input name="nume"></p>
         <p>Ora: <input name="ora"></p>
@@ -37,7 +37,7 @@ sudo nano /var/www/html/rezervare.html
 ```
 
 ```bash
-echo '<h1>Mulțumim pentru rezervare!</h1>' | sudo tee /var/www/html/multumim.html
+echo '<h1>Multumim pentru rezervare!</h1>' | sudo tee /var/www/html/multumim.html
 ```
 
 Codul formularului îl veți învăța în laboratorul de HTML.

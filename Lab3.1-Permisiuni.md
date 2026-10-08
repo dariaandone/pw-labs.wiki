@@ -34,7 +34,7 @@ Dacă cineva găsește o vulnerabilitate în Nginx și preia controlul unui proc
 ## 2. Creați un fișier pe care serverul nu îl poate citi
 
 ```bash
-echo '<h1>Pagina secretă</h1>' | sudo tee /var/www/html/secret.html
+echo '<h1>Pagina secreta</h1>' | sudo tee /var/www/html/secret.html
 sudo chmod 600 /var/www/html/secret.html
 ls -l /var/www/html/secret.html
 ```

@@ -54,7 +54,60 @@ Creați două site-uri pe portul 80:
 
 Puneți configurația într-un fișier nou, `/etc/nginx/sites-available/vhosts`, și activați-l ca în Lab 1.6.
 
-Blocați? Vedeți [indiciile pentru 2.3](Indicii-Lab2#lab-23).
+Blocați? Deschideți indiciile pe rând și încercați din nou după fiecare. Soluția completă este ultima variantă, nu prima.
+
+<details>
+<summary>Indiciul 1: două blocuri</summary>
+
+Aveți nevoie de **două** blocuri `server` în același fișier. Ambele au `listen 80;` și `listen [::]:80;`, dar fiecare are alt `server_name` și alt `root`.
+
+</details>
+
+<details>
+<summary>Indiciul 2: activarea site-ului</summary>
+
+Fișierul din `sites-available` nu este folosit până nu creați legătura în `sites-enabled`:
+
+```bash
+sudo ln -s /etc/nginx/sites-available/vhosts /etc/nginx/sites-enabled/vhosts
+```
+
+</details>
+
+<details>
+<summary>Arată soluția completă</summary>
+
+```bash
+sudo mkdir -p /var/www/blog /var/www/magazin
+echo '<h1>Blogul meu</h1>' | sudo tee /var/www/blog/index.html
+echo '<h1>Magazinul meu</h1>' | sudo tee /var/www/magazin/index.html
+sudo nano /etc/nginx/sites-available/vhosts
+```
+
+```nginx
+server {
+    listen 80;
+    listen [::]:80;
+    server_name blog.local;
+    root /var/www/blog;
+    index index.html;
+}
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name magazin.local;
+    root /var/www/magazin;
+    index index.html;
+}
+```
+
+```bash
+sudo ln -s /etc/nginx/sites-available/vhosts /etc/nginx/sites-enabled/vhosts
+sudo nginx -t && sudo service nginx reload
+```
+
+</details>
 
 ## Verificare
 
@@ -84,6 +137,13 @@ curl -H "Host: necunoscut.local" localhost
 
 Găsiți explicația în `/etc/nginx/sites-available/default`, pe linia `listen`.
 
+<details>
+<summary>Indiciu</summary>
+
+Pe linia `listen` apare un cuvânt în plus după port. Căutați în documentația directivei `listen` ce înseamnă. Pentru un nume necunoscut răspunde site-ul implicit, cel marcat cu `default_server`.
+
+</details>
+
 ## Din browser (opțional)
 
 Calculatorul vostru nu știe ce adresă IP are `blog.local`. Pe internet, această traducere o face **DNS**. Local, o puteți face în fișierul `hosts` (`C:\Windows\System32\drivers\etc\hosts` pe Windows, deschis ca administrator; `/etc/hosts` pe Linux și macOS), adăugând:
@@ -100,4 +160,4 @@ Apoi accesați `http://blog.local:PORT_SITE`. După laborator, ștergeți linia.
 * Ce ar trebui să facă cineva ca `blog.local` să funcționeze pentru oricine, de pe orice calculator?
 * Un site nou configurat afișează conținutul altui site. Care sunt primele două lucruri pe care le verificați?
 
-**Pasul următor:** [4. Load balancing](Lab2.4-Load-balancing)
+**Laboratorul următor:** [Laborator 3: Permisiuni](Lab3.1-Permisiuni)

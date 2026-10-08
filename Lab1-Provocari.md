@@ -15,8 +15,8 @@ sudo nano /var/www/html/404.html
 Adăugați un mesaj simplu, de exemplu:
 
 ```html
-<h1>Pagina nu a fost găsită</h1>
-<p>Această resursă nu există pe server.</p>
+<h1>Pagina nu a fost gasita</h1>
+<p>Aceasta resursa nu exista pe server.</p>
 ```
 
 În configurația site-ului implicit, în blocul `server`, adăugați:

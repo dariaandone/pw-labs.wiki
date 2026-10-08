@@ -14,8 +14,6 @@
 - [1. Apache lângă Nginx](Lab2.1-Apache)
 - [2. Reverse proxy](Lab2.2-Reverse-proxy)
 - [3. Virtual hosts](Lab2.3-Virtual-hosts)
-- [4. Load balancing](Lab2.4-Load-balancing)
-- [Provocări](Lab2-Provocari) · [Indicii](Indicii-Lab2)
 
 **Laborator 3**
 

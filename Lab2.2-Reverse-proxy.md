@@ -90,7 +90,7 @@ curl localhost/apache/
 
 ## Verificare
 
-* `curl localhost/apache/` afișează `<h1>Răspuns de la Apache</h1>`.
+* `curl localhost/apache/` afișează `<h1>Raspuns de la Apache</h1>`.
 * În browser, `http://IP:PORT_SITE/apache/` (cu `/` la final) afișează aceeași pagină.
 * `sudo tail -n 1 /var/log/apache2/access.log` arată o cerere `GET /`, nu `GET /apache/`.
 
