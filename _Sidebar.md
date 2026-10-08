@@ -17,19 +17,13 @@
 
 **Laborator 3**
 
+- [Pregătire](Lab3.0-Pregatire)
 - [1. Permisiuni](Lab3.1-Permisiuni)
 - [2. Autentificare](Lab3.2-Autentificare)
 - [3. HTTPS](Lab3.3-HTTPS)
 - [4. Limitarea cererilor](Lab3.4-Limitarea-cererilor)
-- [Provocări](Lab3-Provocari) · [Indicii](Indicii-Lab3)
-
-**Laborator 4**
-
-- [1. Cache și compresie](Lab4.1-Cache-si-compresie)
-- [2. Analiza jurnalelor](Lab4.2-Analiza-jurnalelor)
-- [3. Proiect](Lab4.3-Proiect)
-- [4. Limitele serverului static](Lab4.4-Limitele-serverului-static)
-- [Indicii](Indicii-Lab4)
+- [5. Limitele serverului static](Lab3.5-Server-static)
+- [Provocări](Lab3-Provocari)
 
 **Resurse**
 

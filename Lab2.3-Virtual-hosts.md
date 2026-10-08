@@ -160,4 +160,4 @@ Apoi accesați `http://blog.local:PORT_SITE`. După laborator, ștergeți linia.
 * Ce ar trebui să facă cineva ca `blog.local` să funcționeze pentru oricine, de pe orice calculator?
 * Un site nou configurat afișează conținutul altui site. Care sunt primele două lucruri pe care le verificați?
 
-**Laboratorul următor:** [Laborator 3: Permisiuni](Lab3.1-Permisiuni)
+**Laboratorul următor:** [Laborator 3: Pregătire](Lab3.0-Pregatire)

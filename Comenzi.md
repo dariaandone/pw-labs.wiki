@@ -117,16 +117,6 @@ Această pagină este o **fișă de referință** pentru comenzile folosite în 
 | `uniq -c`                                | Numără liniile identice consecutive                     |
 | `... \| sort \| uniq -c \| sort -rn`      | Rețeta „de câte ori apare fiecare valoare”              |
 
-## Cache, compresie și proiect
-
-| Comandă                                                        | Ce face                                     |
-| -------------------------------------------------------------- | ------------------------------------------- |
-| `curl -I -H 'If-None-Match: "ETAG"' localhost`                 | Întreabă dacă fișierul s-a schimbat         |
-| `curl -s -o /dev/null -w "%{size_download}\n" URL`             | Afișează câți octeți au fost primiți        |
-| `curl -H "Accept-Encoding: gzip" URL`                          | Cere răspunsul comprimat                    |
-| `curl -k --resolve nume:443:127.0.0.1 https://nume/`           | Cerere HTTPS către un nume, fără DNS        |
-| `bash verifica.sh`                                             | Verifică proiectul din Laboratorul 4        |
-
 ## Fișiere și foldere Apache
 
 | Cale                                           | Ce conține                                 |

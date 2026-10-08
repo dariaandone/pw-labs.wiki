@@ -84,7 +84,56 @@ Creați un fișier nou, `/etc/nginx/sites-available/https`, cu un bloc `server` 
 
 Activați, testați, aplicați.
 
-Blocați? Vedeți [indiciile pentru 3.3](Indicii-Lab3#lab-33).
+### Ajutor
+
+Blocați? Deschideți indiciile pe rând și încercați din nou după fiecare. Soluția completă este ultima variantă, nu prima.
+
+<details>
+<summary>Indiciul 1</summary>
+
+Blocul `server` din fișierul `https` seamănă cu cel al celui de-al doilea site din Lab 1.6: `listen`, `root`, `index`. Adăugați directivele `ssl_` și blocul `location /admin/` copiat din site-ul implicit.
+
+</details>
+
+<details>
+<summary>Indiciul 2</summary>
+
+Nu uitați legătura din `sites-enabled` și `ssl` după `listen 443`. Fără `ssl`, Nginx vorbește HTTP simplu pe portul 443.
+
+</details>
+
+<details>
+<summary>Arată soluția completă</summary>
+
+```nginx
+server {
+    listen 443 ssl;
+
+    ssl_certificate     /etc/ssl/certs/laborator.crt;
+    ssl_certificate_key /etc/ssl/private/laborator.key;
+
+    root /var/www/html;
+    index index.html;
+
+    location /admin/ {
+        auth_basic "Zona de administrare";
+        auth_basic_user_file /etc/nginx/.htpasswd;
+    }
+}
+```
+
+```bash
+sudo ln -s /etc/nginx/sites-available/https /etc/nginx/sites-enabled/https
+sudo nginx -t && sudo service nginx reload
+```
+
+Cu certificatul auto-semnat, datele sunt criptate, dar identitatea serverului nu este garantată de nimeni: `subject` și `issuer` sunt identice. La GitHub, emitentul este o autoritate de certificare în care browserul are încredere.
+
+În captura HTTPS se văd în continuare adresele, porturile, momentul și dimensiunea pachetelor, dar nu și conținutul: nici adresa paginii, nici antetele, nici parola.
+
+Experimentul cu `tcpdump` demonstrează direct **confidențialitatea**. Integritatea nu a fost testată (nu ați modificat date pe drum), iar autentificarea serverului nu funcționează cu un certificat auto-semnat: `curl` l-a respins până ați folosit `-k`.
+
+</details>
 
 ## Verificare
 

@@ -17,7 +17,7 @@ Deocamdată, oricine o poate accesa.
 
 **Autentificarea Basic** este cea mai simplă metodă de protejare a unei pagini prin HTTP.
 
-Utilizatorii și parolele se păstrează într-un fișier creat cu `htpasswd` (instalat odată cu Apache):
+Utilizatorii și parolele se păstrează într-un fișier creat cu `htpasswd` (instalat la [Pregătire](Lab3.0-Pregatire), cu pachetul `apache2-utils`):
 
 ```bash
 sudo htpasswd -c -B /etc/nginx/.htpasswd admin
@@ -47,7 +47,43 @@ Parola nu este păstrată în clar, ci ca **hash**: un rezultat calculat din par
 
 Protejați `/admin/` în site-ul implicit. Testați configurația și aplicați.
 
-Blocați? Vedeți [indiciile pentru 3.2](Indicii-Lab3#lab-32).
+### Ajutor
+
+Blocați? Deschideți indiciile pe rând și încercați din nou după fiecare. Soluția completă este ultima variantă, nu prima.
+
+<details>
+<summary>Indiciul 1</summary>
+
+Blocul `location /admin/ { }` merge în site-ul implicit și conține cele două directive `auth_basic`.
+
+</details>
+
+<details>
+<summary>Indiciul 2</summary>
+
+`auth_basic` primește între ghilimele textul afișat de browser, iar `auth_basic_user_file` calea completă către fișierul creat cu `htpasswd`. Antetul cu parola este `Authorization`, iar valoarea lui începe cu `Basic`.
+
+</details>
+
+<details>
+<summary>Arată soluția completă</summary>
+
+```nginx
+	location /admin/ {
+		auth_basic "Zona de administrare";
+		auth_basic_user_file /etc/nginx/.htpasswd;
+	}
+```
+
+```bash
+sudo nginx -t && sudo service nginx reload
+```
+
+Fără parolă: `401 Unauthorized`, cu antetul `WWW-Authenticate: Basic realm="Zona de administrare"`. Antetul îi spune browserului să ceară utilizatorul și parola. `401` înseamnă „nu știu cine sunteți”, `403` înseamnă „nu aveți voie, oricine ați fi”.
+
+Browserul ține minte utilizatorul și parola și le retrimite automat, în `Authorization`, la fiecare cerere către acel site.
+
+</details>
 
 ## Verificare
 

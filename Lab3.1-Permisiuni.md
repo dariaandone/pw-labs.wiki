@@ -2,7 +2,7 @@
 
 **Obiectiv:** înțelegeți de ce un server web poate refuza accesul la un fișier care există și de ce listarea conținutului unui folder poate fi periculoasă.
 
-Până acum, codul `403 Forbidden` a apărut doar în tabelul din Laboratorul 1. În această secțiune îl veți provoca voi.
+Codul `403 Forbidden` înseamnă că serverul a înțeles cererea, dar refuză să o îndeplinească. În această secțiune îl veți provoca voi.
 
 ## 1. Cine rulează Nginx?
 
@@ -95,7 +95,52 @@ ls -l /var/www/html/secret.html
 curl localhost/secret.html
 ```
 
-Blocați? Vedeți [indiciile pentru 3.1](Indicii-Lab3#lab-31).
+### Ajutor
+
+Blocați? Deschideți indiciile pe rând și încercați din nou după fiecare. Soluția completă este ultima variantă, nu prima.
+
+<details>
+<summary>Indiciul 1: pagina secretă</summary>
+
+`600` înseamnă `rw-------`: doar proprietarul (`root`) poate citi. `www-data` intră la „ceilalți”, care au nevoie de `r`.
+
+</details>
+
+<details>
+<summary>Indiciul 2: raportul dispărut</summary>
+
+În rezultatul lui `namei -l`, căutați folderul care nu are `x` pentru „ceilalți”. Fără `x`, `www-data` nu poate intra în folder, deci nu poate ajunge la fișier, oricare ar fi permisiunile fișierului.
+
+</details>
+
+<details>
+<summary>Indiciul 3: 404 în loc de 403</summary>
+
+Site-ul implicit conține `try_files $uri $uri/ =404;`. Ce face `try_files` când nu poate verifica dacă un fișier există? Comparați nivelul mesajului din jurnal (`[crit]`) cu cel de la pagina secretă (`[error]`).
+
+</details>
+
+<details>
+<summary>Arată soluția completă</summary>
+
+```bash
+sudo chmod 644 /var/www/html/secret.html
+sudo chmod 755 /var/www/html/rapoarte/2026
+```
+
+`644` = `rw-r--r--`, iar `755` = `rwxr-xr-x`: toată lumea poate citi și traversa, doar proprietarul poate scrie.
+
+Pentru raport, Nginx primește `Permission denied` chiar când încearcă să verifice dacă fișierul există. Configurația implicită (`try_files $uri $uri/ =404`) tratează asta ca „nu există” și răspunde `404`. Doar jurnalul de erori (`[crit] stat() ... failed (13: Permission denied)`) arată cauza reală.
+
+| Incident        | Cod  | Mesaj în jurnal                              |
+| --------------- | ---- | -------------------------------------------- |
+| Pagina secretă  | 403  | `open() ... failed (13: Permission denied)`  |
+| Raportul        | 404  | `stat() ... failed (13: Permission denied)`  |
+| Folderul        | 403  | `directory index of ... is forbidden`        |
+
+`parole-vechi.txt` rămâne accesibil cu listarea dezactivată: dacă cineva îi știe sau îi ghicește numele, îl poate cere direct. Fișierele care nu sunt pentru public nu au ce căuta în folderul site-ului.
+
+</details>
 
 > [!TIP]
 > Când vedeți `403` și nu înțelegeți de ce, uitați-vă întâi în jurnalul de erori. Mesajul `Permission denied` înseamnă aproape mereu permisiuni greșite.
