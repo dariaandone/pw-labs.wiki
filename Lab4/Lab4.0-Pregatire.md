@@ -1,12 +1,12 @@
 # Laborator 4: Pregătire
 
-**Obiectiv:** aduceți containerul în starea de care are nevoie acest laborator. Laboratorul 4 nu depinde de laboratoarele anterioare: ajunge să urmați această pagină, chiar dacă ați lipsit data trecută sau ați primit alt container.
+**Obiectiv:** aduceți containerul în starea de care are nevoie acest laborator. Laboratorul 4 nu depinde de laboratoarele anterioare.
 
 Tema laboratorului: **HTML: structura paginii**.
 
 ## 1. Conectarea
 
-Vă conectați prin SSH la containerul primit la laborator, cu `PORT_SSH`. Dacă nu ați mai făcut asta, urmați pașii din [Conectare](Lab1.1-Conectare).
+Vă conectați prin SSH la containerul primit în cadrul laboratorului, cu `PORT_SSH`. Dacă nu ați mai făcut asta, urmați pașii din [Conectare](Lab1.1-Conectare).
 
 | Nume        | La ce folosește                             | Port în container |
 | ----------- | ------------------------------------------- | ----------------- |
@@ -31,7 +31,7 @@ Comanda descarcă un script de pe GitHub și îl rulează. Scriptul:
 La final trebuie să vedeți:
 
 ```text
-Gata! Serverul răspunde cu 200.
+Gata! Serverul raspunde cu 200.
 ```
 
 > [!NOTE]
@@ -97,24 +97,5 @@ Ce găsiți în folder:
 | `meniu.txt` | meniul cafenelei, cu prețuri |
 | `imagini/` | logo-ul și trei imagini pentru galerie |
 
-## Context pentru AI
-
-Când întrebați un asistent AI ceva despre acest laborator, lipiți întâi textul de mai jos. Fără el, AI-ul nu știe în ce mediu lucrați și vă poate da comenzi care nu merg la voi, de exemplu `systemctl`.
-
-```text
-Lucrez la un laborator de tehnologii web. Mediul meu:
-- un container Docker cu Ubuntu 24.04, la care mă conectez prin SSH;
-- containerul nu rulează systemd: serviciile se gestionează cu
-  "sudo service nginx start|reload|restart", nu cu systemctl;
-- serverul web este Nginx și servește folderul ~/site
-  (index.html, continut.txt, meniu.txt, imagini/);
-- deschid site-ul din browserul de pe laptop, la http://IP:PORT_SITE;
-- folosesc doar HTML și CSS simplu: fără Bootstrap, Tailwind sau JavaScript.
-Azi scriu primele pagini HTML ale site-ului unei cafenele, fără CSS.
-Sunt începător: explică-mi de ce, nu doar ce să scriu,
-și nu-mi rescrie fișierele întregi.
-```
-
-Regulile pentru folosirea AI-ului sunt în [Lucrul cu AI](Lucrul-cu-AI). Pe scurt: paginile marcate **Lucru manual** le faceți fără AI, iar ultima pagină a laboratorului este dedicată lucrului cu AI.
 
 **Pasul următor:** [1. Anatomia unei pagini](Lab4.1-Anatomia-paginii)

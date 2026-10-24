@@ -31,7 +31,7 @@ Comanda descarcă un script de pe GitHub și îl rulează. Scriptul:
 La final trebuie să vedeți:
 
 ```text
-Gata! Serverul răspunde cu 200.
+Gata! Serverul raspunde cu 200.
 ```
 
 > [!NOTE]
