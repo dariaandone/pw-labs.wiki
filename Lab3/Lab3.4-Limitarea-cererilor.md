@@ -125,23 +125,29 @@ for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code} " localhost/; don
 
 **Din browser:** accesați `http://IP:PORT_SITE/cautare/` și apăsați **F5** în ritm normal, apoi foarte repede, de mai multe ori la rând. Ce observați?
 
-## Checkpoint
-
-* Câte cereri din rafală au trecut? Era ce ați prezis? Dacă nu, care a fost cauza?
-* Ce altă zonă a unui site ați proteja la fel? Gândiți-vă la pagina 2.
-* De ce `429` este un cod mai potrivit decât `503` pentru această situație?
-* Limita este pe adresă IP. Ce problemă ar apărea dacă toți studenții unei facultăți ies pe internet prin aceeași adresă IP?
 
 ## Ce ați construit în acest laborator
 
-```text
-Browser ─┬─ http://IP:PORT_SITE    → Nginx :80
-         │     ├─ /documente/  → listare dezactivată
-         │     ├─ /admin/      → parolă (vizibilă pe drum!)
-         │     └─ /cautare/     → maximum 2 cereri/secundă de la un client
-         │
-         └─ https://IP:PORT_HTTPS → Nginx :443, conexiune criptată
-               └─ /admin/      → parolă, protejată pe drum
+```mermaid
+flowchart LR
+    B([Browser])
+
+    B -->|"HTTP · IP:PORT_SITE"| N80["Nginx :80"]
+    B ==>|"HTTPS · IP:PORT_HTTPS<br/>conexiune criptată"| N443["Nginx :443"]
+
+    N80 --> D1["/documente/<br/>listare dezactivată"]
+    N80 --> A1["/admin/<br/>parolă<br/>vizibilă pe drum!"]
+    N80 --> C["/cautare/<br/>max. 2 cereri/s per client"]
+
+    N443 --> A2["/admin/<br/>parolă<br/>protejată pe drum"]
+
+    classDef ok fill:#d4edda,stroke:#28a745,color:#000
+    classDef warn fill:#fff3cd,stroke:#e0a800,color:#000
+    classDef lim fill:#d1ecf1,stroke:#17a2b8,color:#000
+
+    class A2,N443 ok
+    class A1 warn
+    class C lim
 ```
 
 **Pasul următor:** [5. Ce nu poate face un server static](Lab3.5-Server-static)

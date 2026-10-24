@@ -11,6 +11,12 @@ Păstrați limita de 2 cereri pe secundă, dar permiteți o **rafală scurtă** 
 
 **Predicție:** din 20 de cereri trimise în rafală, câte vor trece acum? Verificați cu aceeași buclă ca în Lab 3.4.
 
+```bash
+sudo nginx -t
+sudo service nginx reload
+for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code} " localhost/cautare/; done; echo
+```
+
 **Întrebare:** ce s-ar întâmpla cu cererile din rafală dacă ați permite rafala, dar fără opțiunea care le trimite imediat?
 
 <details>
@@ -31,6 +37,14 @@ Păstrați limita de 2 cereri pe secundă, dar permiteți o **rafală scurtă** 
 Zona `/admin/` e încă accesibilă prin HTTP, unde parola circulă în clar. Faceți ca orice cerere HTTP către `/admin/` să fie redirecționată permanent spre varianta HTTPS.
 
 Atenție la port: în laborator, browserul ajunge la container prin `PORT_HTTPS`, nu prin 443. Dacă lăsați Nginx să construiască singur adresa, va scrie portul din container, iar browserul nu va ajunge nicăieri. Scrieți portul explicit în adresa de redirecționare.
+
+Testare (așteptați `301` și un antet `Location` cu adresa HTTPS):
+
+```bash
+sudo nginx -t
+sudo service nginx reload
+curl -I localhost/admin/
+```
 
 **Întrebare:** browserul a trimis parola înainte să fie redirecționat?
 
@@ -54,6 +68,14 @@ Atenție la port: în laborator, browserul ajunge la container prin `PORT_HTTPS`
 Faceți ca `/admin/` de pe HTTPS să fie accesibilă doar de la `127.0.0.1`, pe lângă parolă. Căutați directivele `allow` și `deny`.
 
 **Predicție:** din browser, vi se va mai cere parola? Verificați. În ce ordine verifică Nginx adresa și parola?
+
+Testare din browser: `https://IP:PORT_HTTPS/admin/`. Din terminal, cererile vin de la `127.0.0.1`, deci adresa este acceptată și Nginx trece la parolă:
+
+```bash
+sudo nginx -t
+sudo service nginx reload
+curl -kI https://localhost/admin/
+```
 
 <details>
 <summary>Soluție</summary>
@@ -79,6 +101,15 @@ curl localhost/.env
 ```
 
 Blocați accesul la **orice** fișier sau folder al cărui nume începe cu punct. Aveți nevoie de un `location` cu expresie regulată (`location ~ ...`).
+
+Testare (după ce ați adăugat regula, ambele trebuie să dea același cod):
+
+```bash
+sudo nginx -t
+sudo service nginx reload
+curl -I localhost/.env
+curl -I localhost/.nu-exista
+```
 
 **Întrebare:** cereți `/.nu-exista`. Primiți `403` sau `404`? De ce?
 
@@ -111,6 +142,13 @@ Pentru al cincilea, `502 Bad Gateway`, adăugați în site-ul implicit un bloc c
 
 `proxy_pass` îi spune lui Nginx să nu servească el fișierul, ci să ceară răspunsul de la alt server, aici de la portul 9999, unde nu ascultă nimeni. Cereți `/indisponibil/` și citiți jurnalul de erori. Cine a generat `502`?
 
+```bash
+sudo nginx -t
+sudo service nginx reload
+curl -I localhost/indisponibil/
+sudo tail -n 3 /var/log/nginx/error.log
+```
+
 <details>
 <summary>Soluție</summary>
 
@@ -127,3 +165,5 @@ Toate sunt generate de Nginx. La `502`, jurnalul de erori arată `connect() fail
 </details>
 
 **Înapoi la:** [Pagina principală](Home)
+
+**Laboratorul următor:** [Laborator 4: Pregătire](Lab4.0-Pregatire)

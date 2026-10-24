@@ -100,3 +100,5 @@ Transformați programul din `contact.html` într-un tabel cu zilele săptămâni
 </details>
 
 **Înapoi la:** [Pagina principală](Home)
+
+**Laboratorul următor:** [Laborator 5: Pregătire](Lab5.0-Pregatire)

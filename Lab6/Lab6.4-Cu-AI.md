@@ -99,3 +99,7 @@ Rescrieți cererea de la pasul 2 astfel încât să evite diferențele cauzate d
 * La ce lățimi ați testat? De ce nu e suficientă una singură?
 
 **Pasul următor:** [Provocări opționale](Lab6-Provocari)
+
+**Laboratorul următor:** [Laborator 7: Pregătire](Lab7.0-Pregatire)
+
+**Înapoi la:** [Pagina principală](Home)

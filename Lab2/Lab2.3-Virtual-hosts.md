@@ -161,3 +161,5 @@ Apoi accesați `http://blog.local:PORT_SITE`. După laborator, ștergeți linia.
 * Un site nou configurat afișează conținutul altui site. Care sunt primele două lucruri pe care le verificați?
 
 **Laboratorul următor:** [Laborator 3: Pregătire](Lab3.0-Pregatire)
+
+**Înapoi la:** [Pagina principală](Home)

@@ -94,3 +94,5 @@ Google Fonts vă dă o linie `<link href="https://fonts.googleapis.com/css2?fami
 </details>
 
 **Înapoi la:** [Pagina principală](Home)
+
+**Laboratorul următor:** [Laborator 6: Pregătire](Lab6.0-Pregatire)

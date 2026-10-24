@@ -105,3 +105,7 @@ Verificați rezultatul în browser și în **Styles**.
 * De ce `!important` nu e o reparație bună?
 
 **Pasul următor:** [Provocări opționale](Lab5-Provocari)
+
+**Laboratorul următor:** [Laborator 6: Pregătire](Lab6.0-Pregatire)
+
+**Înapoi la:** [Pagina principală](Home)

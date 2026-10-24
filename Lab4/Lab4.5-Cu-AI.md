@@ -65,3 +65,7 @@ Apoi **verificați** explicația pe [MDN](https://developer.mozilla.org/), docum
 * De ce o pagină care arată bine nu e neapărat o pagină corectă?
 
 **Pasul următor:** [Provocări opționale](Lab4-Provocari)
+
+**Laboratorul următor:** [Laborator 5: Pregătire](Lab5.0-Pregatire)
+
+**Înapoi la:** [Pagina principală](Home)

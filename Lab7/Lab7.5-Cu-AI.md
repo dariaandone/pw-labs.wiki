@@ -76,3 +76,5 @@ Notați, în trei propoziții, ce poate face și ce nu poate face browserul pent
 * De ce o etichetă nu se înlocuiește cu `placeholder`?
 
 **Pasul următor:** [Provocări opționale](Lab7-Provocari)
+
+**Înapoi la:** [Pagina principală](Home)

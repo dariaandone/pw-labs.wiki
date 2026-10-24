@@ -97,3 +97,5 @@ Dacă ați adăugat secțiunea de evenimente în pagina 4, dați-i și ei o zon�
 </details>
 
 **Înapoi la:** [Pagina principală](Home)
+
+**Laboratorul următor:** [Laborator 7: Pregătire](Lab7.0-Pregatire)

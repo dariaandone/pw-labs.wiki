@@ -202,3 +202,5 @@ sudo service nginx reload
 **Pasul următor:** [Provocări opționale](Lab1-Provocari)
 
 **Laboratorul următor:** [Laborator 2: Apache lângă Nginx](Lab2.1-Apache)
+
+**Înapoi la:** [Pagina principală](Home)
