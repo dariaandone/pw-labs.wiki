@@ -170,4 +170,4 @@ Puneți la loc `</strong>`.
 * De ce nu alegeți `h2` „pentru că e mai mare”?
 * Câte `h1` are o pagină?
 
-**Pasul următor:** [3. Mai multe pagini: linkuri și imagini](Lab4/Lab4.3-Linkuri-si-imagini)
+**Pasul următor:** [3. Mai multe pagini: linkuri și imagini](Lab4.3-Linkuri-si-imagini)

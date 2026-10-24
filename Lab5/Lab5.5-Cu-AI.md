@@ -54,7 +54,7 @@ Notați ce cauze propune. Câte sunt? Este printre ele cauza adevărată?
 
 Începeți o conversație nouă. Trimiteți:
 
-1. **Contextul pentru AI** din [pagina de Pregătire](Lab5/Lab5.0-Pregatire);
+1. **Contextul pentru AI** din [pagina de Pregătire](Lab5.0-Pregatire);
 2. tot conținutul lui `stil.css`;
 3. secțiunea `<section id="despre">` din `index.html`;
 4. întrebarea, scrisă după modelul din [Lucrul cu AI](Lucrul-cu-AI#cum-întrebați-bine): ce ați vrut, ce vedeți, ce ați verificat deja.
@@ -104,4 +104,4 @@ Verificați rezultatul în browser și în **Styles**.
 * Care e diferența, în DevTools, între o regulă tăiată și o regulă care lipsește?
 * De ce `!important` nu e o reparație bună?
 
-**Pasul următor:** [Provocări opționale](Lab5/Lab5-Provocari)
+**Pasul următor:** [Provocări opționale](Lab5-Provocari)

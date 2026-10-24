@@ -155,4 +155,4 @@ Completați tabelul:
 | Jurnalul de cereri                 |       |        |
 | Comanda de testare a configurației |       |        |
 
-**Pasul următor:** [2. Reverse proxy](Lab2/Lab2.2-Reverse-proxy)
+**Pasul următor:** [2. Reverse proxy](Lab2.2-Reverse-proxy)

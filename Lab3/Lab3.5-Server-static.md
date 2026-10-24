@@ -109,4 +109,4 @@ flowchart LR
 
 Fiecare laborator adaugă una dintre piesele din schemă. Serverul configurat de voi rămâne baza pe care rulează toate.
 
-**Pasul următor:** [Provocări opționale](Lab3/Lab3-Provocari)
+**Pasul următor:** [Provocări opționale](Lab3-Provocari)

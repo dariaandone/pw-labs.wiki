@@ -134,4 +134,4 @@ Puneți la loc `repeat(3, 1fr)`: în pagina următoare veți controla explicit c
 * De ce titlul galeriei a ajuns în prima celulă? Cum l-ați întins pe tot rândul?
 * Ce face `img { max-width: 100%; }`?
 
-**Pasul următor:** [3. Responsive](Lab6/Lab6.3-Responsive)
+**Pasul următor:** [3. Responsive](Lab6.3-Responsive)

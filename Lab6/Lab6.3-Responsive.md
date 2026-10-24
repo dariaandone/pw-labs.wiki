@@ -128,4 +128,4 @@ Rezultatul e același. Avantajul: telefonul, care are cel mai slab procesor și 
 * De ce media query stă la finalul foii de stil?
 * După ce alegeți lățimea la care se schimbă așezarea?
 
-**Pasul următor:** [4. Cu AI: de la descriere la layout](Lab6/Lab6.4-Cu-AI)
+**Pasul următor:** [4. Cu AI: de la descriere la layout](Lab6.4-Cu-AI)

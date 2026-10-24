@@ -38,7 +38,7 @@ Completați și trimiteți.
 
 Nginx răspunde cu `405 Not Allowed`. Un server static știe doar să trimită fișiere. Cu GET, el a ignorat datele de după `?` și a trimis `multumim.html`. Cu POST, cererea spune explicit „am trimis date pentru prelucrare”, iar Nginx nu are cum să le prelucreze, așa că refuză.
 
-Ați văzut același cod în [Laboratorul 3](Lab3/Lab3.5-Server-static), cu `curl`.
+Ați văzut același cod în [Laboratorul 3](Lab3.5-Server-static), cu `curl`.
 
 </details>
 
@@ -61,7 +61,7 @@ Opțiunea `-d` trimite date, deci `curl` folosește singur metoda POST. În cere
 * `} [27 bytes data]`: momentul în care `curl` trimite datele, imediat după antete.
 
 > [!NOTE]
-> POST nu înseamnă „secret”. Datele din corpul cererii circulă la fel de vizibil ca adresa, dacă nu folosiți HTTPS. Cu HTTPS, ca în [Laboratorul 3](Lab3/Lab3.3-HTTPS), sunt criptate și adresa, și corpul, dar adresa tot ajunge în istoric și în jurnalele serverului.
+> POST nu înseamnă „secret”. Datele din corpul cererii circulă la fel de vizibil ca adresa, dacă nu folosiți HTTPS. Cu HTTPS, ca în [Laboratorul 3](Lab3.3-HTTPS), sunt criptate și adresa, și corpul, dar adresa tot ajunge în istoric și în jurnalele serverului.
 
 ## 4. Când folosiți fiecare metodă
 
@@ -94,4 +94,4 @@ Tot ce ați construit până acum (formularul, câmpurile cu `name`, metoda POST
 * Ce metodă folosiți pentru o căutare în meniu? Dar pentru o rezervare? De ce?
 * Ascunde POST datele de cineva care interceptează traficul?
 
-**Pasul următor:** [4. Stil pentru formulare](Lab7/Lab7.4-Stil-formulare)
+**Pasul următor:** [4. Stil pentru formulare](Lab7.4-Stil-formulare)

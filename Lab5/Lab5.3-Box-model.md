@@ -263,4 +263,4 @@ footer p {
 * Ce face `margin: 0 auto` unui element cu `max-width`?
 * Ce schimbă `box-sizing: border-box`?
 
-**Pasul următor:** [4. De ce nu apare modificarea?](Lab5/Lab5.4-Cache)
+**Pasul următor:** [4. De ce nu apare modificarea?](Lab5.4-Cache)

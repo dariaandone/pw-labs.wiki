@@ -151,4 +151,4 @@ Pentru stiluri, preferați clasele. Cu `id`-uri ajungeți repede la reguli greu 
 * Ordonați după specificitate: `p`, `#despre`, `.pret`, `style="..."`.
 * Unde vedeți în DevTools că o regulă a pierdut?
 
-**Pasul următor:** [3. Box model](Lab5/Lab5.3-Box-model)
+**Pasul următor:** [3. Box model](Lab5.3-Box-model)

@@ -49,7 +49,7 @@ Detalii: data e într-o etichetă cu fundal maro închis și text deschis; cardu
 
 Nu trimiteți desenul de mai sus. Scrieți **în cuvinte** ce vreți: ce elemente are secțiunea, cum se așază pe desktop, cum pe telefon, ce stil are data. Includeți:
 
-* **Contextul pentru AI** din [pagina de Pregătire](Lab6/Lab6.0-Pregatire);
+* **Contextul pentru AI** din [pagina de Pregătire](Lab6.0-Pregatire);
 * conținutul actual al lui `stil.css`, ca AI-ul să refolosească aceleași culori și să nu strice regulile existente;
 * cererea explicită: doar HTML-ul secțiunii și regulile CSS noi, fără să modifice altceva.
 
@@ -98,4 +98,4 @@ Rescrieți cererea de la pasul 2 astfel încât să evite diferențele cauzate d
 * Ce reguli CSS primite de la AI ar fi putut strica alte părți ale site-ului?
 * La ce lățimi ați testat? De ce nu e suficientă una singură?
 
-**Pasul următor:** [Provocări opționale](Lab6/Lab6-Provocari)
+**Pasul următor:** [Provocări opționale](Lab6-Provocari)

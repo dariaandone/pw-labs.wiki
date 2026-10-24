@@ -113,4 +113,4 @@ Regula de aur a aplicațiilor web: **nu aveți încredere în nimic din ce vine 
 * Numiți două moduri de a trimite date greșite, ocolind validarea din browser.
 * De ce validarea trebuie făcută **și** pe server?
 
-**Pasul următor:** [3. GET și POST](Lab7/Lab7.3-GET-si-POST)
+**Pasul următor:** [3. GET și POST](Lab7.3-GET-si-POST)

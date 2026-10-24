@@ -141,4 +141,4 @@ Sursa paginii este, de fapt, același lucru pe care îl vedeți cu `curl localho
 * De ce o pagină cu greșeli în HTML se afișează totuși?
 * Ce vedeți în Inspect și nu vedeți în sursa paginii?
 
-**Pasul următor:** [2. Text și semantică](Lab4/Lab4.2-Text-si-semantica)
+**Pasul următor:** [2. Text și semantică](Lab4.2-Text-si-semantica)

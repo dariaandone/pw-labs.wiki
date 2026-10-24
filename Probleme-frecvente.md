@@ -253,7 +253,7 @@ Verificați, în ordine:
 
 1. Ați salvat fișierul? În VS Code, un punct alb pe fila fișierului înseamnă modificări nesalvate.
 2. Ați modificat fișierul din container (`/home/student/site`), nu o copie de pe laptop?
-3. Browserul a cerut fișierul din nou? Reîncărcați cu **Ctrl+F5** (Mac: **Cmd+Shift+R**). Vedeți [Lab 5.4](Lab5/Lab5.4-Cache).
+3. Browserul a cerut fișierul din nou? Reîncărcați cu **Ctrl+F5** (Mac: **Cmd+Shift+R**). Vedeți [Lab 5.4](Lab5.4-Cache).
 
 ### CSS-ul nu se aplică deloc
 
@@ -263,7 +263,7 @@ Fișierul CSS nu se încarcă. DevTools → **Network** → reîncărcați pagin
 
 Inspect pe element → **Styles**:
 
-* regula **apare tăiată**: se potrivește, dar o bate o regulă mai specifică sau scrisă mai jos. Vedeți [Lab 5.2](Lab5/Lab5.2-Selectori);
+* regula **apare tăiată**: se potrivește, dar o bate o regulă mai specifică sau scrisă mai jos. Vedeți [Lab 5.2](Lab5.2-Selectori);
 * regula **nu apare deloc**: selectorul nu se potrivește elementului. Verificați `.` pentru clasă și `#` pentru `id`, literele mari și mici, greșelile de scriere;
 * lângă proprietate apare un **semn de avertizare**: valoarea e greșită, de exemplu lipsește unitatea (`padding: 12` în loc de `12px`) sau `;` de pe linia anterioară.
 
@@ -285,11 +285,11 @@ sudo chown -R student:student ~/site
 
 ### `405 Not Allowed` la trimiterea formularului
 
-Formularul are `method="post"`, iar Nginx, ca server static, nu acceptă POST pentru un fișier. E normal până la laboratorul de PHP. Vedeți [Lab 7.3](Lab7/Lab7.3-GET-si-POST).
+Formularul are `method="post"`, iar Nginx, ca server static, nu acceptă POST pentru un fișier. E normal până la laboratorul de PHP. Vedeți [Lab 7.3](Lab7.3-GET-si-POST).
 
 ### Pe telefon, pagina apare micșorată
 
-Lipsește `<meta name="viewport" content="width=device-width, initial-scale=1">` din `<head>`. Vedeți [Lab 6.3](Lab6/Lab6.3-Responsive).
+Lipsește `<meta name="viewport" content="width=device-width, initial-scale=1">` din `<head>`. Vedeți [Lab 6.3](Lab6.3-Responsive).
 
 ### Scriptul de pregătire se oprește
 

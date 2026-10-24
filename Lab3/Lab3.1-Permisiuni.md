@@ -283,4 +283,4 @@ Un fișier aflat în `/var/www/html` poate fi cerut de oricine îi ghicește num
 
 </details>                     |
 
-**Pasul următor:** [2. Autentificare](Lab3/Lab3.2-Autentificare)
+**Pasul următor:** [2. Autentificare](Lab3.2-Autentificare)

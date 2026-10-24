@@ -199,6 +199,6 @@ Dacă testul este trecut cu succes:
 sudo service nginx reload
 ```
 
-**Pasul următor:** [Provocări opționale](Lab1/Lab1-Provocari)
+**Pasul următor:** [Provocări opționale](Lab1-Provocari)
 
-**Laboratorul următor:** [Laborator 2: Apache lângă Nginx](Lab2/Lab2.1-Apache)
+**Laboratorul următor:** [Laborator 2: Apache lângă Nginx](Lab2.1-Apache)

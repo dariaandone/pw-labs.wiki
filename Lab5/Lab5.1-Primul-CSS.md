@@ -150,4 +150,4 @@ Alte proprietăți nu se moștenesc deloc: fundalul, chenarele, spațiile. Dacă
 * Ce înseamnă `h1, h2` într-un selector?
 * Numiți o proprietate care se moștenește și una care nu se moștenește.
 
-**Pasul următor:** [2. Selectori și cascada](Lab5/Lab5.2-Selectori)
+**Pasul următor:** [2. Selectori și cascada](Lab5.2-Selectori)

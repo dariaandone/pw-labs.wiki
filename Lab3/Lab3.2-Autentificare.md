@@ -17,7 +17,7 @@ Deocamdată, oricine o poate accesa.
 
 **Autentificarea Basic** este cea mai simplă metodă de protejare a unei pagini prin HTTP.
 
-Utilizatorii și parolele se păstrează într-un fișier creat cu `htpasswd` (instalat la [Pregătire](Lab3/Lab3.0-Pregatire), cu pachetul `apache2-utils`):
+Utilizatorii și parolele se păstrează într-un fișier creat cu `htpasswd` (instalat la [Pregătire](Lab3.0-Pregatire), cu pachetul `apache2-utils`):
 
 ```bash
 sudo htpasswd -c -B /etc/nginx/.htpasswd admin
@@ -144,4 +144,4 @@ Ce apare? Ați avut nevoie de vreo cheie sau parolă ca să-l decodificați?
 
 </details>
 
-**Pasul următor:** [3. HTTPS](Lab3/Lab3.3-HTTPS)
+**Pasul următor:** [3. HTTPS](Lab3.3-HTTPS)

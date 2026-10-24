@@ -73,7 +73,7 @@ Scrieți ceva în câmpul **Nume** și comparați cu textul unui paragraf.
 <details>
 <summary>Ce se întâmplă</summary>
 
-Câmpurile de formular **nu moștenesc** fontul de la părinte: browserul le dă un font propriu, de sistem, de obicei mai mic. E o excepție de la moștenirea din [Laboratorul 5](Lab5/Lab5.1-Primul-CSS).
+Câmpurile de formular **nu moștenesc** fontul de la părinte: browserul le dă un font propriu, de sistem, de obicei mai mic. E o excepție de la moștenirea din [Laboratorul 5](Lab5.1-Primul-CSS).
 
 </details>
 
@@ -187,4 +187,4 @@ Puteți adăuga linia în regula `form` existentă.
 * De ce nu ștergeți `outline` fără să puneți altceva în loc?
 * Ce diferență este între `:invalid` și `:user-invalid`?
 
-**Pasul următor:** [5. Cu AI: formularul generat](Lab7/Lab7.5-Cu-AI)
+**Pasul următor:** [5. Cu AI: formularul generat](Lab7.5-Cu-AI)

@@ -144,4 +144,4 @@ Browser ─┬─ http://IP:PORT_SITE    → Nginx :80
                └─ /admin/      → parolă, protejată pe drum
 ```
 
-**Pasul următor:** [5. Ce nu poate face un server static](Lab3/Lab3.5-Server-static)
+**Pasul următor:** [5. Ce nu poate face un server static](Lab3.5-Server-static)

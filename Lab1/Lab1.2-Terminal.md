@@ -112,4 +112,4 @@ Dacă nu apare niciun mesaj de eroare, folderul a fost creat.
 > [!WARNING]
 > Nu folosiți `sudo` pentru comenzi pe care nu le înțelegeți. Fiți în mod special atenți la comenzile care șterg sau modifică fișiere.
 
-**Pasul următor:** [3. Instalare Nginx](Lab1/Lab1.3-Instalare-Nginx)
+**Pasul următor:** [3. Instalare Nginx](Lab1.3-Instalare-Nginx)

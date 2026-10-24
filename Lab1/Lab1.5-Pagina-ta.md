@@ -114,4 +114,4 @@ Salvați fișierul și reîmprospătați pagina în browser.
 
 Observați că modificarea apare imediat, fără să reporniți Nginx.
 
-**Pasul următor:** [6. Al doilea site](Lab1/Lab1.6-Al-doilea-site)
+**Pasul următor:** [6. Al doilea site](Lab1.6-Al-doilea-site)

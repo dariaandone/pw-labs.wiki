@@ -6,7 +6,7 @@ Tema laboratorului: **CSS: aspectul paginii**.
 
 ## 1. Conectarea
 
-Vă conectați prin SSH la containerul primit la laborator, cu `PORT_SSH`. Dacă nu ați mai făcut asta, urmați pașii din [Conectare](Lab1/Lab1.1-Conectare).
+Vă conectați prin SSH la containerul primit la laborator, cu `PORT_SSH`. Dacă nu ați mai făcut asta, urmați pașii din [Conectare](Lab1.1-Conectare).
 
 | Nume        | La ce folosește                             | Port în container |
 | ----------- | ------------------------------------------- | ----------------- |
@@ -72,7 +72,7 @@ server {
 }
 ```
 
-Față de laboratoarele anterioare, `root` nu mai este `/var/www/html`, ci folderul vostru, `/home/student/site`. Fișierele vă aparțin, deci le puteți modifica fără `sudo`. `chmod o+x ~` permite lui `www-data` să treacă prin folderul vostru personal până la site (vă amintiți din [Lab 3.1](Lab3/Lab3.1-Permisiuni)?).
+Față de laboratoarele anterioare, `root` nu mai este `/var/www/html`, ci folderul vostru, `/home/student/site`. Fișierele vă aparțin, deci le puteți modifica fără `sudo`. `chmod o+x ~` permite lui `www-data` să treacă prin folderul vostru personal până la site (vă amintiți din [Lab 3.1](Lab3.1-Permisiuni)?).
 
 </details>
 
@@ -84,7 +84,7 @@ Deschideți în browser `http://IP:PORT_SITE`. Ar trebui să vedeți pagina **Bo
 
 În acest laborator scrieți mult cod, așa că lucrați în VS Code, nu în `nano`:
 
-1. Conectați-vă la container din VS Code, cu **Remote-SSH**, ca în [Conectare](Lab1/Lab1.1-Conectare).
+1. Conectați-vă la container din VS Code, cu **Remote-SSH**, ca în [Conectare](Lab1.1-Conectare).
 2. **File → Open Folder...** și alegeți `/home/student/site`.
 3. Modificați un fișier, salvați cu **Ctrl+S** (pe Mac, **Cmd+S**) și reîmprospătați browserul cu **F5**.
 
@@ -117,4 +117,4 @@ Sunt începător: explică-mi de ce, nu doar ce să scriu,
 
 Regulile pentru folosirea AI-ului sunt în [Lucrul cu AI](Lucrul-cu-AI). Pe scurt: paginile marcate **Lucru manual** le faceți fără AI, iar ultima pagină a laboratorului este dedicată lucrului cu AI.
 
-**Pasul următor:** [1. Legarea CSS și primele reguli](Lab5/Lab5.1-Primul-CSS)
+**Pasul următor:** [1. Legarea CSS și primele reguli](Lab5.1-Primul-CSS)

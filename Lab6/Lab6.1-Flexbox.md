@@ -133,4 +133,4 @@ Pe ecran lat, cele trei carduri împart rândul în mod egal. Când nu mai înca
 * Ce face `gap`?
 * De ce cardurile trec pe rândul următor? Ce proprietate permite asta?
 
-**Pasul următor:** [2. Grid](Lab6/Lab6.2-Grid)
+**Pasul următor:** [2. Grid](Lab6.2-Grid)

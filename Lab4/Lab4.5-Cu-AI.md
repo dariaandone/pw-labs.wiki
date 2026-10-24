@@ -9,7 +9,7 @@
 
 Deschideți asistentul AI și trimiteți-i, într-un singur mesaj:
 
-1. **Contextul pentru AI** din [pagina de Pregătire](Lab4/Lab4.0-Pregatire);
+1. **Contextul pentru AI** din [pagina de Pregătire](Lab4.0-Pregatire);
 2. cererea de mai jos;
 3. tot conținutul fișierului `continut.txt`.
 
@@ -64,4 +64,4 @@ Apoi **verificați** explicația pe [MDN](https://developer.mozilla.org/), docum
 * Cum ați verificat că un element HTML are rolul pe care îl descrie AI-ul?
 * De ce o pagină care arată bine nu e neapărat o pagină corectă?
 
-**Pasul următor:** [Provocări opționale](Lab4/Lab4-Provocari)
+**Pasul următor:** [Provocări opționale](Lab4-Provocari)

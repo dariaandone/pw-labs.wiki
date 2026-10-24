@@ -5,7 +5,7 @@
 
 ## 1. Rafale permise
 
-Limita din [Lab 3.4](Lab3/Lab3.4-Limitarea-cererilor) respinge și utilizatori obișnuiți: o pagină reală cere deodată HTML-ul, stilurile și imaginile, adică mai multe cereri în aceeași fracțiune de secundă.
+Limita din [Lab 3.4](Lab3.4-Limitarea-cererilor) respinge și utilizatori obișnuiți: o pagină reală cere deodată HTML-ul, stilurile și imaginile, adică mai multe cereri în aceeași fracțiune de secundă.
 
 Păstrați limita de 2 cereri pe secundă, dar permiteți o **rafală scurtă** de până la 5 cereri peste limită, fără ca acestea să fie întârziate. Căutați în documentația directivei care aplică limita.
 

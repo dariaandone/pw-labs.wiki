@@ -198,4 +198,4 @@ curl -k -u admin:PAROLA https://localhost/admin/
 
 </details>
 
-**Pasul următor:** [4. Limitarea cererilor](Lab3/Lab3.4-Limitarea-cererilor)
+**Pasul următor:** [4. Limitarea cererilor](Lab3.4-Limitarea-cererilor)

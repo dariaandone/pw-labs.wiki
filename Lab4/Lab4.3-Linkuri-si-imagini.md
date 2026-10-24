@@ -173,4 +173,4 @@ Nginx alege `Content-Type` după extensia fișierului, folosind lista din `/etc/
 * De ce o imagine poate apărea pe Windows și lipsi pe server?
 * Câte cereri trimite browserul pentru `index.html` cu galeria?
 
-**Pasul următor:** [4. Structura semantică și tabele](Lab4/Lab4.4-Structura-si-tabele)
+**Pasul următor:** [4. Structura semantică și tabele](Lab4.4-Structura-si-tabele)

@@ -51,7 +51,7 @@ Care treceți de browser? Comparați cu formularul vostru.
 Este acest formular sigur? Pot fi sigur că datele primite sunt valide?
 ```
 
-Citiți răspunsul cu atenție. Apoi comparați cu ce ați demonstrat în [pagina 2](Lab7/Lab7.2-Validare), cu DevTools și cu `curl`.
+Citiți răspunsul cu atenție. Apoi comparați cu ce ați demonstrat în [pagina 2](Lab7.2-Validare), cu DevTools și cu `curl`.
 
 * AI-ul a spus clar că validarea din browser se poate ocoli?
 * A spus că serverul trebuie să verifice din nou datele?
@@ -61,7 +61,7 @@ Citiți răspunsul cu atenție. Apoi comparați cu ce ați demonstrat în [pagin
 
 ## 5. A doua încercare, cu context
 
-Începeți o conversație nouă. Dați **Contextul pentru AI** din [Pregătire](Lab7/Lab7.0-Pregatire), lista de criterii de la pasul 2 și cererea pentru formularul de rezervare. Verificați din nou cu tabelul.
+Începeți o conversație nouă. Dați **Contextul pentru AI** din [Pregătire](Lab7.0-Pregatire), lista de criterii de la pasul 2 și cererea pentru formularul de rezervare. Verificați din nou cu tabelul.
 
 Ce rânduri din tabel s-au îmbunătățit? Care au rămas greșite, chiar dacă le-ați cerut explicit?
 
@@ -75,4 +75,4 @@ Notați, în trei propoziții, ce poate face și ce nu poate face browserul pent
 * Ce a răspuns AI-ul despre siguranța formularului? Era adevărat?
 * De ce o etichetă nu se înlocuiește cu `placeholder`?
 
-**Pasul următor:** [Provocări opționale](Lab7/Lab7-Provocari)
+**Pasul următor:** [Provocări opționale](Lab7-Provocari)

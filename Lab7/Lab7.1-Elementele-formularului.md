@@ -5,7 +5,7 @@
 
 **Obiectiv:** construiți formularul de rezervare al cafenelei, câmp cu câmp, și vedeți exact ce date trimite browserul serverului.
 
-În [Laboratorul 3](Lab3/Lab3.5-Server-static) ați trimis un formular simplu de rezervare și ați văzut că datele ajung doar în jurnalul serverului. Acum îl scrieți corect. În laboratorul de PHP, același formular va salva rezervările pe bune.
+În [Laboratorul 3](Lab3.5-Server-static) ați trimis un formular simplu de rezervare și ați văzut că datele ajung doar în jurnalul serverului. Acum îl scrieți corect. În laboratorul de PHP, același formular va salva rezervările pe bune.
 
 ## 1. Formularul și primul câmp
 
@@ -221,4 +221,4 @@ Puneți la loc `name="telefon"`.
 * Ce se trimite pentru un buton radio: textul afișat sau `value`?
 * Ce se trimite pentru o căsuță nebifată?
 
-**Pasul următor:** [2. Validare în browser](Lab7/Lab7.2-Validare)
+**Pasul următor:** [2. Validare în browser](Lab7.2-Validare)
