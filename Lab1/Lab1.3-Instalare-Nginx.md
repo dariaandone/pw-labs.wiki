@@ -147,4 +147,4 @@ curl -v localhost
 * Care este diferența dintre `Connection refused` și un răspuns cu cod de eroare, de exemplu `404`?
 * Dacă un coleg vă spune „site-ul nu merge”, ce comandă rulați prima ca să aflați dacă serverul web rulează?
 
-**Pasul următor:** [4. Cerere și răspuns](Lab1.4-Cerere-si-raspuns)
+**Pasul următor:** [4. Cerere și răspuns](Lab1/Lab1.4-Cerere-si-raspuns)

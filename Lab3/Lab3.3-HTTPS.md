@@ -76,34 +76,15 @@ Directivele Nginx pentru HTTPS:
 
 ## Rezolvare
 
-Creați un fișier nou, `/etc/nginx/sites-available/https`, cu un bloc `server` care:
+Configurați un al doilea site, pe portul 443, în cinci pași.
 
-* ascultă pe 443 cu criptare;
-* servește aceleași fișiere ca site-ul implicit (`/var/www/html`);
-* protejează `/admin/` cu aceeași parolă ca în pagina anterioară.
+**1. Creați fișierul site-ului:**
 
-Activați, testați, aplicați.
+```bash
+sudo nano /etc/nginx/sites-available/https
+```
 
-### Ajutor
-
-Blocați? Deschideți indiciile pe rând și încercați din nou după fiecare. Soluția completă este ultima variantă, nu prima.
-
-<details>
-<summary>Indiciul 1</summary>
-
-Blocul `server` din fișierul `https` seamănă cu cel al celui de-al doilea site din Lab 1.6: `listen`, `root`, `index`. Adăugați directivele `ssl_` și blocul `location /admin/` copiat din site-ul implicit.
-
-</details>
-
-<details>
-<summary>Indiciul 2</summary>
-
-Nu uitați legătura din `sites-enabled` și `ssl` după `listen 443`. Fără `ssl`, Nginx vorbește HTTP simplu pe portul 443.
-
-</details>
-
-<details>
-<summary>Arată soluția completă</summary>
+**2. Scrieți în el blocul `server`:**
 
 ```nginx
 server {
@@ -122,18 +103,36 @@ server {
 }
 ```
 
+| Linie                                    | Rol                                                          |
+| ---------------------------------------- | ------------------------------------------------------------ |
+| `listen 443 ssl;`                        | Ascultă pe 443 cu criptare. Fără `ssl`, Nginx vorbește HTTP simplu pe 443 |
+| `ssl_certificate`, `ssl_certificate_key` | Certificatul și cheia privată create mai sus                 |
+| `root`, `index`                          | Aceleași fișiere ca site-ul implicit                         |
+| `location /admin/`                       | Același bloc ca în pagina anterioară, cu aceeași parolă      |
+
+Salvați cu `Ctrl+O`, `Enter`, apoi ieșiți cu `Ctrl+X`.
+
+**3. Activați site-ul** cu o legătură simbolică în `sites-enabled`:
+
 ```bash
 sudo ln -s /etc/nginx/sites-available/https /etc/nginx/sites-enabled/https
-sudo nginx -t && sudo service nginx reload
 ```
 
-Cu certificatul auto-semnat, datele sunt criptate, dar identitatea serverului nu este garantată de nimeni: `subject` și `issuer` sunt identice. La GitHub, emitentul este o autoritate de certificare în care browserul are încredere.
+**4. Testați configurația:**
 
-În captura HTTPS se văd în continuare adresele, porturile, momentul și dimensiunea pachetelor, dar nu și conținutul: nici adresa paginii, nici antetele, nici parola.
+```bash
+sudo nginx -t
+```
 
-Experimentul cu `tcpdump` demonstrează direct **confidențialitatea**. Integritatea nu a fost testată (nu ați modificat date pe drum), iar autentificarea serverului nu funcționează cu un certificat auto-semnat: `curl` l-a respins până ați folosit `-k`.
+Dacă `nginx -t` afișează o eroare, corectați fișierul înainte de pasul următor.
 
-</details>
+**5. Aplicați configurația:**
+
+```bash
+sudo service nginx reload
+```
+
+Site-ul răspunde acum pe HTTPS. Verificați-l în secțiunea următoare.
 
 ## Verificare
 
@@ -184,4 +183,19 @@ curl -k -u admin:PAROLA https://localhost/admin/
 * Accesați `http://IP:PORT_HTTPS` (cu `http`). Ce primiți și de ce?
 * De ce astăzi aproape toate site-urile folosesc HTTPS, chiar și cele fără parole?
 
-**Pasul următor:** [4. Limitarea cererilor](Lab3.4-Limitarea-cererilor)
+<details>
+<summary>Verificați răspunsurile</summary>
+
+**1. Proprietatea demonstrată direct.** Confidențialitatea. În captura pe portul 80 se vedea în clar antetul `Authorization` și adresa `/admin/`, iar în cea pe portul 443 nu se mai vede conținutul. Integritatea nu a fost testată, pentru că nu ați modificat date pe drum.
+
+**2. Ce funcționează cu certificatul auto-semnat.** Confidențialitatea și integritatea funcționează: datele sunt criptate și protejate împotriva modificării, indiferent cine a semnat certificatul. Autentificarea serverului nu funcționează: nicio autoritate de certificare în care clientul are încredere nu garantează identitatea serverului (`subject` și `issuer` sunt identice). De aceea `curl` a respins certificatul până ați folosit `-k`. Cu `-k` conexiunea rămâne criptată, dar clientul nu poate ști dacă vorbește cu serverul real sau cu un atacator.
+
+**3. Ce poate afla cine interceptează.** Conținutul rămâne ascuns, dar în captură se văd adresele IP ale clientului și ale serverului, porturile, momentul conexiunii și dimensiunea pachetelor. Cineva poate deduce deci cine vorbește cu cine, când și cât de mult. Pe internet, numele site-ului mai poate apărea și în handshake-ul TLS.
+
+**4. `http://` către portul HTTPS.** Nginx răspunde cu `400 Bad Request`: „The plain HTTP request was sent to HTTPS port". Portul 443 așteaptă un handshake TLS, iar o cerere HTTP simplă nu respectă protocolul. Nginx nu poate nici să o citească, nici să o servească.
+
+**5. De ce folosesc aproape toate site-urile HTTPS.** Fără criptare, oricine se află pe traseu poate citi sau modifica orice trafic, nu doar parolele: pagini vizitate, cookie-uri de sesiune, formulare. Cineva poate injecta reclame sau cod rău intenționat în pagini. HTTPS protejează și confidențialitatea (ce citiți), integritatea (ce primiți nu e modificat) și identitatea site-ului. În plus, certificatele sunt gratuite (de exemplu de la Let's Encrypt), iar browserele marchează site-urile HTTP drept „nesigure".
+
+</details>
+
+**Pasul următor:** [4. Limitarea cererilor](Lab3/Lab3.4-Limitarea-cererilor)

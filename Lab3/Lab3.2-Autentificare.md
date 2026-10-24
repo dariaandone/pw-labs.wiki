@@ -17,7 +17,7 @@ Deocamdată, oricine o poate accesa.
 
 **Autentificarea Basic** este cea mai simplă metodă de protejare a unei pagini prin HTTP.
 
-Utilizatorii și parolele se păstrează într-un fișier creat cu `htpasswd` (instalat la [Pregătire](Lab3.0-Pregatire), cu pachetul `apache2-utils`):
+Utilizatorii și parolele se păstrează într-un fișier creat cu `htpasswd` (instalat la [Pregătire](Lab3/Lab3.0-Pregatire), cu pachetul `apache2-utils`):
 
 ```bash
 sudo htpasswd -c -B /etc/nginx/.htpasswd admin
@@ -26,7 +26,7 @@ sudo htpasswd -c -B /etc/nginx/.htpasswd admin
 | Opțiune | Rol                                                                |
 | ------- | ------------------------------------------------------------------ |
 | `-c`    | Creează fișierul. Atenție: îl suprascrie dacă există deja          |
-| `-B`    | Folosește algoritmul **bcrypt**, recomandat astăzi pentru parole   |
+| `-B`    | Folosește algoritmul **bcrypt**, recomandat pentru parole   |
 
 Priviți fișierul:
 
@@ -34,7 +34,7 @@ Priviți fișierul:
 sudo cat /etc/nginx/.htpasswd
 ```
 
-Parola nu este păstrată în clar, ci ca **hash**: un rezultat calculat din parolă. Un hash criptografic bun nu este conceput pentru a fi inversat direct, dar parolele slabe pot fi ghicite și verificate prin hash: un atacator calculează hash-ul pentru milioane de parole probabile și le compară cu cel din fișier. Bcrypt e făcut intenționat lent, ca acest lucru să dureze mult.
+Parola nu este păstrată în clar, ci drept **hash**: un rezultat calculat din parolă. Un hash criptografic bun nu este conceput pentru a fi inversat direct, dar parolele slabe pot fi ghicite și verificate prin hash: un atacator calculează hash-ul pentru milioane de parole probabile și le compară cu cel din fișier. Bcrypt e făcut intenționat lent, ca acest lucru să dureze mult.
 
 În Nginx, zona protejată se configurează cu două directive:
 
@@ -45,45 +45,40 @@ Parola nu este păstrată în clar, ci ca **hash**: un rezultat calculat din par
 
 ## Rezolvare
 
-Protejați `/admin/` în site-ul implicit. Testați configurația și aplicați.
+Protejați `/admin/` în site-ul implicit, în patru pași.
 
-### Ajutor
-
-Blocați? Deschideți indiciile pe rând și încercați din nou după fiecare. Soluția completă este ultima variantă, nu prima.
-
-<details>
-<summary>Indiciul 1</summary>
-
-Blocul `location /admin/ { }` merge în site-ul implicit și conține cele două directive `auth_basic`.
-
-</details>
-
-<details>
-<summary>Indiciul 2</summary>
-
-`auth_basic` primește între ghilimele textul afișat de browser, iar `auth_basic_user_file` calea completă către fișierul creat cu `htpasswd`. Antetul cu parola este `Authorization`, iar valoarea lui începe cu `Basic`.
-
-</details>
-
-<details>
-<summary>Arată soluția completă</summary>
-
-```nginx
-	location /admin/ {
-		auth_basic "Zona de administrare";
-		auth_basic_user_file /etc/nginx/.htpasswd;
-	}
-```
+**1. Deschideți fișierul site-ului implicit:**
 
 ```bash
-sudo nginx -t && sudo service nginx reload
+sudo nano /etc/nginx/sites-available/default
 ```
 
-Fără parolă: `401 Unauthorized`, cu antetul `WWW-Authenticate: Basic realm="Zona de administrare"`. Antetul îi spune browserului să ceară utilizatorul și parola. `401` înseamnă „nu știu cine sunteți”, `403` înseamnă „nu aveți voie, oricine ați fi”.
+**2. Adăugați blocul `location /admin/` în interiorul blocului `server`, lângă `location /`:**
 
-Browserul ține minte utilizatorul și parola și le retrimite automat, în `Authorization`, la fiecare cerere către acel site.
+```nginx
+    location /admin/ {
+        auth_basic "Zona de administrare";
+        auth_basic_user_file /etc/nginx/.htpasswd;
+    }
+```
 
-</details>
+`auth_basic` primește, între ghilimele, textul afișat de browser în fereastra de autentificare. `auth_basic_user_file` primește calea completă către fișierul creat cu `htpasswd`. Salvați cu `Ctrl+O`, `Enter`, apoi ieșiți cu `Ctrl+X`.
+
+**3. Testați configurația:**
+
+```bash
+sudo nginx -t
+```
+
+Dacă `nginx -t` afișează o eroare, corectați fișierul înainte de pasul următor.
+
+**4. Aplicați configurația:**
+
+```bash
+sudo service nginx reload
+```
+
+Zona `/admin/` cere acum utilizator și parolă. Verificați-o în secțiunea următoare.
 
 ## Verificare
 
@@ -136,4 +131,17 @@ Ce apare? Ați avut nevoie de vreo cheie sau parolă ca să-l decodificați?
 * Browserul nu vă mai cere parola la reîncărcarea paginii. De unde o știe?
 * Cererea trece prin Wi-Fi, prin routerul facultății, prin furnizorul de internet. Cine o poate citi pe drum?
 
-**Pasul următor:** [3. HTTPS](Lab3.3-HTTPS)
+<details>
+<summary>Verificați răspunsurile</summary>
+
+**1. `401` și `403`.** `401` înseamnă „nu știu cine sunteți": serverul cere autentificare și trimite antetul `WWW-Authenticate: Basic realm="..."`. Cu credențiale corecte, cererea poate reuși. `403` înseamnă „nu aveți voie, oricine ați fi": serverul a înțeles cererea și refuză, iar autentificarea nu ajută.
+
+**2. Punctul slab.** Hash-ul protejează parola doar pe disc, la server. În cerere, parola circulă în antetul `Authorization: Basic ...`, codificată Base64, care nu este criptare. Punctul slab este transportul: o conexiune HTTP necriptată. Soluția este HTTPS, în laboratorul următor.
+
+**3. De unde știe browserul parola.** O ține minte după prima autentificare și o retrimite automat, în `Authorization`, la fiecare cerere către acel site. Serverul nu păstrează nicio sesiune, deci parola călătorește cu fiecare cerere.
+
+**4. Cine poate citi cererea.** Orice nod de pe traseu: cineva conectat la același Wi-Fi, routerul facultății, furnizorul de internet. Cu HTTP simplu, antetul `Authorization` este vizibil, iar Base64 se decodifică fără cheie. Cu HTTPS, conținutul cererii este criptat.
+
+</details>
+
+**Pasul următor:** [3. HTTPS](Lab3/Lab3.3-HTTPS)

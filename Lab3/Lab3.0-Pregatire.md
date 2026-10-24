@@ -1,10 +1,10 @@
 # Laborator 3: Pregătire
 
-**Obiectiv:** aduceți containerul în starea de care are nevoie acest laborator. Laboratorul 3 nu depinde de laboratoarele anterioare: ajunge să urmați această pagină.
+**Obiectiv:** aduceți containerul în starea de care are nevoie acest laborator. Laboratorul 3 nu depinde de laboratoarele anterioare: e suficient să urmați această pagină.
 
 ## 1. Conectarea
 
-Vă conectați prin SSH la containerul primit la laborator, cu `PORT_SSH`. Dacă nu ați mai făcut asta, urmați pașii din [Conectare](Lab1.1-Conectare).
+Vă conectați prin SSH la containerul primit la laborator, cu `PORT_SSH`. Dacă nu ați mai făcut asta, urmați pașii din [Conectare](Lab1/Lab1.1-Conectare).
 
 Pentru acest laborator aveți nevoie de trei porturi:
 
@@ -56,7 +56,7 @@ server {
     root /var/www/html;
 
     location /adresa/ {
-        # reguli pentru adresele care încep cu /adresa/
+        # reguli pentru adresele care incep cu /adresa/
     }
 }
 ```
@@ -65,4 +65,4 @@ După **orice** modificare: întâi `sudo nginx -t`, apoi `sudo service nginx re
 
 Instrumentul principal de verificare este `curl -v`, care arată toată conversația cu serverul: la ce adresă și port v-ați conectat (liniile cu `*`), cererea trimisă (`>`) și răspunsul primit (`<`).
 
-**Pasul următor:** [1. Permisiuni și 403](Lab3.1-Permisiuni)
+**Pasul următor:** [1. Permisiuni și 403](Lab3/Lab3.1-Permisiuni)

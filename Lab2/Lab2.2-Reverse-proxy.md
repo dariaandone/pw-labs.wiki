@@ -101,4 +101,4 @@ Dacă `nginx -t` dă eroare, verificați că blocul nou este **în interiorul** 
 * Antetul `Server` spune `nginx`, dar pagina vine de la Apache. De ce?
 * Un utilizator raportează un `404` pe `/apache/ceva`. Cum aflați dacă eroarea vine de la Nginx sau de la Apache?
 
-**Pasul următor:** [3. Virtual hosts](Lab2.3-Virtual-hosts)
+**Pasul următor:** [3. Virtual hosts](Lab2/Lab2.3-Virtual-hosts)

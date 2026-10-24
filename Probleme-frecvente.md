@@ -240,3 +240,59 @@ Numele nu există în DNS. Folosiți `-H "Host: nume"` (HTTP) sau `--resolve num
 ### Avertismentul de securitate din browser
 
 Normal pentru un certificat auto-semnat: conexiunea e criptată, dar identitatea serverului nu e garantată de nimeni. Alegeți **Avansat → Continuați**.
+
+## HTML și CSS
+
+### Diacriticele apar ca `Äƒ`, `È™` sau `�`
+
+Lipsește `<meta charset="UTF-8">` din `<head>` sau e scris greșit. Verificați să fie prima linie din `<head>`. Dacă fișierul a fost creat în alt program decât VS Code, verificați și codificarea lui: în VS Code, în bara de jos, trebuie să scrie `UTF-8`.
+
+### Modificarea nu apare în browser
+
+Verificați, în ordine:
+
+1. Ați salvat fișierul? În VS Code, un punct alb pe fila fișierului înseamnă modificări nesalvate.
+2. Ați modificat fișierul din container (`/home/student/site`), nu o copie de pe laptop?
+3. Browserul a cerut fișierul din nou? Reîncărcați cu **Ctrl+F5** (Mac: **Cmd+Shift+R**). Vedeți [Lab 5.4](Lab5/Lab5.4-Cache).
+
+### CSS-ul nu se aplică deloc
+
+Fișierul CSS nu se încarcă. DevTools → **Network** → reîncărcați pagina: cererea pentru `stil.css` are codul `404`? Verificați calea din `<link href="...">` față de locul paginii: `css/stil.css`, nu `stil.css` sau `/site/css/stil.css`.
+
+### O singură regulă CSS nu se aplică
+
+Inspect pe element → **Styles**:
+
+* regula **apare tăiată**: se potrivește, dar o bate o regulă mai specifică sau scrisă mai jos. Vedeți [Lab 5.2](Lab5/Lab5.2-Selectori);
+* regula **nu apare deloc**: selectorul nu se potrivește elementului. Verificați `.` pentru clasă și `#` pentru `id`, literele mari și mici, greșelile de scriere;
+* lângă proprietate apare un **semn de avertizare**: valoarea e greșită, de exemplu lipsește unitatea (`padding: 12` în loc de `12px`) sau `;` de pe linia anterioară.
+
+### Imaginea nu apare
+
+Uitați-vă în jurnal sau în **Network**: cererea pentru imagine are `404`? Verificați calea și **literele mari și mici**: pe Linux, `Logo.svg` și `logo.svg` sunt fișiere diferite.
+
+### `403 Forbidden` pentru tot site-ul
+
+În folderul cerut nu există `index.html` (de exemplu, l-ați redenumit), iar Nginx nu are voie să listeze folderul. Sau `www-data` nu poate intra în `/home/student`. Rulați din nou scriptul din pagina de Pregătire: reface configurația, iar site-ul vostru e păstrat în `site-vechi-...`.
+
+### VS Code nu poate salva: `Permission denied` sau `EACCES`
+
+Fișierul a fost creat cu `sudo`, deci aparține lui `root`. Redați-vă fișierele:
+
+```bash
+sudo chown -R student:student ~/site
+```
+
+### `405 Not Allowed` la trimiterea formularului
+
+Formularul are `method="post"`, iar Nginx, ca server static, nu acceptă POST pentru un fișier. E normal până la laboratorul de PHP. Vedeți [Lab 7.3](Lab7/Lab7.3-GET-si-POST).
+
+### Pe telefon, pagina apare micșorată
+
+Lipsește `<meta name="viewport" content="width=device-width, initial-scale=1">` din `<head>`. Vedeți [Lab 6.3](Lab6/Lab6.3-Responsive).
+
+### Scriptul de pregătire se oprește
+
+* `Could not get lock /var/lib/dpkg/lock`: altă instalare rulează în același timp. Așteptați un minut și rulați din nou comanda.
+* `curl: (6) Could not resolve host`: containerul nu are acces la internet. Chemați profesorul.
+* `nginx: [emerg]`: citiți mesajul, apoi chemați profesorul; scriptul ar fi trebuit să funcționeze pe un container nou.

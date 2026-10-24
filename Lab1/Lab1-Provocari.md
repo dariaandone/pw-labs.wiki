@@ -43,4 +43,4 @@ Accesați o adresă care nu există și observați pagina afișată.
 
 **Înapoi la:** [Pagina principală](Home)
 
-**Laboratorul următor:** [Laborator 2: Apache lângă Nginx](Lab2.1-Apache)
+**Laboratorul următor:** [Laborator 2: Apache lângă Nginx](Lab2/Lab2.1-Apache)

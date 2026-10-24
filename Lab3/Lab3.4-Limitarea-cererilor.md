@@ -33,61 +33,20 @@ for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code} " localhost/cauta
 
 Permiteți maximum **2 cereri pe secundă de la un client** (de la o adresă IP) către `/cautare/` și observați ce se întâmplă când limita este depășită. Cererile peste limită trebuie respinse cu codul `429 Too Many Requests`. Restul site-ului nu trebuie afectat.
 
-Găsiți în documentația Nginx modulul care limitează **rata cererilor** (nu numărul de conexiuni). Citiți acolo:
+## Rezolvare
 
-* unde se definește regula (și în ce context este permisă directiva);
-* cum se aplică regula într-un bloc `location`;
-* ce cod de răspuns trimite Nginx implicit pentru cererile respinse.
+Limitarea ratei cererilor se face cu modulul `ngx_http_limit_req_module`, în patru pași. Are două directive: una **definește** regula, alta o **aplică** într-un `location`.
 
-> [!NOTE]
-> Fișierele din `/etc/nginx/conf.d/` sunt citite automat de Nginx, în contextul `http`. Sunt locul potrivit pentru reguli folosite de mai multe site-uri.
+**1. Definiți regula într-un fișier din `conf.d`:**
 
-### Ajutor
+```bash
+sudo nano /etc/nginx/conf.d/limitare.conf
+```
 
-Blocați? Deschideți indiciile pe rând și încercați din nou după fiecare. Soluția completă este ultima variantă, nu prima.
-
-<details>
-<summary>Indiciul 1: modulul</summary>
-
-Modulul este `ngx_http_limit_req_module`. Are două directive principale: una care **definește** regula (o zonă de memorie, cheia după care se numără și rata) și una care o **aplică** într-un `location`.
-
-</details>
-
-<details>
-<summary>Indiciul 2: unde se pun directivele</summary>
-
-`limit_req_zone` este permisă doar în contextul `http`, deci nu într-un bloc `server`. Puneți-o într-un fișier nou din `/etc/nginx/conf.d/`. `limit_req` se pune în `location /cautare/`. Cheia pentru „un client” este adresa lui: `$binary_remote_addr`.
-
-</details>
-
-<details>
-<summary>Indiciul 3: codul de răspuns</summary>
-
-Implicit, Nginx respinge cererile peste limită cu `503 Service Unavailable`. Codul se schimbă cu directiva `limit_req_status`.
-
-</details>
-
-<details>
-<summary>Arată soluția completă</summary>
-
-`/etc/nginx/conf.d/limitare.conf`:
+Scrieți în el o singură linie:
 
 ```nginx
 limit_req_zone $binary_remote_addr zone=lent:10m rate=2r/s;
-```
-
-În site-ul implicit:
-
-```nginx
-	location /cautare/ {
-		limit_req zone=lent;
-		limit_req_status 429;
-	}
-```
-
-```bash
-sudo nginx -t && sudo service nginx reload
-for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code} " localhost/cautare/; done; echo
 ```
 
 | Parte                 | Ce înseamnă                                                 |
@@ -96,11 +55,42 @@ for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code} " localhost/cauta
 | `zone=lent:10m`       | Numele regulii (`lent`) și memoria folosită pentru evidență |
 | `rate=2r/s`           | Cel mult 2 cereri pe secundă                                |
 
+`limit_req_zone` este permisă doar în contextul `http`, deci nu poate sta într-un bloc `server`. Fișierele din `/etc/nginx/conf.d/` sunt citite automat în contextul `http`, de aceea regula se definește aici.
+
+**2. Aplicați regula pe `/cautare/`.** Deschideți site-ul implicit:
+
+```bash
+sudo nano /etc/nginx/sites-available/default
+```
+
+Adăugați în blocul `server`, lângă celelalte `location`:
+
+```nginx
+    location /cautare/ {
+        limit_req zone=lent;
+        limit_req_status 429;
+    }
+```
+
+`limit_req` aplică regula `lent` doar pe `/cautare/`, deci restul site-ului nu este afectat. Fără `limit_req_status 429;`, Nginx respinge cererile cu `503 Service Unavailable`, care sugerează greșit că serverul e defect.
+
+**3. Testați configurația:**
+
+```bash
+sudo nginx -t
+```
+
+Dacă `nginx -t` afișează o eroare, corectați fișierul înainte de pasul următor.
+
+**4. Aplicați configurația:**
+
+```bash
+sudo service nginx reload
+```
+
+Repetați acum rafala de 20 de cereri de la „Atacați-vă propriul server" și comparați cu predicția voastră.
+
 Nginx măsoară rata la nivel de milisecunde: `2r/s` înseamnă o cerere la fiecare 500 ms. De aceea, într-o rafală trimisă cât de repede posibil, trece de obicei doar prima cerere, nu două.
-
-Fără `limit_req_status`, Nginx răspunde `503`, ceea ce sugerează greșit că serverul e defect. În jurnalul de erori apare `limiting requests, excess: ... by zone "lent"`. În jurnalul de acces, cererile respinse apar cu `429` și un răspuns mic: Nginx le oprește înainte să citească fișierul. Limita pe adresă IP îi tratează ca pe un singur client pe toți cei care ies prin aceeași adresă.
-
-</details>
 
 ## Verificare
 
@@ -110,7 +100,7 @@ Fără `limit_req_status`, Nginx răspunde `503`, ceea ce sugerează greșit că
 for i in $(seq 1 20); do curl -s -o /dev/null -w "%{http_code} " localhost/cautare/; done; echo
 ```
 
-Ați primit codul cerut? Dacă nu, comparați cu ce ați citit în documentație despre codul implicit și reparați.
+Ați primit codul cerut? Dacă nu, verificați că ați adăugat `limit_req_status 429;` în `location /cautare/`: fără el, Nginx răspunde cu `503`.
 
 **Investigație:**
 
@@ -154,4 +144,4 @@ Browser ─┬─ http://IP:PORT_SITE    → Nginx :80
                └─ /admin/      → parolă, protejată pe drum
 ```
 
-**Pasul următor:** [5. Ce nu poate face un server static](Lab3.5-Server-static)
+**Pasul următor:** [5. Ce nu poate face un server static](Lab3/Lab3.5-Server-static)

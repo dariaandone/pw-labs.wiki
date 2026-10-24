@@ -237,9 +237,21 @@ Accesați din browser `http://IP:PORT_SITE/documente/`.
 
 Vedeți lista tuturor fișierelor din folder. Faceți clic pe `parole-vechi.txt`.
 
-> **Întrebare:** Cine a uitat acel fișier acolo nu a pus niciun link către el. L-ar fi găsit cineva fără listare?
+> **Întrebare:** Fișierul `parole-vechi.txt` nu este legat de nicio pagină. Dacă listarea folderului ar fi fost dezactivată de la început, ar fi putut totuși cineva să ajungă la el? Cum?
 
-Pe internet există motoare de căutare care indexează exact astfel de pagini. Căutarea `intitle:"Index of"` găsește mii de foldere expuse din greșeală.
+<details>
+<summary>Răspuns</summary>
+
+Da. Un link nu face un fișier accesibil, ci doar indică unde se află. Nginx servește orice fișier din `root` la adresa lui exactă, chiar dacă nu îl leagă nimeni. Cineva îl poate găsi:
+
+- **ghicind numele**: unelte precum `gobuster` sau `ffuf` încearcă automat mii de nume uzuale (`parole.txt`, `backup.zip`, `.env`) și rețin adresele care răspund cu `200`;
+- **din alte locuri unde apare adresa**: `robots.txt`, istoricul unui browser sau o arhivă web.
+
+Lipsa unui link nu este o protecție. Doar permisiunile, autentificarea sau scoaterea fișierului din `root` protejează.
+
+Listarea face lucrurile și mai simple: pe internet există motoare de căutare care indexează exact astfel de pagini. Căutarea `intitle:"Index of"` găsește mii de foldere expuse din greșeală.
+
+</details>
 
 ## 9. Dezactivați listarea
 
@@ -269,16 +281,6 @@ Verificați că `/documente/` răspunde din nou cu `403`.
 
 Un fișier aflat în `/var/www/html` poate fi cerut de oricine îi ghicește numele. Fișierele care nu sunt pentru public nu au ce căuta în folderul site-ului.
 
-</details>
+</details>                     |
 
-## Checkpoint
-
-Completați tabelul pentru cele trei incidente:
-
-| Incident        | Ce ați observat (cod) | Cauza | Comanda cu care ați verificat | De ce funcționează reparația |
-| --------------- | --------------------- | ----- | ----------------------------- | ---------------------------- |
-| Pagina secretă  |                       |       |                               |                              |
-| Raportul        |                       |       |                               |                              |
-| Folderul        |                       |       |                               |                              |
-
-**Pasul următor:** [2. Autentificare](Lab3.2-Autentificare)
+**Pasul următor:** [2. Autentificare](Lab3/Lab3.2-Autentificare)
