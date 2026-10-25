@@ -49,7 +49,6 @@ Urmați pașii în ordine. La pașii marcați cu **Captura A1**, **A2** etc. fac
 3. Dacă apare un avertisment despre **Python** sau **win32api** (*Missing Dependencies*), apăsați **Yes**. Nu aveți nevoie de ele.
 4. Dacă apare un avertisment că rețeaua se va întrerupe pentru câteva secunde, apăsați **Yes**. Windows poate cere și permisiunea de a instala drivere: acceptați.
 
-> **Imagine:** fereastra principală VirtualBox, după instalare.
 
 ### A2. Descărcați Ubuntu Server
 
