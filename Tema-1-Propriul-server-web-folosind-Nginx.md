@@ -25,7 +25,7 @@ Tema are trei părți:
 Fiecare student are propriile nume și porturi. Completați tabelul de mai jos **înainte să începeți** și folosiți exact aceste valori în toată tema. Capturile de ecran cu alte nume nu sunt acceptate.
 
 | Ce | Regula | Exemplu: Ioana Popescu, nr. 17 | Valoarea voastră |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | `N` | numărul vostru din lista grupei | 17 |  |
 | Numele serverului | `srv-` + numele de familie, cu litere mici, fără diacritice | `srv-popescu` |  |
 | Utilizatorul | inițiala prenumelui + numele de familie, cu litere mici, fără diacritice | `ipopescu` |  |
