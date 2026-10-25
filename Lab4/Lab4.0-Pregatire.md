@@ -74,6 +74,24 @@ server {
 
 Față de laboratoarele anterioare, `root` nu mai este `/var/www/html`, ci folderul vostru, `/home/student/site`. Fișierele vă aparțin, deci le puteți modifica fără `sudo`. `chmod o+x ~` permite lui `www-data` să treacă prin folderul vostru personal până la site (vă amintiți din [Lab 3.1](Lab3.1-Permisiuni)?).
 
+Ca să citească `index.html`, `www-data` trebuie să **treacă prin fiecare folder** de pe drum. Permisiunea `x` pe un folder înseamnă „aveți voie să treceți prin el":
+
+```mermaid
+flowchart LR
+    W(["www-data<br/>(Nginx)"]) --> R["/<br/>x pentru toți"]
+    R --> H["/home<br/>x pentru toți"]
+    H --> S["/home/student<br/>fără x pentru ceilalți<br/>→ chmod o+x ~"]
+    S --> D["/home/student/site"]
+    D --> F["index.html"]
+
+    classDef ok fill:#d4edda,stroke:#28a745,color:#000
+    classDef fix fill:#fff3cd,stroke:#e0a800,color:#000
+    class R,H,D,F ok
+    class S fix
+```
+
+Fără `chmod o+x ~`, drumul se oprește la folderul `student`, iar Nginx răspunde cu `403`. Comanda adaugă (`+x`) dreptul de trecere pentru *others* (`o`), adică oricine altcineva decât voi și grupul vostru. Nu îi dă voie să listeze sau să citească alte fișiere din folder.
+
 </details>
 
 ## 3. Verificați
@@ -86,7 +104,7 @@ Deschideți în browser `http://IP:PORT_SITE`. Ar trebui să vedeți o pagină a
 
 1. Conectați-vă la container din VS Code, cu **Remote-SSH**, ca în [Conectare](Lab1.1-Conectare).
 2. **File → Open Folder...** și alegeți `/home/student/site`.
-3. Modificați un fișier, salvați cu **Ctrl+S** (pe Mac, **Cmd+S**) și reîmprospătați browserul cu **F5**.
+3. Modificați un fișier, salvați cu **Ctrl+S** și reîmprospătați browserul cu **F5**.
 
 Ce găsiți în folder:
 
@@ -97,5 +115,24 @@ Ce găsiți în folder:
 | `meniu.txt` | meniul cafenelei, cu prețuri |
 | `imagini/` | logo-ul și trei imagini pentru galerie |
 
+## Context pentru AI
+
+Când întrebați un asistent AI ceva despre acest laborator, lipiți întâi textul de mai jos. Fără el, AI-ul nu știe în ce mediu lucrați și vă poate da comenzi care nu merg la voi, de exemplu `systemctl`.
+
+```text
+Lucrez la un laborator de tehnologii web. Mediul meu:
+- un container Docker cu Ubuntu 24.04, la care mă conectez prin SSH;
+- containerul nu rulează systemd: serviciile se gestionează cu
+  "sudo service nginx start|reload|restart", nu cu systemctl;
+- serverul web este Nginx și servește folderul ~/site
+  (index.html, continut.txt, meniu.txt, imagini/);
+- deschid site-ul din browserul de pe laptop, la http://IP:PORT_SITE;
+- folosesc doar HTML și CSS simplu: fără Bootstrap, Tailwind sau JavaScript.
+Azi scriu primele pagini HTML ale site-ului unei cafenele, fără CSS.
+Sunt începător: explică-mi de ce, nu doar ce să scriu,
+și nu-mi rescrie fișierele întregi.
+```
+
+Regulile pentru folosirea AI-ului sunt în [Lucrul cu AI](Lucrul-cu-AI). Pe scurt: paginile marcate **Lucru manual** le faceți fără AI, iar ultima pagină a laboratorului este dedicată lucrului cu AI.
 
 **Pasul următor:** [1. Anatomia unei pagini](Lab4.1-Anatomia-paginii)

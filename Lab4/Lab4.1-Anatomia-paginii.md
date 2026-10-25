@@ -122,7 +122,7 @@ Browserele sunt foarte tolerante, ca să nu se „strice” internetul la fiecar
 Puneți la loc `</h1>`.
 
 > [!TIP]
-> Ca să găsiți greșelile pe care browserul le ascunde, folosiți validatorul: [validator.w3.org](https://validator.w3.org/#validate_by_input), opțiunea **Validate by Direct Input**. Lipiți codul paginii și apăsați **Check**.
+> Pentru a găsi greșelile pe care browserul le ascunde, folosiți validatorul: [validator.w3.org](https://validator.w3.org/#validate_by_input), opțiunea **Validate by Direct Input**. Lipiți codul paginii și apăsați **Check**.
 
 ## 6. Sursa paginii sau Inspect?
 
@@ -133,6 +133,19 @@ Puneți la loc `</h1>`.
 | Când o folosiți | să vedeți ce a trimis serverul | să înțelegeți de ce pagina arată cum arată |
 
 Sursa paginii este, de fapt, același lucru pe care îl vedeți cu `curl localhost`.
+
+**Încercați:** modificarea din Inspect.
+
+1. Deschideți pagina normală (`http://IP:PORT_SITE`), nu fereastra cu sursa.
+2. Clic dreapta pe paragraf → **Inspect**.
+3. Faceți dublu clic pe textul din paragraf, în arborele DOM, scrieți altceva și apăsați Enter. Textul se schimbă și în pagină.
+4. Reîmprospătați cu **F5**. Modificarea dispare.
+5. Rulați `curl localhost` în terminal. Fișierul nu s-a schimbat.
+
+Ați modificat doar copia din browser, nu fișierul de pe server. Util ca să încercați repede o idee, fără să editați fișierul.
+
+> [!NOTE]
+> Faceți Inspect pe pagina normală. Dacă îl faceți pe fereastra cu sursa (`view-source:`), veți vedea arborele paginii de vizualizare, nu pe cel al paginii voastre.
 
 ## Checkpoint
 

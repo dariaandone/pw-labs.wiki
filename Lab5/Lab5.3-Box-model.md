@@ -9,19 +9,20 @@
 
 Browserul desenează fiecare element ca un dreptunghi format din patru straturi:
 
-```text
-┌──────────────────────── margin ────────────────────────┐
-│                  spațiul față de vecini                │
-│   ┌──────────────────── border ────────────────────┐   │
-│   │                    chenarul                    │   │
-│   │   ┌──────────────── padding ───────────────┐   │   │
-│   │   │      spațiul dintre chenar și text     │   │   │
-│   │   │   ┌────────── conținut ────────────┐   │   │   │
-│   │   │   │  textul, imaginea              │   │   │   │
-│   │   │   └────────────────────────────────┘   │   │   │
-│   │   └────────────────────────────────────────┘   │   │
-│   └────────────────────────────────────────────────┘   │
-└────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph M["margin: spațiul față de vecini"]
+        subgraph B["border: chenarul"]
+            subgraph P["padding: spațiul dintre chenar și conținut"]
+                C["conținut<br/>textul, imaginea"]
+            end
+        end
+    end
+
+    style M fill:#fde2c8,stroke:#e08a3c,color:#000
+    style B fill:#fff3b0,stroke:#c9a400,color:#000
+    style P fill:#d4edda,stroke:#28a745,color:#000
+    style C fill:#cfe5fb,stroke:#3b82c4,color:#000
 ```
 
 Fundalul (`background-color`) acoperă conținutul și `padding`-ul, dar nu și `margin`-ul.

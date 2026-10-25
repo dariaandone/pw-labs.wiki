@@ -1,3 +1,7 @@
+**Teme**
+
+- 🔴 **[Tema 1: Propriul server web (NOU)](Tema-1-Propriul-server-web-cu-Nginx)**
+
 **Laborator 1**
 
 - [Mediul de lucru](Lab1.0-Mediul-de-lucru)

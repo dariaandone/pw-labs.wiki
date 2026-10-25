@@ -48,7 +48,7 @@ Listele se scriu așa:
 
 ## 3. Exercițiu: decideți întâi
 
-Pe o foaie sau într-un comentariu, completați tabelul. **Nu scrieți încă cod.**
+Completați tabelul. **Nu scrieți încă cod.**
 
 | Fragment din `continut.txt` | Element | De ce |
 | --------------------------- | ------- | ----- |
@@ -128,7 +128,6 @@ Pe ecran, diferența e mică: textul e puțin mai mic. Dar pentru:
 
 * **cititoarele de ecran**, folosite de persoanele nevăzătoare, care sar de la un titlu la altul ca să găsească rapid secțiunea dorită: „Despre noi” nu mai e un titlu, deci dispare din această listă;
 * **motoarele de căutare și asistenții AI**, care citesc titlurile ca să înțeleagă despre ce e pagina: un paragraf îngroșat nu spune nimic despre structură;
-* **voi**, în Laboratorul 5: CSS poate face orice element să arate oricum. Mărimea unui `h2` e doar un stil implicit al browserului.
 
 Alegeți elementul după **ce este** textul, nu după cum vreți să arate. Puneți la loc `<h2>`.
 
@@ -165,7 +164,6 @@ Puneți la loc `</strong>`.
 
 ## Checkpoint
 
-* De ce dispar trecerile la rând din textul lipit direct în `<body>`?
 * Când folosiți `ol` și când `ul`?
 * De ce nu alegeți `h2` „pentru că e mai mare”?
 * Câte `h1` are o pagină?
