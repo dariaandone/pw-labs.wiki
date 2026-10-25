@@ -282,7 +282,7 @@ Trimiteți raportul într-un e-mail la dariaandone03@gmail.com, cu **subiectul**
 - În fiecare captură din terminal trebuie să se vadă **promptul cu utilizatorul și numele serverului vostru**, de exemplu `ipopescu@srv-popescu:~$`. În capturile din browser trebuie să se vadă **bara de adrese**.
 - Captura cu alte nume decât ale voastre, sau fără prompt și bară de adrese, nu este acceptată.
 - Nu decupați capturile atât de mult încât să nu se mai vadă comanda rulată.
-- Configurațiile și rezultatele lungi se pun ca **text**, într-un font cu lățime fixă (de exemplu Consolas), nu ca imagine.
+- Configurațiile și rezultatele lungi se pun ca **text**, nu ca imagine.
 
 
 ### Secțiunea „Cum am folosit AI” din raport
