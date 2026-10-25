@@ -188,7 +188,6 @@ Pentru că lucrați din VS Code, nu aveți nevoie de fereastra mașinii. Porniț
 
 De aici primiți doar **ce trebuie să obțineți**, nu și comenzile. Totul a fost făcut deja în cadrul laboratorului: lângă fiecare cerință găsiți pagina din wiki unde a apărut. Lucrați din VS Code sau din PowerShell, conectați prin SSH.
 
-> ⚠️ Pe mașina virtuală există `systemd`, spre deosebire de containerele din laborator. Merg atât `sudo service nginx reload`, cât și `sudo systemctl reload nginx`.
 
 ### Cerințele
 
