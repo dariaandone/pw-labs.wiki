@@ -78,7 +78,7 @@ Mașina folosește rețeaua **NAT**: iese pe Internet prin laptop, dar laptopul 
 3. Adăugați două reguli cu butonul **+**:
 
 | Name | Protocol | Host IP | Host Port | Guest IP | Guest Port |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- | --- |
 | ssh | TCP | 127.0.0.1 | 2200 + N | (gol) | 22 |
 | web | TCP | 127.0.0.1 | 8000 + N | (gol) | 80 |
 
