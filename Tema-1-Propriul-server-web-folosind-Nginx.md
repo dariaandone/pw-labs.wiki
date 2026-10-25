@@ -4,7 +4,7 @@
 
 Vă instalați propriul server Linux într-o mașină virtuală, pe laptopul vostru, și publicați pe el două site-uri cu Nginx. Este ce ați făcut în laborator în containere, dar de data aceasta construiți totul de la zero, pe calculatorul vostru.
 
-|  |  |
+| Ce | Detalii |
 | --- | --- |
 | Ce predați | un raport PDF, cu capturi de ecran și explicații |
 | Unde predați | prin e-mail, la dariaandone03@gmail.com |
