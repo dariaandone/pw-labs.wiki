@@ -17,7 +17,8 @@ Tema are trei părți:
 2. **Partea B**, doar cu cerințe: configurați Nginx cu două site-uri. Aici nu primiți comenzile; folosiți ce ați învățat în cadrul laboratorului.
 3. **Partea C**, experimente: faceți o predicție, o verificați și explicați rezultatul.
 
-**Nu ștergeți mașina virtuală după ce predați tema.** Este serverul pe care veți lucra la Tema 2 (HTML și CSS) și la Tema 3 (PHP și MySQL).
+> [!WARNING]
+> **Nu ștergeți mașina virtuală după ce predați tema.** Este serverul pe care veți lucra la Tema 2 (HTML și CSS) și la Tema 3 (PHP și MySQL).
 
 
 ## Datele voastre personale
@@ -87,7 +88,7 @@ Mașina folosește rețeaua **NAT**: iese pe Internet prin laptop, dar laptopul 
 *Host Port* este portul de pe laptop, diferit pentru fiecare student. *Guest Port* este portul din mașină și este același pentru toată lumea: 22 pentru SSH, 80 pentru site-uri. `127.0.0.1` înseamnă că ușile se deschid doar pentru laptopul vostru, nu și pentru restul rețelei.
 
 
-**Captura A1:** fereastra *Port Forwarding*, cu regulile voastre.
+📸 **Captura A1:** fereastra *Port Forwarding*, cu regulile voastre.
 
 ### A5. Instalați Ubuntu
 
@@ -144,7 +145,7 @@ La prima conectare, răspundeți `yes`, apoi scrieți parola. Verificați că su
 hostnamectl; whoami; date
 ```
 
-**Captura A2:** PowerShell, conectat la server, cu rezultatul comenzii `hostnamectl; whoami; date`.
+📸 **Captura A2:** PowerShell, conectat la server, cu rezultatul comenzii `hostnamectl; whoami; date`.
 
 ### A8. Conectați-vă din VS Code
 
@@ -166,11 +167,12 @@ Host tema1
 6. Deschideți un terminal în VS Code (**Terminal → New Terminal**). Trebuie să vedeți promptul serverului, de exemplu `ipopescu@srv-popescu:~$`.
 
 
-**Captura A3:** VS Code conectat la server, cu **SSH: tema1** vizibil în colțul din stânga jos și promptul serverului în terminal.
+📸 **Captura A3:** VS Code conectat la server, cu **SSH: tema1** vizibil în colțul din stânga jos și promptul serverului în terminal.
 
 ### A9. Salvați un punct de revenire înainte de configurarea Nginx
 
-Faceți snapshot-ul acum: sistemul este actualizat (A6) și conectarea prin SSH merge (A7, A8), dar Nginx nu este încă instalat. Nu îl faceți mai târziu, după ce ați început Partea B.
+> [!IMPORTANT]
+> Faceți snapshot-ul acum: sistemul este actualizat (A6) și conectarea prin SSH merge (A7, A8), dar Nginx nu este încă instalat. Nu îl faceți mai târziu, după ce ați început Partea B.
 
 1. Opriți mașina: `sudo poweroff`.
 2. În VirtualBox, lângă numele mașinii, apăsați iconița cu listă → **Snapshots** → **Take**, cu numele `instalare-curata`.
@@ -178,7 +180,7 @@ Faceți snapshot-ul acum: sistemul este actualizat (A6) și conectarea prin SSH 
 Dacă stricați ceva mai târziu, reveniți la acest punct în câteva secunde (**Restore**), fără să reinstalați Ubuntu.
 
 
-**Captura A4:** lista *Snapshots*, cu `instalare-curata`.
+📸 **Captura A4:** lista *Snapshots*, cu `instalare-curata`.
 
 ### Pornirea mașinii de acum încolo
 
@@ -193,12 +195,12 @@ De aici primiți doar **ce trebuie să obțineți**, nu și comenzile. Totul a f
 
 | Nr. | Cerința |
 | --- | --- |
-| B1 | Nginx este instalat, rulează și pornește singur după repornirea mașinii. |
-| B2 | Există două site-uri, `popescu.local` și `blog-popescu.local`, ambele pe portul 80. Fiecare are fișierul lui de configurare în `/etc/nginx/sites-available/` și folderul lui în `/var/www/`. |
-| B3 | Fiecare site are o pagină `index.html` proprie, cu numele vostru și numele site-ului, ca să se vadă clar care dintre ele a răspuns. |
-| B4 | Fiecare site scrie cererile într-un jurnal separat: `/var/log/nginx/popescu.access.log` și `/var/log/nginx/blog-popescu.access.log`. |
-| B5 | Site-ul `popescu.local` are o pagină 404 proprie, care păstrează codul de răspuns `404`. |
-| B6 | Din browserul de pe Windows, adresele `http://popescu.local:8017` și `http://blog-popescu.local:8017` afișează fiecare site-ul potrivit. |
+| ✅ B1 | Nginx este instalat, rulează și pornește singur după repornirea mașinii. |
+| ✅ B2 | Există două site-uri, `popescu.local` și `blog-popescu.local`, ambele pe portul 80. Fiecare are fișierul lui de configurare în `/etc/nginx/sites-available/` și folderul lui în `/var/www/`. |
+| ✅ B3 | Fiecare site are o pagină `index.html` proprie, cu numele vostru și numele site-ului, ca să se vadă clar care dintre ele a răspuns. |
+| ✅ B4 | Fiecare site scrie cererile într-un jurnal separat: `/var/log/nginx/popescu.access.log` și `/var/log/nginx/blog-popescu.access.log`. |
+| ✅ B5 | Site-ul `popescu.local` are o pagină 404 proprie, care păstrează codul de răspuns `404`. |
+| ✅ B6 | Din browserul de pe Windows, adresele `http://popescu.local:8017` și `http://blog-popescu.local:8017` afișează fiecare site-ul potrivit. |
 
 ### Cum ajunge browserul la numele site-urilor (B6)
 
@@ -219,11 +221,11 @@ Cererea ajunge la `127.0.0.1:8017`, adică la portul 80 din mașină, prin regul
 
 ### Capturile pentru partea B
 
-- **Captura B1:** rezultatul comenzii `sudo nginx -T | grep -E "server_name|root|access_log|error_page"`.
-- **Captura B2:** browserul de pe Windows, cu `http://popescu.local:8017`.
-- **Captura B3:** browserul de pe Windows, cu `http://blog-popescu.local:8017`.
-- **Captura B4:** browserul, cu o adresă inexistentă pe primul site (de exemplu `http://popescu.local:8017/nu-exista`), și rezultatul comenzii `curl -I -H "Host: popescu.local" localhost/nu-exista` din mașină.
-- **Captura B5:** ultimele linii din fiecare dintre cele două jurnale (`sudo tail -n 3 ...`), după ce ați deschis ambele site-uri în browser.
+- 📸 **Captura B1:** rezultatul comenzii `sudo nginx -T | grep -E "server_name|root|access_log|error_page"`.
+- 📸 **Captura B2:** browserul de pe Windows, cu `http://popescu.local:8017`.
+- 📸 **Captura B3:** browserul de pe Windows, cu `http://blog-popescu.local:8017`.
+- 📸 **Captura B4:** browserul, cu o adresă inexistentă pe primul site (de exemplu `http://popescu.local:8017/nu-exista`), și rezultatul comenzii `curl -I -H "Host: popescu.local" localhost/nu-exista` din mașină.
+- 📸 **Captura B5:** ultimele linii din fiecare dintre cele două jurnale (`sudo tail -n 3 ...`), după ce ați deschis ambele site-uri în browser.
 
 În raport, pentru fiecare cerință, explicați în una-două propoziții ce ați făcut și de ce. Puneți și conținutul celor două fișiere de configurare, ca text, nu ca imagine.
 
@@ -236,11 +238,11 @@ Pentru fiecare experiment, scrieți în raport patru lucruri, în această ordin
 3. **Ce s-a întâmplat:** o captură sau rezultatul copiat ca text.
 4. **Explicația:** de ce s-a întâmplat așa, cu cuvintele voastre.
 
-### C1. Serverul oprit
+### 🧪 C1. Serverul oprit
 
 Opriți Nginx. Ce vede browserul de pe Windows la `http://popescu.local:8017`? Ce arată `curl -v localhost` în mașină? Porniți Nginx la loc.
 
-### C2. Un nume necunoscut
+### 🧪 C2. Un nume necunoscut
 
 Ce site răspunde la o cerere pentru un nume pe care nu l-ați configurat?
 
@@ -250,11 +252,11 @@ curl -H "Host: altceva.local" localhost
 
 Dar dacă deschideți în browser `http://127.0.0.1:8017`, fără nume? De ce?
 
-### C3. O greșeală în configurație
+### 🧪 C3. O greșeală în configurație
 
 În configurația site-ului `blog-popescu.local`, ștergeți un `;` de la finalul unei linii. Ce spune `sudo nginx -t`? Ce se întâmplă cu cele două site-uri dacă dați totuși `reload`? Dar dacă dați `restart`? Reparați greșeala.
 
-### C4. Cine vine la server?
+### 🧪 C4. Cine vine la server?
 
 Deschideți `http://popescu.local:8017` în browserul de pe Windows, apoi consultați ultima linie din `/var/log/nginx/popescu.access.log`.
 
@@ -280,7 +282,10 @@ Trimiteți raportul într-un e-mail la dariaandone03@gmail.com, cu **subiectul**
 
 - Faceți capturile cu **Win+Shift+S** și lipiți-le direct în document (Word sau Google Docs), apoi salvați ca PDF.
 - În fiecare captură din terminal trebuie să se vadă **promptul cu utilizatorul și numele serverului vostru**, de exemplu `ipopescu@srv-popescu:~$`. În capturile din browser trebuie să se vadă **bara de adrese**.
-- Captura cu alte nume decât ale voastre, sau fără prompt și bară de adrese, nu este acceptată.
+
+> [!CAUTION]
+> Captura cu alte nume decât ale voastre, sau fără prompt și bară de adrese, nu este acceptată.
+
 - Nu decupați capturile atât de mult încât să nu se mai vadă comanda rulată.
 - Configurațiile și rezultatele lungi se pun ca **text**, nu ca imagine.
 
