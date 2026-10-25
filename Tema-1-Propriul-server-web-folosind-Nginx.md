@@ -14,7 +14,7 @@ Vă instalați propriul server Linux într-o mașină virtuală, pe laptopul vos
 Tema are trei părți:
 
 1. **Partea A**, ghidată pas cu pas: instalați VirtualBox și Ubuntu Server și vă conectați la server din PowerShell și din VS Code.
-2. **Partea B**, doar cu cerințe: configurați Nginx cu două site-uri. Aici nu primiți comenzile; folosiți ce ați învățat la laborator.
+2. **Partea B**, doar cu cerințe: configurați Nginx cu două site-uri. Aici nu primiți comenzile; folosiți ce ați învățat în cadrul laboratorului.
 3. **Partea C**, experimente: faceți o predicție, o verificați și explicați rezultatul.
 
 **Nu ștergeți mașina virtuală după ce predați tema.** Este serverul pe care veți lucra la Tema 2 (HTML și CSS) și la Tema 3 (PHP și MySQL).
