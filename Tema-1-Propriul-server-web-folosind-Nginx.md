@@ -25,7 +25,7 @@ Tema are trei părți:
 Fiecare student are propriile nume și porturi. Completați tabelul de mai jos **înainte să începeți** și folosiți exact aceste valori în toată tema. Capturile de ecran cu alte nume nu sunt acceptate.
 
 | Ce | Regula | Exemplu: Ioana Popescu, nr. 17 | Valoarea voastră |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | `N` | numărul vostru din lista grupei | 17 |  |
 | Numele serverului | `srv-` + numele de familie, cu litere mici, fără diacritice | `srv-popescu` |  |
 | Utilizatorul | inițiala prenumelui + numele de familie, cu litere mici, fără diacritice | `ipopescu` |  |
@@ -78,7 +78,7 @@ Mașina folosește rețeaua **NAT**: iese pe Internet prin laptop, dar laptopul 
 3. Adăugați două reguli cu butonul **+**:
 
 | Name | Protocol | Host IP | Host Port | Guest IP | Guest Port |
-| --- | --- | --- | --- | --- | --- |
+| --- | --- | --- | --- | --- |
 | ssh | TCP | 127.0.0.1 | 2200 + N | (gol) | 22 |
 | web | TCP | 127.0.0.1 | 8000 + N | (gol) | 80 |
 
@@ -186,19 +186,19 @@ Pentru că lucrați din VS Code, nu aveți nevoie de fereastra mașinii. Porniț
 
 ## Partea B: serverul web
 
-De aici primiți doar **ce trebuie să obțineți**, nu și comenzile. Totul a fost făcut deja în cadrul laboratorului: lângă fiecare cerință găsiți pagina din wiki unde a apărut. Lucrați din VS Code sau din PowerShell, conectați prin SSH.
+De aici primiți doar **ce trebuie să obțineți**, nu și comenzile. Totul a fost făcut deja în cadrul laboratorului. Lucrați din VS Code sau din PowerShell, conectați prin SSH.
 
 
 ### Cerințele
 
-| Nr. | Cerința | Unde ați mai văzut-o |
-| --- | --- | --- |
-| B1 | Nginx este instalat, rulează și pornește singur după repornirea mașinii. | [Lab 1.3](https://github.com/dariaandone/pw-labs/wiki/Lab1.3-Instalare-Nginx) |
-| B2 | Există două site-uri, `popescu.local` și `blog-popescu.local`, ambele pe portul 80. Fiecare are fișierul lui de configurare în `/etc/nginx/sites-available/` și folderul lui în `/var/www/`. | [Lab 1.6](https://github.com/dariaandone/pw-labs/wiki/Lab1.6-Al-doilea-site), [Lab 2.3](https://github.com/dariaandone/pw-labs/wiki/Lab2.3-Virtual-hosts) |
-| B3 | Fiecare site are o pagină `index.html` proprie, cu numele vostru și numele site-ului, ca să se vadă clar care dintre ele a răspuns. | [Lab 1.5](https://github.com/dariaandone/pw-labs/wiki/Lab1.5-Pagina-ta) |
-| B4 | Fiecare site scrie cererile într-un jurnal separat: `/var/log/nginx/popescu.access.log` și `/var/log/nginx/blog-popescu.access.log`. | [Lab 1.4](https://github.com/dariaandone/pw-labs/wiki/Lab1.4-Cerere-si-raspuns) |
-| B5 | Site-ul `popescu.local` are o pagină 404 proprie, care păstrează codul de răspuns `404`. | [Provocări Lab 1](https://github.com/dariaandone/pw-labs/wiki/Lab1-Provocari) |
-| B6 | Din browserul de pe Windows, adresele `http://popescu.local:8017` și `http://blog-popescu.local:8017` afișează fiecare site-ul potrivit. | pasul de mai jos |
+| Nr. | Cerința |
+| --- | --- |
+| B1 | Nginx este instalat, rulează și pornește singur după repornirea mașinii. |
+| B2 | Există două site-uri, `popescu.local` și `blog-popescu.local`, ambele pe portul 80. Fiecare are fișierul lui de configurare în `/etc/nginx/sites-available/` și folderul lui în `/var/www/`. |
+| B3 | Fiecare site are o pagină `index.html` proprie, cu numele vostru și numele site-ului, ca să se vadă clar care dintre ele a răspuns. |
+| B4 | Fiecare site scrie cererile într-un jurnal separat: `/var/log/nginx/popescu.access.log` și `/var/log/nginx/blog-popescu.access.log`. |
+| B5 | Site-ul `popescu.local` are o pagină 404 proprie, care păstrează codul de răspuns `404`. |
+| B6 | Din browserul de pe Windows, adresele `http://popescu.local:8017` și `http://blog-popescu.local:8017` afișează fiecare site-ul potrivit. |
 
 ### Cum ajunge browserul la numele site-urilor (B6)
 
@@ -265,6 +265,8 @@ Deschideți `http://popescu.local:8017` în browserul de pe Windows, apoi consul
 **Indiciu:** revedeți configurația NAT și regulile de port forwarding din pasul A4.
 
 ## Raportul
+
+**[Descărcați modelul de raport (Word)](https://github.com/dariaandone/pw-labs/wiki/pw-tema1/Tema1_Nume_Prenume.docx?raw=true)**, completați-l și salvați-l ca PDF.
 
 Trimiteți raportul într-un e-mail la dariaandone03@gmail.com, cu **subiectul** `Tema 1 - Nume Prenume - grupa`, de exemplu `Tema 1 - Popescu Ioana - 1234`. Atașați **un singur fișier PDF**, numit `Tema1_Nume_Prenume.pdf`, cu următoarele secțiuni:
 

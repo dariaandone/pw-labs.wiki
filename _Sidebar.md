@@ -1,6 +1,6 @@
 **Teme**
 
-- 🔴 **[Tema 1: Propriul server web (NOU)](Tema-1-Propriul-server-web-cu-Nginx)**
+- 🔴 **[Tema 1: Propriul server web (NOU)](Tema-1-Propriul-server-web-folosind-Nginx)**
 
 **Laborator 1**
 
