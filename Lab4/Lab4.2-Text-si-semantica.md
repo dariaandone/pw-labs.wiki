@@ -1,7 +1,6 @@
 # 2. Text și semantică
 
-> [!IMPORTANT]
-> **Lucru manual.** Scrieți codul fără AI. Exercițiul de la pasul 3 se face **înainte** de a scrie cod.
+Exercițiul de la pasul 3 se face **înainte** de a scrie cod.
 
 **Obiectiv:** transformați un text brut într-o pagină HTML, alegând fiecare element după **rolul** textului, nu după cum arată.
 

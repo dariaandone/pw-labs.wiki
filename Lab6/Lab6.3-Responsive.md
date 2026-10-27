@@ -1,8 +1,5 @@
 # 3. Responsive
 
-> [!IMPORTANT]
-> **Lucru manual.** Scrieți codul fără AI.
-
 **Obiectiv:** faceți site-ul ușor de folosit pe telefon, cu aceleași fișiere HTML și reguli CSS diferite pentru ecrane mici.
 
 Majoritatea vizitatorilor unei cafenele de cartier deschid site-ul de pe telefon, pe drum. Un site **responsive** se adaptează la lățimea ecranului.

@@ -1,8 +1,5 @@
 # 4. Structura semantică și tabele
 
-> [!IMPORTANT]
-> **Lucru manual.** Scrieți codul fără AI.
-
 **Obiectiv:** împărțiți paginile în zone cu sens (antet, navigare, conținut, subsol) și afișați meniul cafenelei într-un tabel.
 
 ## 1. Zonele unei pagini

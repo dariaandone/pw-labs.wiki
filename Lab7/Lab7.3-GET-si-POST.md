@@ -1,8 +1,5 @@
 # 3. GET și POST
 
-> [!IMPORTANT]
-> **Lucru manual.** Fără AI.
-
 **Obiectiv:** comparați cele două metode de trimitere a unui formular, vedeți unde ajung datele în fiecare caz și alegeți metoda potrivită.
 
 ## 1. Unde ajung datele trimise cu GET

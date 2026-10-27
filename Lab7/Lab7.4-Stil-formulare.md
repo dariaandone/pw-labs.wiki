@@ -1,8 +1,5 @@
 # 4. Stil pentru formulare
 
-> [!IMPORTANT]
-> **Lucru manual.** Scrieți codul fără AI.
-
 **Obiectiv:** faceți formularul ușor de citit și de completat, inclusiv de pe telefon și doar din tastatură, și arătați vizitatorului ce câmpuri sunt greșite.
 
 ## 1. Câmpurile unul sub altul

@@ -1,8 +1,5 @@
 # 1. Anatomia unei pagini
 
-> [!IMPORTANT]
-> **Lucru manual.** Scrieți codul de pe această pagină cu mâna voastră, fără AI și fără copy-paste. Durează puțin mai mult, dar așa rețineți.
-
 **Obiectiv:** scrieți de la zero scheletul unei pagini HTML, înțelegeți ce face fiecare linie și vedeți cum interpretează browserul codul vostru.
 
 În laboratoarele anterioare, Nginx a trimis browserului fișiere. Acum ne ocupăm de **conținutul** lor. HTML (HyperText Markup Language) nu este un limbaj de programare: nu calculează și nu decide nimic. El **descrie** ce se află în pagină: un titlu, un paragraf, o listă, o imagine.

@@ -5,11 +5,29 @@
 
 **Obiectiv:** citiți critic o pagină HTML generată de AI, folosind tot ce ați învățat azi, și decideți ce păstrați din ea.
 
+## Contextul pentru AI
+
+Când întrebați un asistent AI ceva despre acest laborator, lipiți întâi textul de mai jos. Fără el, AI-ul nu știe în ce mediu lucrați și vă poate da comenzi care nu merg la voi, de exemplu `systemctl`.
+
+```text
+Lucrez la un laborator de tehnologii web. Mediul meu:
+- un container Docker cu Ubuntu 24.04, la care mă conectez prin SSH;
+- containerul nu rulează systemd: serviciile se gestionează cu
+  "sudo service nginx start|reload|restart", nu cu systemctl;
+- serverul web este Nginx și servește folderul ~/site
+  (index.html, continut.txt, meniu.txt, imagini/);
+- deschid site-ul din browserul de pe laptop, la http://IP:PORT_SITE;
+- folosesc doar HTML și CSS simplu: fără Bootstrap, Tailwind sau JavaScript.
+Azi scriu primele pagini HTML ale site-ului unei cafenele, fără CSS.
+Sunt începător: explică-mi de ce, nu doar ce să scriu,
+și nu-mi rescrie fișierele întregi.
+```
+
 ## 1. Cereți pagina
 
 Deschideți asistentul AI și trimiteți-i, într-un singur mesaj:
 
-1. **Contextul pentru AI** din [pagina de Pregătire](Lab4.0-Pregatire);
+1. **Contextul pentru AI** de mai sus;
 2. cererea de mai jos;
 3. tot conținutul fișierului `continut.txt`.
 

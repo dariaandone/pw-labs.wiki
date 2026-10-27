@@ -1,8 +1,5 @@
 # 2. Validare în browser
 
-> [!IMPORTANT]
-> **Lucru manual.** Scrieți codul fără AI.
-
 **Obiectiv:** faceți browserul să verifice datele înainte de trimitere și demonstrați că această verificare **nu** protejează serverul.
 
 ## 1. Formularul gol

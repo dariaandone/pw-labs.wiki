@@ -1,8 +1,5 @@
 # 4. De ce nu apare modificarea?
 
-> [!IMPORTANT]
-> **Lucru manual.** Fără AI.
-
 **Obiectiv:** înțelegeți cum păstrează browserul fișierele în cache, de ce uneori o modificare din CSS „nu apare” și cum se rezolvă problema pe site-urile reale.
 
 Ați salvat `stil.css`, ați apăsat F5, iar pagina arată la fel. Este una dintre cele mai frecvente situații în dezvoltarea web. Pe această pagină o provocați intenționat, ca să știți ce e de făcut când vi se întâmplă.

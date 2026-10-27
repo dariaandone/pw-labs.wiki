@@ -5,6 +5,24 @@
 
 **Obiectiv:** evaluați un formular generat de AI după criterii concrete, testați-i comportamentul și comparați ce **spune** AI-ul despre siguranță cu ce ați **demonstrat** voi.
 
+## Contextul pentru AI
+
+Când întrebați un asistent AI ceva despre acest laborator, lipiți întâi textul de mai jos. Fără el, AI-ul nu știe în ce mediu lucrați și vă poate da comenzi care nu merg la voi, de exemplu `systemctl`.
+
+```text
+Lucrez la un laborator de tehnologii web. Mediul meu:
+- un container Docker cu Ubuntu 24.04, la care mă conectez prin SSH;
+- containerul nu rulează systemd: serviciile se gestionează cu
+  "sudo service nginx start|reload|restart", nu cu systemctl;
+- serverul web este Nginx și servește folderul ~/site
+  (index.html, meniu.html, contact.html, rezervare.html, multumim.html, css/stil.css, imagini/);
+- deschid site-ul din browserul de pe laptop, la http://IP:PORT_SITE;
+- folosesc doar HTML și CSS simplu: fără Bootstrap, Tailwind sau JavaScript.
+Azi scriu formularul de rezervare: câmpuri, validare în browser, GET și POST, stil.
+Sunt începător: explică-mi de ce, nu doar ce să scriu,
+și nu-mi rescrie fișierele întregi.
+```
+
 ## 1. Cererea vagă
 
 Deschideți asistentul AI și trimiteți, **fără** context:
@@ -61,7 +79,7 @@ Citiți răspunsul cu atenție. Apoi comparați cu ce ați demonstrat în [pagin
 
 ## 5. A doua încercare, cu context
 
-Începeți o conversație nouă. Dați **Contextul pentru AI** din [Pregătire](Lab7.0-Pregatire), lista de criterii de la pasul 2 și cererea pentru formularul de rezervare. Verificați din nou cu tabelul.
+Începeți o conversație nouă. Dați **Contextul pentru AI** de mai sus, lista de criterii de la pasul 2 și cererea pentru formularul de rezervare. Verificați din nou cu tabelul.
 
 Ce rânduri din tabel s-au îmbunătățit? Care au rămas greșite, chiar dacă le-ați cerut explicit?
 

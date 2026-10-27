@@ -5,6 +5,24 @@
 
 **Obiectiv:** vedeți cum depinde calitatea unui răspuns de contextul pe care îl dați AI-ului și verificați orice explicație cu DevTools.
 
+## Contextul pentru AI
+
+Când întrebați un asistent AI ceva despre acest laborator, lipiți întâi textul de mai jos. Fără el, AI-ul nu știe în ce mediu lucrați și vă poate da comenzi care nu merg la voi, de exemplu `systemctl`.
+
+```text
+Lucrez la un laborator de tehnologii web. Mediul meu:
+- un container Docker cu Ubuntu 24.04, la care mă conectez prin SSH;
+- containerul nu rulează systemd: serviciile se gestionează cu
+  "sudo service nginx start|reload|restart", nu cu systemctl;
+- serverul web este Nginx și servește folderul ~/site
+  (index.html, meniu.html, contact.html, imagini/ (CSS-ul îl creez în css/stil.css));
+- deschid site-ul din browserul de pe laptop, la http://IP:PORT_SITE;
+- folosesc doar HTML și CSS simplu: fără Bootstrap, Tailwind sau JavaScript.
+Azi adaug CSS site-ului: culori, fonturi, selectori, box model.
+Sunt începător: explică-mi de ce, nu doar ce să scriu,
+și nu-mi rescrie fișierele întregi.
+```
+
 ## 1. Două reguli care nu funcționează
 
 Proprietarul cafenelei vrea două lucruri:
@@ -54,10 +72,10 @@ Notați ce cauze propune. Câte sunt? Este printre ele cauza adevărată?
 
 Începeți o conversație nouă. Trimiteți:
 
-1. **Contextul pentru AI** din [pagina de Pregătire](Lab5.0-Pregatire);
+1. **Contextul pentru AI** de mai sus;
 2. tot conținutul lui `stil.css`;
 3. secțiunea `<section id="despre">` din `index.html`;
-4. întrebarea, scrisă după modelul din [Lucrul cu AI](Lucrul-cu-AI#cum-întrebați-bine): ce ați vrut, ce vedeți, ce ați verificat deja.
+4. întrebarea, scrisă în care spuneți: ce ați vrut, ce vedeți, ce ați verificat deja.
 
 Puneți aceeași întrebare și pentru fundalul ofertei.
 

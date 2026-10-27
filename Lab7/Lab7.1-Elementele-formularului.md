@@ -1,8 +1,5 @@
 # 1. Elementele unui formular
 
-> [!IMPORTANT]
-> **Lucru manual.** Scrieți codul fără AI.
-
 **Obiectiv:** construiți formularul de rezervare al cafenelei, câmp cu câmp, și vedeți exact ce date trimite browserul serverului.
 
 În [Laboratorul 3](Lab3.5-Server-static) ați trimis un formular simplu de rezervare și ați văzut că datele ajung doar în jurnalul serverului. Acum îl scrieți corect. În laboratorul de PHP, același formular va salva rezervările pe bune.

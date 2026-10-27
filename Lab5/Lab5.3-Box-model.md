@@ -1,8 +1,5 @@
 # 3. Box model
 
-> [!IMPORTANT]
-> **Lucru manual.** Scrieți codul fără AI.
-
 **Obiectiv:** înțelegeți că fiecare element este o cutie, controlați spațiile din jurul și din interiorul ei și centrați conținutul paginii.
 
 ## 1. Fiecare element este o cutie

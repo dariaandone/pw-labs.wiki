@@ -7,6 +7,24 @@
 
 Când lucrați cu un AI, partea grea nu mai e să scrieți CSS, ci să spuneți **exact** ce vreți și să vă dați seama dacă ați primit asta.
 
+## Contextul pentru AI
+
+Când întrebați un asistent AI ceva despre acest laborator, lipiți întâi textul de mai jos. Fără el, AI-ul nu știe în ce mediu lucrați și vă poate da comenzi care nu merg la voi, de exemplu `systemctl`.
+
+```text
+Lucrez la un laborator de tehnologii web. Mediul meu:
+- un container Docker cu Ubuntu 24.04, la care mă conectez prin SSH;
+- containerul nu rulează systemd: serviciile se gestionează cu
+  "sudo service nginx start|reload|restart", nu cu systemctl;
+- serverul web este Nginx și servește folderul ~/site
+  (index.html, meniu.html, contact.html, css/stil.css, imagini/);
+- deschid site-ul din browserul de pe laptop, la http://IP:PORT_SITE;
+- folosesc doar HTML și CSS simplu: fără Bootstrap, Tailwind sau JavaScript.
+Azi așez elementele în pagină cu Flexbox și Grid și fac site-ul să arate bine pe telefon.
+Sunt începător: explică-mi de ce, nu doar ce să scriu,
+și nu-mi rescrie fișierele întregi.
+```
+
 ## 1. Modelul
 
 Cafeneaua organizează evenimente și vrea o secțiune nouă pe pagina principală, înainte de galerie. Iată cum trebuie să arate.
@@ -49,7 +67,7 @@ Detalii: data e într-o etichetă cu fundal maro închis și text deschis; cardu
 
 Nu trimiteți desenul de mai sus. Scrieți **în cuvinte** ce vreți: ce elemente are secțiunea, cum se așază pe desktop, cum pe telefon, ce stil are data. Includeți:
 
-* **Contextul pentru AI** din [pagina de Pregătire](Lab6.0-Pregatire);
+* **Contextul pentru AI** de mai sus;
 * conținutul actual al lui `stil.css`, ca AI-ul să refolosească aceleași culori și să nu strice regulile existente;
 * cererea explicită: doar HTML-ul secțiunii și regulile CSS noi, fără să modifice altceva.
 

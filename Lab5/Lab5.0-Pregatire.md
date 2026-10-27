@@ -115,24 +115,4 @@ Ce găsiți în folder:
 | `contact.html` | adresa și programul |
 | `imagini/` | logo-ul și imaginile din galerie |
 
-## Context pentru AI
-
-Când întrebați un asistent AI ceva despre acest laborator, lipiți întâi textul de mai jos. Fără el, AI-ul nu știe în ce mediu lucrați și vă poate da comenzi care nu merg la voi, de exemplu `systemctl`.
-
-```text
-Lucrez la un laborator de tehnologii web. Mediul meu:
-- un container Docker cu Ubuntu 24.04, la care mă conectez prin SSH;
-- containerul nu rulează systemd: serviciile se gestionează cu
-  "sudo service nginx start|reload|restart", nu cu systemctl;
-- serverul web este Nginx și servește folderul ~/site
-  (index.html, meniu.html, contact.html, imagini/ (CSS-ul îl creez în css/stil.css));
-- deschid site-ul din browserul de pe laptop, la http://IP:PORT_SITE;
-- folosesc doar HTML și CSS simplu: fără Bootstrap, Tailwind sau JavaScript.
-Azi adaug CSS site-ului: culori, fonturi, selectori, box model.
-Sunt începător: explică-mi de ce, nu doar ce să scriu,
-și nu-mi rescrie fișierele întregi.
-```
-
-Regulile pentru folosirea AI-ului sunt în [Lucrul cu AI](Lucrul-cu-AI). Pe scurt: paginile marcate **Lucru manual** le faceți fără AI, iar ultima pagină a laboratorului este dedicată lucrului cu AI.
-
 **Pasul următor:** [1. Legarea CSS și primele reguli](Lab5.1-Primul-CSS)

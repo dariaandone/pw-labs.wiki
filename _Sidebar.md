@@ -70,7 +70,6 @@
 
 **Resurse**
 
-- [Lucrul cu AI](Lucrul-cu-AI)
 - [Cum depanezi](Depanare)
 - [Probleme frecvente](Probleme-frecvente)
 - [Comenzi](Comenzi)

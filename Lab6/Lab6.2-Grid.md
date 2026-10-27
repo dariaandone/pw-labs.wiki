@@ -1,8 +1,5 @@
 # 2. Grid
 
-> [!IMPORTANT]
-> **Lucru manual.** Scrieți codul fără AI.
-
 **Obiectiv:** așezați elemente pe rânduri **și** coloane în același timp, cu CSS Grid.
 
 ## 1. Flexbox sau Grid?

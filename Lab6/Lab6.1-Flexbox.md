@@ -1,7 +1,6 @@
 # 1. Flexbox
 
-> [!IMPORTANT]
-> **Lucru manual.** Scrieți codul fără AI. Scrieți predicțiile înainte de fiecare modificare.
+Scrieți predicțiile înainte de fiecare modificare.
 
 **Obiectiv:** așezați elemente pe un rând, aliniați-le și lăsați-le să treacă pe rândul următor când nu mai încap.
 

@@ -1,7 +1,6 @@
 # 2. Selectori și cascada
 
-> [!IMPORTANT]
-> **Lucru manual.** Scrieți codul fără AI. Scrieți predicțiile **înainte** de fiecare experiment.
+Scrieți predicțiile **înainte** de fiecare experiment.
 
 **Obiectiv:** alegeți precis elementele cărora li se aplică o regulă și înțelegeți ce regulă câștigă când mai multe se contrazic.
 

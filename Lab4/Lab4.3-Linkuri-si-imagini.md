@@ -1,8 +1,5 @@
 # 3. Mai multe pagini: linkuri și imagini
 
-> [!IMPORTANT]
-> **Lucru manual.** Scrieți codul fără AI.
-
 **Obiectiv:** construiți un site cu mai multe pagini legate între ele, adăugați imagini și urmăriți în jurnalul Nginx ce cere browserul.
 
 ## 1. Pagina de contact

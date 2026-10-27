@@ -1,8 +1,5 @@
 # 1. Legarea CSS și primele reguli
 
-> [!IMPORTANT]
-> **Lucru manual.** Scrieți codul fără AI.
-
 **Obiectiv:** legați o foaie de stil de toate paginile, scrieți primele reguli CSS și urmăriți cum ajunge fișierul CSS de la server la browser.
 
 HTML spune **ce** este în pagină. CSS (Cascading Style Sheets) spune **cum arată**: culori, fonturi, spații, poziții. În Laboratorul 4 ați văzut pagina cu stilul implicit al browserului. Acum îl înlocuiți cu al vostru.
