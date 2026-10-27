@@ -8,7 +8,7 @@ Vă instalați propriul server Linux într-o mașină virtuală, pe laptopul vos
 | --- | --- |
 | Ce predați | un raport PDF, cu capturi de ecran și explicații |
 | Unde predați | prin e-mail, la dariaandone03@gmail.com |
-| Termen | luni, 9 noiembrie 2026, ora 23:59 |
+| Termen | marți, 10 noiembrie 2026, ora 23:59 |
 | Ce vă trebuie | un laptop cu Windows, cel puțin 8 GB de memorie RAM și 25 GB liberi pe disc |
 
 Tema are trei părți:
