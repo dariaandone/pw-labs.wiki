@@ -144,4 +144,8 @@ Pe vremuri, site-urile întregi erau așezate în pagină cu tabele: logo-ul în
 
 Acum aveți un site cu trei pagini legate între ele, corect structurat, dar fără stil. Laboratorul 5 pornește exact de aici.
 
-**Pasul următor:** [5. Cu AI: verificați o pagină generată](Lab4.5-Cu-AI)
+**Pasul următor:** [Provocări opționale](Lab4-Provocari)
+
+**Laboratorul următor:** [Laborator 5: Pregătire](Lab5.0-Pregatire)
+
+**Înapoi la:** [Pagina principală](Home)

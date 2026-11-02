@@ -119,4 +119,8 @@ Cât lucrați la site, cache-ul vă încurcă mai mult decât vă ajută. Două 
 * De ce F5 uneori nu aduce CSS-ul nou, iar Ctrl+F5 da?
 * Cum faceți ca toți vizitatorii să primească noul CSS?
 
-**Pasul următor:** [5. Cu AI: regula care nu se aplică](Lab5.5-Cu-AI)
+**Pasul următor:** [Provocări opționale](Lab5-Provocari)
+
+**Laboratorul următor:** [Laborator 6: Pregătire](Lab6.0-Pregatire)
+
+**Înapoi la:** [Pagina principală](Home)

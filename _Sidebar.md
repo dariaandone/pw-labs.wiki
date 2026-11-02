@@ -36,7 +36,6 @@
 - [2. Text și semantică](Lab4.2-Text-si-semantica)
 - [3. Linkuri și imagini](Lab4.3-Linkuri-si-imagini)
 - [4. Structură și tabele](Lab4.4-Structura-si-tabele)
-- [5. Cu AI](Lab4.5-Cu-AI)
 - [Provocări](Lab4-Provocari)
 
 **Laborator 5**
@@ -46,7 +45,6 @@
 - [2. Selectori și cascada](Lab5.2-Selectori)
 - [3. Box model](Lab5.3-Box-model)
 - [4. Cache](Lab5.4-Cache)
-- [5. Cu AI](Lab5.5-Cu-AI)
 - [Provocări](Lab5-Provocari)
 
 **Laborator 6**
