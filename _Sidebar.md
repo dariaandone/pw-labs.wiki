@@ -53,7 +53,6 @@
 - [1. Flexbox](Lab6.1-Flexbox)
 - [2. Grid](Lab6.2-Grid)
 - [3. Responsive](Lab6.3-Responsive)
-- [4. Cu AI](Lab6.4-Cu-AI)
 - [Provocări](Lab6-Provocari)
 
 **Laborator 7**

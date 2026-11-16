@@ -87,12 +87,16 @@ Pe ecrane late (peste 900 de pixeli), afișați pagina principală pe două colo
     #oferta ul {
         flex-direction: column;
     }
+
+    #oferta li {
+        flex: 0 0 auto;
+    }
 }
 ```
 
 Fiecare șir de caractere din `grid-template-areas` e un rând, iar fiecare cuvânt, o celulă. Un nume repetat întinde zona peste mai multe celule. `main > p` înseamnă „paragrafele care sunt copii **direcți** ai lui `main`”.
 
-Dacă ați adăugat secțiunea de evenimente în pagina 4, dați-i și ei o zonă.
+De ce e nevoie de `#oferta li { flex: 0 0 auto; }`? În Laboratorul 6.1, cardurile au `flex: 1 1 200px`. Când direcția devine `column`, `flex-basis` nu mai înseamnă lățime, ci **înălțime**: fiecare card ar avea 200 de pixeli înălțime. Cu `flex: 0 0 auto`, cardurile își iau înălțimea după conținut.
 
 </details>
 
