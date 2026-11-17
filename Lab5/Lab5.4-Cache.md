@@ -87,7 +87,7 @@ Comportamentul exact diferă puțin de la un browser la altul, dar ideea e aceea
 
 </details>
 
-Acum apăsați **Ctrl+F5** (pe Mac, **Cmd+Shift+R**). Această reîncărcare forțată ignoră cache-ul și cere din nou toate fișierele. Fundalul se schimbă, iar în jurnal apare `stil.css` cu `200`.
+Acum apăsați **Ctrl+F5**. Această reîncărcare forțată ignoră cache-ul și cere din nou toate fișierele. Fundalul se schimbă, iar în jurnal apare `stil.css` cu `200`.
 
 Puneți la loc culoarea `#fdf8f2`.
 
@@ -99,7 +99,7 @@ Vizitatorii nu știu de Ctrl+F5. Dacă schimbați CSS-ul pe un site real, unii a
 <link rel="stylesheet" href="css/stil.css?v=2">
 ```
 
-Pentru browser, `stil.css?v=2` e altă adresă decât `stil.css`, deci nu are nimic în cache și cere fișierul. Nginx ignoră partea de după `?` și trimite același `stil.css`. La următoarea modificare, scrieți `?v=3`.
+Pentru browser, `stil.css?v=2` e altă adresă decât `stil.css`, deci nu are nimic în cache și cere fișierul. Parametrii din URL, precum `?v=2`, nu fac parte din calea fișierului de pe disc. Nginx îi folosește pentru procesarea cererii HTTP, dar, în configurația noastră, servește același fișier `stil.css`. La următoarea modificare, scrieți `?v=3`.
 
 Încercați: schimbați din nou fundalul, adăugați `?v=2` în `index.html` și reîncărcați cu F5 simplu.
 

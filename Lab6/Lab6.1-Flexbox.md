@@ -1,7 +1,5 @@
 # 1. Flexbox
 
-Scrieți predicțiile înainte de fiecare modificare.
-
 **Obiectiv:** așezați elemente pe un rând, aliniați-le și lăsați-le să treacă pe rândul următor când nu mai încap.
 
 Până acum, elementele bloc s-au așezat unul sub altul. Pentru un meniu pe orizontală sau pentru carduri puse unul lângă altul aveți nevoie de un mod de așezare: **Flexbox**.
@@ -59,14 +57,14 @@ secundară │ │ Acasă │  │ Meniu │  │Contact│       │
 * `align-items` le aliniază **pe** axa secundară: sus, jos, la mijloc.
 * `flex-direction` alege axa principală: `row` (rând, implicit) sau `column` (coloană).
 
-Pe rând, încercați în `nav ul` fiecare dintre valorile de mai jos. Pentru fiecare, scrieți întâi predicția.
+Pe rând, încercați în `nav ul` fiecare dintre valorile de mai jos.
 
-| Adăugați | Predicția voastră | Ce s-a întâmplat |
-| -------- | ----------------- | ---------------- |
-| `justify-content: center;` | | |
-| `justify-content: flex-end;` | | |
-| `justify-content: space-between;` | | |
-| `flex-direction: column;` | | |
+| Adăugați | Ce s-a întâmplat |
+| -------- | ---------------- |
+| `justify-content: center;` | |
+| `justify-content: flex-end;` | |
+| `justify-content: space-between;` | |
+| `flex-direction: column;` | |
 
 Ștergeți-le pe toate după experiment.
 

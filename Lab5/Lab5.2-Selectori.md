@@ -1,7 +1,5 @@
 # 2. Selectori și cascada
 
-Scrieți predicțiile **înainte** de fiecare experiment.
-
 **Obiectiv:** alegeți precis elementele cărora li se aplică o regulă și înțelegeți ce regulă câștigă când mai multe se contrazic.
 
 ## 1. Selectorii de bază
@@ -71,8 +69,7 @@ Faceți la fel pentru celelalte două produse (și ștergeți virgulele dinainte
 
 ## 4. Cine câștigă?
 
-Când mai multe reguli setează aceeași proprietate pentru același element, se aplică una singură. Faceți experimentele de mai jos **la finalul** lui `stil.css`, pe rând. Pentru fiecare, scrieți întâi predicția.
-
+Când mai multe reguli setează aceeași proprietate pentru același element, se aplică una singură. Faceți experimentele de mai jos **la finalul** lui `stil.css`, pe rând.
 **Experimentul A**
 
 ```css

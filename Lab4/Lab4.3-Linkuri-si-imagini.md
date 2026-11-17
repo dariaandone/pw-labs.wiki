@@ -131,7 +131,7 @@ sudo tail -n 5 /var/log/nginx/access.log
 
 În locul imaginii apare textul din `alt` (și, în unele browsere, o pictogramă de imagine lipsă). În jurnal apare cererea pentru `/imagini/Cafea.svg`, cu codul `404`.
 
-Pe Linux, numele de fișiere țin cont de majuscule: `Cafea.svg` și `cafea.svg` sunt fișiere diferite. Pe Windows și pe Mac, de obicei, nu. De aceea un site care merge pe laptop poate avea imagini lipsă după ce îl puneți pe server.
+Pe Linux, numele de fișiere țin cont de majuscule: `Cafea.svg` și `cafea.svg` sunt fișiere diferite. Pe Windows, de obicei, nu. De aceea un site care merge pe laptop poate avea imagini lipsă după ce îl puneți pe server.
 
 Observați și că pentru o singură pagină, browserul a trimis **mai multe cereri**: una pentru HTML și câte una pentru fiecare imagine. Le vedeți în DevTools, fila **Network**.
 

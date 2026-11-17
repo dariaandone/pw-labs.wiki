@@ -146,7 +146,7 @@ Pe linia `listen` apare un cuvânt în plus după port. Căutați în documenta�
 
 ## Din browser (opțional)
 
-Calculatorul vostru nu știe ce adresă IP are `blog.local`. Pe internet, această traducere o face **DNS**. Local, o puteți face în fișierul `hosts` (`C:\Windows\System32\drivers\etc\hosts` pe Windows, deschis ca administrator; `/etc/hosts` pe Linux și macOS), adăugând:
+Calculatorul vostru nu știe ce adresă IP are `blog.local`. Pe internet, această traducere o face **DNS**. Local, o puteți face în fișierul `hosts` (`C:\Windows\System32\drivers\etc\hosts` pe Windows, deschis ca administrator; `/etc/hosts` pe Linux), adăugând:
 
 ```text
 IP   blog.local magazin.local

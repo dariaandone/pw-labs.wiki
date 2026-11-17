@@ -6,7 +6,7 @@ Majoritatea vizitatorilor unei cafenele de cartier deschid site-ul de pe telefon
 
 ## 1. Modul telefon din DevTools
 
-Deschideți DevTools (**F12**) și apăsați **Ctrl+Shift+M** (pe Mac, **Cmd+Shift+M**). Browserul simulează un ecran de telefon. Sus, alegeți un model de telefon din listă, de exemplu **iPhone SE** (375 de pixeli lățime). Alegeți un model anume, nu doar o lățime: numai așa browserul se poartă exact ca un telefon.
+Deschideți DevTools (**F12**) și apăsați **Ctrl+Shift+M**. Browserul simulează un ecran de telefon. Sus, alegeți un model de telefon din listă, de exemplu **iPhone SE** (375 de pixeli lățime). Alegeți un model anume, nu doar o lățime: numai așa browserul se poartă exact ca un telefon.
 
 **Predicție:** cum va arăta pagina principală pe un ecran de 375 de pixeli?
 

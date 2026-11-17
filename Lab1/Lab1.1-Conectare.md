@@ -13,7 +13,7 @@ Veți primi următoarele date:
 
 ## Varianta A: din terminal
 
-Puteți folosi **PowerShell** în Windows sau un terminal în Linux/macOS.
+Puteți folosi **PowerShell** în Windows sau un terminal în Linux.
 
 Executați:
 

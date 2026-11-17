@@ -104,7 +104,7 @@ Deschideți în browser `http://IP:PORT_SITE`. Ar trebui să vedeți pagina **Bo
 
 1. Conectați-vă la container din VS Code, cu **Remote-SSH**, ca în [Conectare](Lab1.1-Conectare).
 2. **File → Open Folder...** și alegeți `/home/student/site`.
-3. Modificați un fișier, salvați cu **Ctrl+S** (pe Mac, **Cmd+S**) și reîmprospătați browserul cu **F5**.
+3. Modificați un fișier, salvați cu **Ctrl+S** și reîmprospătați browserul cu **F5**.
 
 Ce găsiți în folder:
 

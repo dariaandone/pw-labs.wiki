@@ -253,7 +253,7 @@ Verificați, în ordine:
 
 1. Ați salvat fișierul? În VS Code, un punct alb pe fila fișierului înseamnă modificări nesalvate.
 2. Ați modificat fișierul din container (`/home/student/site`), nu o copie de pe laptop?
-3. Browserul a cerut fișierul din nou? Reîncărcați cu **Ctrl+F5** (Mac: **Cmd+Shift+R**). Vedeți [Lab 5.4](Lab5.4-Cache).
+3. Browserul a cerut fișierul din nou? Reîncărcați cu **Ctrl+F5**. Vedeți [Lab 5.4](Lab5.4-Cache).
 
 ### CSS-ul nu se aplică deloc
 
