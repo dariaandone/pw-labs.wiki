@@ -19,7 +19,7 @@ Telefoanele presupun că un site fără instrucțiuni speciale a fost făcut pen
 
 </details>
 
-## 2. Linia care lipsea
+## 2. Eticheta `viewport`
 
 Adăugați în `<head>`, pe **toate** paginile, sub `<meta charset="UTF-8">`:
 
@@ -31,7 +31,7 @@ Această linie îi spune telefonului: „lățimea paginii este lățimea ecranu
 
 Reîmprospătați în modul telefon. Textul are acum o mărime normală.
 
-## 3. Ce nu merge încă
+## 3. Probleme pe ecran mic
 
 Rămâneți la 375 de pixeli și parcurgeți cele trei pagini. Notați ce arată prost:
 

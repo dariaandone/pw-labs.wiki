@@ -24,7 +24,7 @@ flowchart TB
 
 Fundalul (`background-color`) acoperă conținutul și `padding`-ul, dar nu și `margin`-ul.
 
-## 2. Marginea misterioasă
+## 2. Marginea implicită a paginii
 
 Uitați-vă atent la antetul maro: între el și marginea ferestrei rămâne o bandă subțire, deschisă la culoare.
 

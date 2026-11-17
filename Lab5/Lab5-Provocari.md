@@ -1,8 +1,5 @@
 # Laborator 5: Provocări opționale
 
-> [!TIP]
-> Pentru fiecare provocare: formulați o predicție, faceți modificarea, verificați rezultatul în browser și în DevTools. Puteți folosi un AI pentru explicații, dar codul îl scrieți voi.
-
 ## 1. Paleta într-un singur loc
 
 Culoarea maro `#6b3e26` și celelalte apar de mai multe ori în `stil.css`. Dacă proprietarul vrea alt maro, trebuie să căutați fiecare apariție.

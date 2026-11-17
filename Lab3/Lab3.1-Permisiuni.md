@@ -107,7 +107,7 @@ Blocați? Deschideți indiciile pe rând și încercați din nou după fiecare. 
 </details>
 
 <details>
-<summary>Indiciul 2: raportul dispărut</summary>
+<summary>Indiciul 2: fișierul care nu se mai găsește</summary>
 
 În rezultatul lui `namei -l`, căutați folderul care nu are `x` pentru „ceilalți”. Fără `x`, `www-data` nu poate intra în folder, deci nu poate ajunge la fișier, oricare ar fi permisiunile fișierului.
 
@@ -145,7 +145,7 @@ Pentru raport, Nginx primește `Permission denied` chiar când încearcă să ve
 > [!TIP]
 > Când vedeți `403` și nu înțelegeți de ce, uitați-vă întâi în jurnalul de erori. Mesajul `Permission denied` înseamnă aproape mereu permisiuni greșite.
 
-## 6. Raportul dispărut
+## 6. Un fișier care nu se mai găsește
 
 Un coleg a publicat un raport:
 

@@ -1,8 +1,5 @@
 # Laborator 6: Provocări opționale
 
-> [!TIP]
-> Pentru fiecare provocare: formulați o predicție, faceți modificarea, verificați în modul telefon și pe desktop. Puteți folosi un AI pentru explicații, dar codul îl scrieți voi.
-
 ## 1. Antetul care rămâne sus
 
 Pe pagina principală, derulați în jos: antetul cu meniul dispare. Faceți ca antetul să rămână lipit de marginea de sus a ferestrei în timp ce derulați, fără să acopere conținutul la început.

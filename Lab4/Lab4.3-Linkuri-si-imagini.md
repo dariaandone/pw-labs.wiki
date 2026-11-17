@@ -116,7 +116,7 @@ Adăugați logo-ul deasupra listei de navigare, pe toate cele trei pagini.
 
 Apoi, în `index.html`, la finalul paginii, adăugați o secțiune **Galerie**, cu un `h2` și cele trei imagini: `cafea.svg`, `desert.svg` și `terasa.svg`. Scrieți voi textul `alt` al fiecăreia, după ce vă uitați la ea.
 
-## 7. Experiment: imaginea care lipsește
+## 7. Experiment: imagine cu calea greșită
 
 În `index.html`, scrieți greșit numele unei imagini, de exemplu `src="imagini/Cafea.svg"`, cu majusculă. Salvați.
 
@@ -139,7 +139,7 @@ Observați și că pentru o singură pagină, browserul a trimis **mai multe cer
 
 Corectați numele.
 
-## 8. Cine spune că e o imagine?
+## 8. Tipul fișierului (Content-Type)
 
 ```bash
 curl -I localhost/imagini/cafea.svg

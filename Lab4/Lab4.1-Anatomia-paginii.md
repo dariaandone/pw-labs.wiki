@@ -69,7 +69,7 @@ Această structură în formă de arbore se numește **DOM** (Document Object Mo
 
 > **Întrebare:** Unde apare textul din `<title>`? Căutați-l în browser înainte să citiți mai departe.
 
-## 4. Experiment: codificarea greșită
+## 4. Experiment: codificare incorectă
 
 În `<meta charset="UTF-8">`, înlocuiți `UTF-8` cu `ISO-8859-1`, o codificare veche, fără diacritice românești. Salvați.
 

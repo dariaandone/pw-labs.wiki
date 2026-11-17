@@ -185,7 +185,7 @@ Ce se întâmplă dacă ștergeți legătura din `sites-enabled`, dar păstrați
 
 3. Ce s-ar întâmpla dacă al doilea site ar folosi și el `listen 80`?
 
-## Regula de lucru cu configurația Nginx
+## Cum modificați configurația Nginx
 
 În laborator, după orice modificare a configurației Nginx:
 

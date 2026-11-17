@@ -1,8 +1,5 @@
 # Laborator 7: Provocări opționale
 
-> [!TIP]
-> Pentru fiecare provocare: formulați o predicție, faceți modificarea, verificați rezultatul în browser și în jurnalul Nginx. Puteți folosi un AI pentru explicații, dar codul îl scrieți voi.
-
 ## 1. Căutare în meniu
 
 Adăugați în `meniu.html`, deasupra tabelelor, un formular de căutare cu un singur câmp și un buton **Caută**. Formularul trimite datele la `meniu.html`.

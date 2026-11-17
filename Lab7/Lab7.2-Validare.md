@@ -61,7 +61,7 @@ Testați fiecare regulă cu o valoare greșită: 15 persoane, ora 22:00, telefon
 
 > **Întrebare:** cineva alege o dată din trecut, de exemplu de anul trecut. Puteți împiedica asta doar cu atributele de mai sus? De ce ar fi greu? (Răspunsul vine în laboratorul de JavaScript.)
 
-## 4. Experiment: ocoliți validarea din DevTools
+## 4. Experiment: dezactivați validarea din DevTools
 
 Clic dreapta pe câmpul **Nume** → **Inspect**. În arbore, faceți dublu-clic pe atributul `required` și ștergeți-l. Apăsați **Enter**.
 
@@ -76,7 +76,7 @@ Da. Validarea din browser e scrisă în pagină, iar pagina se află pe calculat
 
 </details>
 
-## 5. Experiment: ocoliți complet browserul
+## 5. Experiment: trimiteți cererea cu `curl`
 
 Nu e nevoie nici măcar de un browser. În terminal:
 

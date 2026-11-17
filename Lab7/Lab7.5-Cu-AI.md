@@ -23,7 +23,7 @@ Sunt începător: explică-mi de ce, nu doar ce să scriu,
 și nu-mi rescrie fișierele întregi.
 ```
 
-## 1. Cererea vagă
+## 1. O cerere scurtă către AI
 
 Deschideți asistentul AI și trimiteți, **fără** context:
 
@@ -61,7 +61,7 @@ Trimiteți formularul AI-ului cu trei seturi de date:
 
 Care treceți de browser? Comparați cu formularul vostru.
 
-## 4. Ce spune AI-ul despre siguranță
+## 4. Verificarea siguranței
 
 În aceeași conversație cu AI-ul, întrebați:
 
@@ -83,7 +83,7 @@ Citiți răspunsul cu atenție. Apoi comparați cu ce ați demonstrat în [pagin
 
 Ce rânduri din tabel s-au îmbunătățit? Care au rămas greșite, chiar dacă le-ați cerut explicit?
 
-## 6. Încheiere
+## 6. Concluzii
 
 Notați, în trei propoziții, ce poate face și ce nu poate face browserul pentru datele unui formular. Veți porni de la această notiță în laboratorul de PHP.
 

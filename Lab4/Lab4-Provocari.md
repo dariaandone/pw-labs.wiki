@@ -1,8 +1,5 @@
 # Laborator 4: Provocări opționale
 
-> [!TIP]
-> Pentru fiecare provocare: formulați o predicție, faceți modificarea, verificați rezultatul în browser sau cu `curl`. Puteți folosi un AI pentru explicații, dar codul îl scrieți voi.
-
 ## 1. Pagina 404 a cafenelei
 
 Când cineva greșește adresa, Nginx afișează pagina lui, albă, cu `404 Not Found`. Faceți o pagină `404.html` în stilul site-ului, cu un mesaj prietenos și un link spre pagina principală, apoi configurați Nginx să o folosească.

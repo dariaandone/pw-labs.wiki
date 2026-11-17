@@ -15,7 +15,7 @@ sudo mkdir -p /var/www/html/cautare
 echo '<h1>Rezultatele cautarii</h1>' | sudo tee /var/www/html/cautare/index.html
 ```
 
-## Atacați-vă propriul server
+## Trimiteți multe cereri deodată
 
 **Predicție:** dacă trimiteți 20 de cereri cât de repede posibil către `/cautare/`, câte vor primi `200`?
 
@@ -88,7 +88,7 @@ Dacă `nginx -t` afișează o eroare, corectați fișierul înainte de pasul urm
 sudo service nginx reload
 ```
 
-Repetați acum rafala de 20 de cereri de la „Atacați-vă propriul server" și comparați cu predicția voastră.
+Repetați acum rafala de 20 de cereri de la „Trimiteți multe cereri deodată" și comparați cu predicția voastră.
 
 Nginx măsoară rata la nivel de milisecunde: `2r/s` înseamnă o cerere la fiecare 500 ms. De aceea, într-o rafală trimisă cât de repede posibil, trece de obicei doar prima cerere, nu două.
 

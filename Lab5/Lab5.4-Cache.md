@@ -42,7 +42,7 @@ curl -I -H 'If-None-Match: "6adca36f-75d"' localhost/css/stil.css
 
 Modificați ceva în `stil.css`, salvați și repetați ultima comandă. Acum primiți `200`: fișierul s-a schimbat, deci și amprenta lui.
 
-## 2. Când browserul nici nu mai întreabă
+## 2. Cache-ul din browser
 
 Verificarea cu `304` costă totuși o cerere pentru fiecare fișier. Site-urile reale îi spun browserului: „păstrează fișierul o oră și nu mă mai întreba”.
 

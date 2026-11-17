@@ -67,7 +67,7 @@ Faceți la fel pentru celelalte două produse (și ștergeți virgulele dinainte
 }
 ```
 
-## 4. Cine câștigă?
+## 4. Care regulă se aplică?
 
 Când mai multe reguli setează aceeași proprietate pentru același element, se aplică una singură. Faceți experimentele de mai jos **la finalul** lui `stil.css`, pe rând.
 **Experimentul A**

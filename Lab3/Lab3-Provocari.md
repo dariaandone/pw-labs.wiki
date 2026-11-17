@@ -1,8 +1,5 @@
 # Laborator 3: Provocări opționale
 
-> [!TIP]
-> Pentru fiecare provocare: formulați o predicție, faceți modificarea, demonstrați rezultatul cu o comandă. Puteți folosi un AI pentru explicații, dar verificați comenzile înainte de a le executa.
-
 ## 1. Rafale permise
 
 Limita din [Lab 3.4](Lab3.4-Limitarea-cererilor) respinge și utilizatori obișnuiți: o pagină reală cere deodată HTML-ul, stilurile și imaginile, adică mai multe cereri în aceeași fracțiune de secundă.
@@ -91,7 +88,7 @@ Din browser primiți direct `403`, fără fereastra de parolă. Nginx verifică 
 
 </details>
 
-## 4. Fișierele ascunse
+## 4. Blocarea fișierelor ascunse
 
 Multe aplicații păstrează parole în fișiere care încep cu punct, de exemplu `.env`.
 
@@ -128,7 +125,7 @@ La final: `sudo rm /var/www/html/.env`
 
 </details>
 
-## 5. Colecția de coduri
+## 5. Coduri de răspuns
 
 Demonstrați, fiecare cu o singură comandă `curl`, câte un răspuns `401`, `403`, `404` și `429`. Pentru fiecare, explicați într-o propoziție cine l-a generat și de ce.
 
