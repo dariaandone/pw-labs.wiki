@@ -145,7 +145,7 @@ Pentru fiecare cerință faceți captura din coloana a treia. Unde scrie o coman
 
 | Nr. | Cerința | Captura pentru raport |
 | --- | --- | --- |
-| P1 | Toate datele primite sunt verificate pe server. La date greșite, utilizatorul vede ce anume e greșit. | Formularul de adăugare trimis cu date greșite, cu mesajele de eroare venite de la server. Înainte de trimitere, opriți verificările din browser: în DevTools, **Ctrl+Shift+P** → *Disable JavaScript* → **Enter**, apoi în **Elements** adăugați atributul `novalidate` la `<form>`. |
+| P1 | Toate datele primite sunt verificate pe server. La date greșite, utilizatorul vede ce anume e greșit. | Formularul de adăugare trimis cu date greșite, cu mesajele de eroare venite de la server. Opriți întâi verificările din browser, în această ordine:<br>1. Deschideți pagina cu formularul.<br>2. În DevTools, **Ctrl+Shift+P** → *Disable JavaScript* → **Enter**.<br>3. În **Elements**, adăugați atributul `novalidate` la `<form>`. Atributul se pierde la reîncărcarea paginii, deci adăugați-l chiar înainte de trimitere.<br>4. Completați date greșite și trimiteți formularul. |
 | P2 | Interogările SQL folosesc instrucțiuni pregătite (*prepared statements*). Nicio valoare primită nu e lipită direct în textul unei interogări. | Nu se cere captură. Puneți în raport, sub formă de text, o interogare din codul vostru care primește o valoare de la utilizator. |
 | P3 | Tot ce vine de la utilizator sau din baza de date e trecut prin `htmlspecialchars()` la afișare, inclusiv în atributul `value` al câmpurilor din formulare. | Browserul, cu lista în care ați adăugat o înregistrare cu numele `<b>test</b>`. Trebuie să apară exact textul `<b>test</b>`, nu cuvântul *test* îngroșat. |
 | P4 | Paginile de administrare verifică sesiunea și se opresc imediat dacă utilizatorul nu e autentificat. | Rezultatul comenzii `curl -i -H "Host: app-popescu.local" localhost/admin/adauga.php`, fără să fiți autentificați. Trebuie să se vadă redirecționarea spre pagina de login (`302` și `Location:`) și niciun conținut din pagina de administrare. |
@@ -158,6 +158,7 @@ Pentru fiecare cerință faceți captura din coloana a treia. Unde scrie o coman
 | H2 | HTML semantic: `header`, `nav`, `main`, `footer`, titluri în ordine, etichete `label` pentru toate câmpurile. | Nu se cere captură. Puneți în raport, sub formă de text, HTML-ul primit de browser pentru pagina cu lista (**Ctrl+U** în browser), până la primele două înregistrări. |
 | H3 | Un singur fișier CSS, scris de voi. Fără Bootstrap, Tailwind sau alte biblioteci CSS, inclusiv biblioteci de iconuri (de exemplu Font Awesome). Sunt permise un font extern, de exemplu din Google Fonts, și iconuri ca imagini SVG. | Rezultatul comenzii `find /var/www/app-popescu.local -name "*.css" -o -name "*.js"`. |
 | H4 | Paginile se citesc ușor pe telefon (verificat în DevTools, la 375 px lățime). | Browserul, cu DevTools în modul telefon (**Ctrl+Shift+M**), la 375 px lățime, pe pagina cu lista. |
+| H5 | Aplicația are un aspect unitar și îngrijit: aceleași culori și fonturi pe toate paginile, spații egale între elemente, butoane și câmpuri stilizate (nu cele implicite ale browserului), stare vizibilă la trecerea cu mouse-ul și la selectare (`:hover`, `:focus`), mesajele de eroare și de succes evidențiate prin culoare. | Două pagini diferite ale aplicației, una lângă alta: lista și formularul de adăugare. |
 
 ### JavaScript
 
@@ -205,7 +206,7 @@ Fiecare student își prezintă aplicația în laborator, pe laptopul lui.
 | Baza de date | D1–D4 | 15 |
 | Funcționalitatea | F1–F6 | 25 |
 | Securitatea | P1–P4 | 15 |
-| Interfața | H1–H4 | 10 |
+| Interfața | H1–H5 | 10 |
 | JavaScript | J1–J3 | 10 |
 | Raportul | secțiunile 1–7 | 5 |
 | Prezentarea | în laborator | 10 |
