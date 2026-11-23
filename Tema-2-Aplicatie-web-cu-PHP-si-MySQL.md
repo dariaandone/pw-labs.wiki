@@ -10,7 +10,7 @@ Construiți o aplicație web completă, cu un subiect ales de voi, și o puneți
 | Unde rulează | pe mașina virtuală din Tema 1, cu Nginx |
 | Ce predați | un raport PDF + o arhivă ZIP cu codul și baza de date |
 | Unde predați | prin e-mail, la dariaandone03@gmail.com |
-| Termen | - |
+| Termen | 14 ianuarie, ora 23:59 |
 | Prezentarea | obligatorie, în laborator |
 | Pondere | 20% din nota finală |
 
