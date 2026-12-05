@@ -285,7 +285,7 @@ sudo chown -R student:student ~/site
 
 ### `405 Not Allowed` la trimiterea formularului
 
-Formularul are `method="post"`, iar Nginx, ca server static, nu acceptă POST pentru un fișier. E normal până la laboratorul de PHP. Vedeți [Lab 7.3](Lab7.3-GET-si-POST).
+Formularul are `method="post"`, iar Nginx, ca server static, nu acceptă POST pentru un fișier. E normal până la laboratorul de PHP. Vedeți [Lab 7.3](Lab7.3-GET-si-POST). Din Laboratorul 8, verificați că `action` duce la un fișier `.php`, nu `.html`.
 
 ### Pe telefon, pagina apare micșorată
 
@@ -296,3 +296,54 @@ Lipsește `<meta name="viewport" content="width=device-width, initial-scale=1">`
 * `Could not get lock /var/lib/dpkg/lock`: altă instalare rulează în același timp. Așteptați un minut și rulați din nou comanda.
 * `curl: (6) Could not resolve host`: containerul nu are acces la internet. Chemați profesorul.
 * `nginx: [emerg]`: citiți mesajul, apoi chemați profesorul; scriptul ar fi trebuit să funcționeze pe un container nou.
+
+## PHP
+
+### Browserul descarcă fișierul `.php` sau afișează codul
+
+Nginx nu trimite fișierele `.php` la PHP-FPM: lipsește blocul `location ~ \.php$` sau nu s-a făcut `reload`. Verificați cu `sudo nginx -T | grep -A3 "location ~"`. Vedeți [Lab 8.1](Lab8.1-PHP-pe-server). Până rezolvați, oricine poate citi codul vostru.
+
+### `502 Bad Gateway` la paginile `.php`
+
+PHP-FPM nu rulează. Paginile `.html` și imaginile merg, doar cele `.php` dau eroare. Containerul nu are `systemd`, deci după o repornire PHP-FPM trebuie pornit de mână:
+
+```bash
+sudo service php8.3-fpm start
+```
+
+### Pagină goală sau `500 Internal Server Error`
+
+Eroare în codul PHP. Browserul nu o afișează intenționat; o găsiți în jurnal:
+
+```bash
+sudo tail -n 5 /var/log/nginx/error.log
+```
+
+* `Parse error: syntax error, unexpected ...`: o greșeală de scriere. Lipsește de obicei un `;`, o paranteză sau o ghilimea pe linia indicată **sau pe cea de dinainte**. Verificați fără browser: `php -l fisier.php`.
+* `Failed opening required '...'`: calea din `require` e greșită. Din folderul `admin/`, căile spre `parti/` încep cu `../`.
+* `Call to undefined function`: numele funcției e scris greșit sau lipsește `require 'parti/functii.php';`.
+* `Allowed memory size ... exhausted`: programul încarcă prea multe date în memorie. Vedeți [Lab 10.4](Lab10.4-Limitele-fisierelor).
+
+### `Warning: Undefined variable` sau `Undefined array key` în jurnal
+
+Folosiți o variabilă care nu a fost creată sau o cheie care nu există în tablou. Pentru `$_GET`, `$_POST` și `$_COOKIE`, folosiți `?? ''`: `$_GET['q'] ?? ''`. Dacă variabila e `$titlu` sau `$pagina`, pagina nu le-a stabilit înainte de `require 'parti/antet.php'`.
+
+### `fopen(...): Failed to open stream: Permission denied`
+
+Codul PHP rulează ca `www-data`, care nu are voie să scrie acolo. Nu dați `chmod 777` folderului site-ului. Datele stau în `~/date`, cu grupul `www-data` și permisiunile `770`. Vedeți [Lab 9.4](Lab9.4-Salvarea-rezervarilor).
+
+### Ora afișată de PHP e cu 2-3 ore în urmă
+
+Serverul lucrează în UTC. Lipsește `date_default_timezone_set('Europe/Bucharest');` sau fișierul care îl conține nu e inclus. Vedeți [Lab 8.2](Lab8.2-Primele-instructiuni).
+
+### Căutarea nu găsește produsele care încep cu textul căutat
+
+`mb_stripos` întoarce `0` când textul e găsit chiar la început, iar `if (0)` e fals. Comparați cu `!== false`. Vedeți [Lab 9.1](Lab9.1-Datele-formularului).
+
+### Autentificarea nu reușește niciodată, deși parola e corectă
+
+Hash-ul din `parti/config.php` e scris între ghilimele **duble**, iar PHP a înlocuit `$2y`, `$10`... ca variabile. Folosiți ghilimele simple. Sau hash-ul a fost copiat incomplet: trebuie să aibă 60 de caractere.
+
+### După autentificare, panoul trimite tot la `login.php`
+
+Sesiunea nu se păstrează. Verificați în DevTools → **Application → Cookies** dacă există `PHPSESSID`. Fiecare pagină de administrare trebuie să pornească sesiunea (prin `doar-admin.php` sau `pornesteSesiunea()`) înainte să folosească `$_SESSION`.

@@ -127,6 +127,32 @@ Această pagină este o **fișă de referință** pentru comenzile folosite în 
 | `/var/log/apache2/access.log`                  | Cererile primite de Apache                 |
 | `/var/log/apache2/error.log`                   | Erorile raportate de Apache                |
 
+## PHP
+
+| Comandă                                   | Ce face                                                  |
+| ----------------------------------------- | -------------------------------------------------------- |
+| `php -v`                                  | Afișează versiunea PHP                                   |
+| `php -r 'echo 2 + 3;'`                    | Rulează o bucată de cod PHP direct din terminal          |
+| `php -l fisier.php`                       | Verifică dacă fișierul are greșeli de scriere, fără să-l ruleze |
+| `sudo service php8.3-fpm start`           | Pornește PHP-FPM (după `502 Bad Gateway`)                |
+| `sudo service php8.3-fpm restart`         | Repornește PHP-FPM                                       |
+| `sudo tail -f /var/log/nginx/error.log`   | Urmărește erorile PHP pe măsură ce apar. Ieșire cu `Ctrl+C` |
+| `curl -d "nume=Ana&ora=18:00" URL`        | Trimite date cu POST, ca un formular                     |
+| `curl -b "nume=Ana" URL`                  | Trimite un cookie                                        |
+| `curl -i URL`                             | Afișează și antetele răspunsului: cod, `Location`, `Set-Cookie` |
+| `php -r 'echo password_hash("PAROLA", PASSWORD_DEFAULT), "\n";'` | Generează hash-ul unei parole       |
+| `sudo ls -l /var/lib/php/sessions/`       | Fișierele sesiunilor PHP                                 |
+
+## Fișiere și foldere PHP
+
+| Cale                               | Ce conține                                           |
+| ---------------------------------- | ---------------------------------------------------- |
+| `/run/php/php8.3-fpm.sock`         | Socketul prin care Nginx trimite cererile la PHP-FPM |
+| `/etc/php/8.3/fpm/php.ini`         | Setările PHP pentru site (de exemplu `memory_limit`) |
+| `/var/lib/php/sessions/`           | Datele sesiunilor, câte un fișier `sess_...`        |
+| `~/site/parti/`                    | Părțile comune ale paginilor (Laboratorul 8)         |
+| `~/date/rezervari.csv`             | Rezervările, în afara site-ului (Laboratorul 9)      |
+
 ## SSH
 
 | Comandă                         | Ce face                                                |

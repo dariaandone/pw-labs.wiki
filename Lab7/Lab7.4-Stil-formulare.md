@@ -184,4 +184,4 @@ Puteți adăuga linia în regula `form` existentă.
 * De ce nu ștergeți `outline` fără să puneți altceva în loc?
 * Ce diferență este între `:invalid` și `:user-invalid`?
 
-**Pasul următor:** [5. Cu AI: formularul generat](Lab7.5-Cu-AI)
+**Pasul următor:** [Provocări opționale](Lab7-Provocari)

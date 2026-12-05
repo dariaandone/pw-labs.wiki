@@ -62,8 +62,34 @@
 - [2. Validare](Lab7.2-Validare)
 - [3. GET și POST](Lab7.3-GET-si-POST)
 - [4. Stil pentru formulare](Lab7.4-Stil-formulare)
-- [5. Cu AI](Lab7.5-Cu-AI)
 - [Provocări](Lab7-Provocari)
+
+**Laborator 8**
+
+- [Pregătire](Lab8.0-Pregatire)
+- [1. PHP pe server](Lab8.1-PHP-pe-server)
+- [2. Primele instrucțiuni](Lab8.2-Primele-instructiuni)
+- [3. Tablouri și bucle](Lab8.3-Tablouri-si-bucle)
+- [4. Include și funcții](Lab8.4-Include-si-functii)
+- [Provocări](Lab8-Provocari)
+
+**Laborator 9**
+
+- [Pregătire](Lab9.0-Pregatire)
+- [1. Datele formularului](Lab9.1-Datele-formularului)
+- [2. Afișarea sigură a datelor (XSS)](Lab9.2-XSS)
+- [3. Validare pe server](Lab9.3-Validare-pe-server)
+- [4. Salvarea rezervărilor](Lab9.4-Salvarea-rezervarilor)
+- [Provocări](Lab9-Provocari)
+
+**Laborator 10**
+
+- [Pregătire](Lab10.0-Pregatire)
+- [1. Panoul de administrare](Lab10.1-Panoul-de-administrare)
+- [2. Cookie-uri](Lab10.2-Cookie-uri)
+- [3. Sesiuni și autentificare](Lab10.3-Sesiuni-si-autentificare)
+- [4. Limitele unui fișier](Lab10.4-Limitele-fisierelor)
+- [Provocări](Lab10-Provocari)
 
 **Resurse**
 
