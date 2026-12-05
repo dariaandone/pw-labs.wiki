@@ -17,7 +17,7 @@ Tema are trei părți:
 2. **Partea B**, doar cu cerințe: configurați Nginx cu două site-uri. Aici nu primiți comenzile; folosiți ce ați învățat în cadrul laboratorului.
 3. **Partea C**, experimente: faceți o predicție, o verificați și explicați rezultatul.
 
-**Nu ștergeți mașina virtuală după ce predați tema.** Este serverul pe care veți lucra la Tema 2 (HTML și CSS) și la Tema 3 (PHP și MySQL).
+**Nu ștergeți mașina virtuală după ce predați tema.** Este serverul pe care veți lucra la Tema 2, aplicația web cu PHP și MySQL.
 
 
 ## Datele voastre personale

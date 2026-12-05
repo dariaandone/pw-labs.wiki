@@ -1,6 +1,7 @@
 **Teme**
 
-- 🔴 **[Tema 1: Propriul server web (NOU)](Tema-1-Propriul-server-web-folosind-Nginx)**
+- [Tema 1: Propriul server web](Tema-1-Propriul-server-web-folosind-Nginx)
+- 🔴 **[Tema 2: Aplicație web cu PHP și MySQL (NOU)](Tema-2-Aplicatie-web-cu-PHP-si-MySQL)**
 
 **Laborator 1**
 
