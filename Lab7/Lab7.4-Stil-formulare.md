@@ -185,3 +185,5 @@ Puteți adăuga linia în regula `form` existentă.
 * Ce diferență este între `:invalid` și `:user-invalid`?
 
 **Pasul următor:** [Provocări opționale](Lab7-Provocari)
+
+**Laboratorul următor:** [Laborator 8: Pregătire](Lab8.0-Pregatire)

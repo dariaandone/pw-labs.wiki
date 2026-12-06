@@ -305,3 +305,5 @@ Dar unde e rezervarea? Nicăieri: `multumim.php` nu citește datele primite. Ast
 * Câte fișiere modificați acum ca să adăugați o pagină nouă în meniu?
 
 **Pasul următor:** [Provocări opționale](Lab8-Provocari)
+
+**Laboratorul următor:** [Laborator 9: Pregătire](Lab9.0-Pregatire)

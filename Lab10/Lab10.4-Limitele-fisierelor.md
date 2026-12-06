@@ -119,3 +119,5 @@ Validarea, `e()`, sesiunile și Post/Redirect/Get nu depind de locul unde stau d
 * Ce părți ale aplicației nu se schimbă când trecem la MySQL?
 
 **Pasul următor:** [Provocări opționale](Lab10-Provocari)
+
+**Laboratorul următor:** [Laborator 11: Pregătire](Lab11.0-Pregatire)

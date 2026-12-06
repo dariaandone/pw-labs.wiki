@@ -290,3 +290,5 @@ Semnul de întrebare din [Laboratorul 7](Lab7.3-GET-si-POST) are acum un răspun
 * Ce problemă rezolvă Post/Redirect/Get?
 
 **Pasul următor:** [Provocări opționale](Lab9-Provocari)
+
+**Laboratorul următor:** [Laborator 10: Pregătire](Lab10.0-Pregatire)

@@ -347,3 +347,137 @@ Hash-ul din `parti/config.php` e scris între ghilimele **duble**, iar PHP a în
 ### După autentificare, panoul trimite tot la `login.php`
 
 Sesiunea nu se păstrează. Verificați în DevTools → **Application → Cookies** dacă există `PHPSESSID`. Fiecare pagină de administrare trebuie să pornească sesiunea (prin `doar-admin.php` sau `pornesteSesiunea()`) înainte să folosească `$_SESSION`.
+
+## MySQL
+
+### `ERROR 2002 (HY000): Can't connect to local MySQL server through socket`
+
+Serverul MySQL nu rulează. Containerul nu are `systemd`, deci după o repornire MySQL trebuie pornit de mână:
+
+```bash
+sudo service mysql start
+```
+
+Dacă la final apare `(13)` în loc de `(2)`, serverul rulează, dar folderul socketului e închis: `sudo chmod 755 /var/run/mysqld`.
+
+### `ERROR 1698 (28000): Access denied for user 'root'@'localhost'`
+
+Ați scris `mysql -u root` sau `mysql` fără `sudo`. Pe Ubuntu, `root` din MySQL intră doar prin `sudo mysql`. Vedeți [Lab 11.1](Lab11.1-Serverul-MySQL).
+
+### `ERROR 1045 (28000): Access denied for user 'boabe_app'@'localhost'`
+
+Parola e greșită sau utilizatorul nu există. Verificați, ca administrator: `sudo mysql -e "SELECT user, host FROM mysql.user"`. Vedeți [Lab 14.3](Lab14.3-Utilizatorul-aplicatiei).
+
+### Promptul devine `->` și nu se întâmplă nimic
+
+Lipsește `;` de la sfârșitul comenzii. Scrieți `;` și apăsați **Enter**. Dacă promptul e `'>` sau `">`, ați deschis o ghilimea și nu ați închis-o: scrieți ghilimeaua, apoi `\c` ca să renunțați la comandă.
+
+### `ERROR 1046 (3D000): No database selected`
+
+Nu ați ales baza de date. Scrieți `USE cafenea;` sau intrați direct cu `sudo mysql cafenea`.
+
+### `ERROR 1064 (42000): You have an error in your SQL syntax`
+
+O greșeală de scriere. Mesajul continuă cu `near '...'`: greșeala e chiar **înainte** de textul citat. De obicei lipsește o virgulă între coloane, o ghilimea sau o paranteză, sau e o virgulă în plus înaintea parantezei de final.
+
+### `ERROR 1062 (23000): Duplicate entry`
+
+Valoarea există deja într-o coloană `PRIMARY KEY` sau `UNIQUE`. Textul se compară fără să țină cont de majuscule și diacritice: `'cafea'` = `'Cafea'`.
+
+### `ERROR 1452` sau `ERROR 1451`: `a foreign key constraint fails`
+
+* `1452`, *child row*: valoarea din cheia străină nu există în celălalt tabel (de exemplu, o categorie inexistentă).
+* `1451`, *parent row*: încercați să ștergeți un rând de care depind alte rânduri. Vedeți [Lab 13.4](Lab13.4-Stergerea-unei-categorii).
+
+### `ERROR 1290`: `--secure-file-priv`
+
+Serverul citește fișiere doar din `/var/lib/mysql-files/`. Copiați fișierul acolo cu `sudo cp`. Vedeți [Lab 12.1](Lab12.1-Importul-rezervarilor).
+
+### `ERROR 1055`: `isn't in GROUP BY` sau `only_full_group_by`
+
+Lângă `GROUP BY`, în `SELECT` pot sta doar coloanele după care grupați și funcțiile de agregare (`COUNT`, `SUM`...). Vedeți [Lab 12.4](Lab12.4-Totaluri).
+
+### `ERROR 1396 (HY000): Operation CREATE USER failed`
+
+Utilizatorul există deja, de exemplu pentru că ați rulat comanda a doua oară. Dacă vreți să-l refaceți: `DROP USER 'boabe_app'@'localhost';`, apoi din nou `CREATE USER` și `GRANT`.
+
+### `ERROR 1205: Lock wait timeout exceeded`
+
+Alt terminal are o tranzacție deschisă, care a modificat același rând. Terminați-o acolo cu `COMMIT` sau `ROLLBACK`. Vedeți [Lab 14.2](Lab14.2-Doi-oameni-deodata).
+
+### Diacriticele apar stricate în MySQL
+
+În loc de `vișine` apare `viÈ™ine` sau `vi?ine`. Clientul `mysql` a trimis textul în altă codificare decât UTF-8. Scriptul de pregătire creează `/etc/mysql/conf.d/romana.cnf`, care rezolvă problema. Verificați:
+
+```sql
+SELECT @@character_set_client;
+```
+
+Trebuie să apară `utf8mb4`. Dacă nu, rulați din nou scriptul de pregătire. Rândurile scrise greșit rămân greșite: modificați-le cu `UPDATE` după ce ați rezolvat setarea.
+
+### Ora din `NOW()` e cu 2-3 ore în urmă
+
+Serverul MySQL din container lucrează în UTC, ca PHP înainte de `date_default_timezone_set` ([Lab 8.2](Lab8.2-Primele-instructiuni)). Pentru sesiunea curentă: `SET time_zone = '+02:00';` iarna sau `'+03:00'` vara. Numele `'Europe/Bucharest'` dă eroarea `1298`, pentru că serverul din container nu are instalată lista fusurilor orare.
+
+## PHP și MySQL
+
+### `503` și „Site-ul nu este disponibil acum”
+
+`db()` nu s-a putut conecta la MySQL. Cauza exactă e în jurnal (`sudo tail -n 5 /var/log/nginx/error.log`):
+
+* `[2002] No such file or directory`: MySQL e oprit. `sudo service mysql start`.
+* `[1045] Access denied`: parola din `parti/config.php` nu e cea a utilizatorului `boabe_app`.
+* `[1049] Unknown database`: baza `cafenea` nu există. Rulați scriptul de pregătire.
+
+### `Uncaught PDOException: SQLSTATE[...]` în jurnal, `500` în browser
+
+Comanda SQL are o greșeală sau încalcă o regulă a tabelului. Numărul de după `SQLSTATE` e eroarea MySQL, aceeași ca în terminal: `1064` sintaxă, `1062` valoare dublă, `1451`/`1452` cheie străină. Copiați comanda în `sudo mysql cafenea`, cu valori puse de mână, și vedeți ce spune MySQL.
+
+### `SQLSTATE[HY093]: Invalid parameter number`
+
+Locurile libere din `prepare` (`:nume`) nu se potrivesc cu cheile din `execute(['nume' => ...])`: lipsește una, are alt nume sau e în plus. Cheile se scriu fără `:`.
+
+### `/parti/config.php` sau `/inc/db.php` răspunde cu `200`
+
+Blocul `location /parti/ { deny all; }` nu se aplică fișierelor `.php`, pentru că `location ~ \.php$` are prioritate. Scrieți `location ^~ /parti/`. Vedeți [Lab 15.4](Lab15.4-Erori-si-fisiere-ascunse).
+
+### Prețurile apar ca `10.00 lei`
+
+`DECIMAL` vine din MySQL ca text. Funcția `pret()` din [Lab 15.2](Lab15.2-Meniul-din-baza-de-date) îl formatează.
+
+### Mesajul de după salvare nu apare sau apare de două ori
+
+Mesajul trece prin sesiune: `seteazaMesaj()` înainte de `header('Location: ...')`, `preiaMesaj()` o singură dată, pe pagina de destinație, după `doar-admin.php`. Vedeți [Lab 17.1](Lab17.1-Lista-produselor).
+
+### Formularul de modificare salvează un produs nou sau pe altul
+
+`UPDATE` fără `WHERE id = :id` sau cu `id`-ul greșit. Formularul trebuie să se trimită la aceeași adresă, cu `?id=` (fără `action`). Vedeți [Lab 17.3](Lab17.3-Modificarea).
+
+## JavaScript
+
+### Nu se întâmplă nimic, iar în consolă nu e nicio eroare
+
+* Fișierul nu e legat sau e legat greșit: în **Network**, `site.js` trebuie să apară cu `200`. Un `404` înseamnă o cale greșită în `src`.
+* Browserul folosește o copie veche a fișierului: **Ctrl+F5** ([Lab 5.4](Lab5.4-Cache)).
+* Condiția `if (element)` e falsă: `querySelector` nu găsește elementul. Verificați `id`-ul sau clasa în **Elements**.
+
+### `Uncaught TypeError: Cannot read properties of null`
+
+`querySelector` a întors `null`, iar codul folosește rezultatul. Cauze: selectorul e greșit, elementul nu există pe pagina curentă (lipsește verificarea `if`) sau scriptul rulează înaintea paginii (lipsește `defer`). Vedeți [Lab 19.2](Lab19.2-Primul-fisier-JavaScript).
+
+### `Uncaught ReferenceError: ... is not defined`
+
+Numele unei variabile sau funcții e scris greșit sau variabila e folosită în afara blocului în care a fost creată cu `const`/`let`.
+
+### Formularul pleacă la server, deși JavaScript-ul a găsit erori
+
+Lipsește `eveniment.preventDefault()` în funcția pentru `submit` sau o eroare JavaScript a oprit funcția înainte de el (uitați-vă în consolă, cu **Preserve log** bifat, pentru că pagina se schimbă). Vedeți [Lab 20.3](Lab20.3-Validarea-la-trimitere).
+
+### `SyntaxError: Unexpected token '<', "<!DOCTYPE "... is not valid JSON`
+
+`fetch` a primit HTML în loc de JSON: o pagină de eroare, pagina de autentificare după o redirecționare sau un mesaj PHP. Deschideți cererea în **Network** → **Response** ca să vedeți ce a trimis serverul. Vedeți [Lab 22.4](Lab22.4-Disponibilitatea-din-panou).
+
+### `fetch` nu raportează eroarea, deși serverul a răspuns cu `404` sau `500`
+
+`fetch` dă eroare doar când nu primește niciun răspuns. Verificați `raspuns.ok`. Vedeți [Lab 22.3](Lab22.3-Cand-ceva-nu-merge).
+

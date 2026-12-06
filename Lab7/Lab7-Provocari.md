@@ -62,3 +62,5 @@ La câmpul **Ocazie**, vizitatorul poate alege doar din trei variante. Transform
 </details>
 
 **Înapoi la:** [Pagina principală](Home)
+
+**Laboratorul următor:** [Laborator 8: Pregătire](Lab8.0-Pregatire)

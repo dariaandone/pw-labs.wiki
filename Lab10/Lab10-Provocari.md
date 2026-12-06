@@ -77,3 +77,5 @@ Nu Nginx trimite fișierul, ci programul PHP, după ce a verificat sesiunea. `Co
 </details>
 
 **Înapoi la:** [Pagina principală](Home)
+
+**Laboratorul următor:** [Laborator 11: Pregătire](Lab11.0-Pregatire)

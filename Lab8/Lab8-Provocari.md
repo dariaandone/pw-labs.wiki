@@ -114,3 +114,5 @@ Nginx păstrează codul `404` și trimite conținutul paginii voastre.
 </details>
 
 **Înapoi la:** [Pagina principală](Home)
+
+**Laboratorul următor:** [Laborator 9: Pregătire](Lab9.0-Pregatire)

@@ -82,3 +82,5 @@ Pentru butoanele radio și listă: `checked` și `selected` doar pe opțiunea al
 </details>
 
 **Înapoi la:** [Pagina principală](Home)
+
+**Laboratorul următor:** [Laborator 10: Pregătire](Lab10.0-Pregatire)
