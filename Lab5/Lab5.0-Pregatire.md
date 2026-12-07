@@ -49,9 +49,9 @@ Partea importantă, fără fișierele site-ului:
 sudo apt-get update
 sudo apt-get install -y nginx
 mkdir -p ~/site
-# ... aici scriptul creează fișierele site-ului ...
+# ... aici scriptul creeaza fisierele site-ului ...
 chmod o+x ~
-sudo tee /etc/nginx/sites-available/default  # scrie configurația de mai jos
+sudo tee /etc/nginx/sites-available/default  # scrie configuratia de mai jos
 sudo nginx -t
 sudo service nginx restart
 ```

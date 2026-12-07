@@ -37,7 +37,7 @@ Valoarea se numește **cookie**. Serverul o trimite în antetul `Set-Cookie`, br
 În `rezerva.php`, chiar înainte de `header('Location: multumim.php');`:
 
 ```php
-// Lab 10: ținem minte numele vizitatorului 30 de zile, ca să-l salutăm
+// Lab 10: tinem minte numele vizitatorului 30 de zile, ca sa-l salutam
 setcookie('nume', $nume, time() + 30 * 24 * 3600);
 ```
 

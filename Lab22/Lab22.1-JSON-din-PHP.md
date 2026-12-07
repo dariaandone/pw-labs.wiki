@@ -38,11 +38,11 @@ Creați folderul `api` și fișierul `api/ocupare.php`:
 
 ```php
 <?php
-// Lab 22: câte locuri sunt ocupate și câte libere într-o zi, ca JSON.
+// Lab 22: cate locuri sunt ocupate si cate libere intr-o zi, ca JSON.
 // Folosire: /api/ocupare.php?zi=2026-12-24
 require '../parti/functii.php';
 
-// Câte persoane încap în fiecare zonă
+// Cate persoane incap in fiecare zona
 const LOCURI = ['interior' => 30, 'terasa' => 20];
 
 header('Content-Type: application/json; charset=utf-8');

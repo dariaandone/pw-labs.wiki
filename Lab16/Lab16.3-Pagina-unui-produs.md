@@ -25,7 +25,7 @@ Creați `produs.php`:
 <?php
 require 'parti/functii.php';
 
-// Lab 16: un singur produs, după id-ul din adresă: produs.php?id=3
+// Lab 16: un singur produs, dupa id-ul din adresa: produs.php?id=3
 $id = $_GET['id'] ?? '';
 
 $produs = false;
@@ -40,7 +40,7 @@ if (ctype_digit($id)) {
     $produs = $cerere->fetch();
 }
 
-// Niciun produs cu acest id: pagina nu există
+// Niciun produs cu acest id: pagina nu exista
 if ($produs === false) {
     http_response_code(404);
     $titlu = 'Produs inexistent | Boabe';

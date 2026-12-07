@@ -48,7 +48,7 @@ Creați `parti/config.php` și lipiți hash-ul **vostru**:
 ```php
 <?php
 // Hash-ul parolei de administrator, generat cu password_hash().
-// Ghilimele simple: în ghilimele duble, PHP ar încerca să înlocuiască $2y, $10... ca variabile.
+// Ghilimele simple: in ghilimele duble, PHP ar incerca sa inlocuiasca $2y, $10... ca variabile.
 const PAROLA_ADMIN = 'LIPITI-AICI-HASH-UL';
 ```
 
@@ -62,7 +62,7 @@ const PAROLA_ADMIN = 'LIPITI-AICI-HASH-UL';
 În `parti/functii.php`:
 
 ```php
-// Lab 10: pornește sesiunea
+// Lab 10: porneste sesiunea
 function pornesteSesiunea()
 {
     session_start();
@@ -129,7 +129,7 @@ Creați `parti/doar-admin.php`:
 
 ```php
 <?php
-// Se include la începutul fiecărei pagini de administrare.
+// Se include la inceputul fiecarei pagini de administrare.
 // Cine nu s-a autentificat e trimis la login.php.
 pornesteSesiunea();
 
@@ -236,7 +236,7 @@ Apare și `PHPSESSID`. Un script XSS ar putea-o citi și trimite oriunde.
 Modificați funcția din `parti/functii.php`:
 
 ```php
-// Lab 10: pornește sesiunea, cu un cookie pe care JavaScript nu îl poate citi
+// Lab 10: porneste sesiunea, cu un cookie pe care JavaScript nu il poate citi
 function pornesteSesiunea()
 {
     session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);

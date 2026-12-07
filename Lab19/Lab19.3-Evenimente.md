@@ -31,7 +31,7 @@ Regula: HTML-ul arată tot, iar JavaScript-ul ascunde și adaugă butonul. Făr�
 În `site.js`:
 
 ```js
-// Lab 19: „Citește mai mult” pe pagina principală
+// Lab 19: „Citeste mai mult” pe pagina principala
 const butonDespre = document.querySelector('#buton-despre');
 const despreMaiMult = document.querySelector('#despre-mai-mult');
 if (butonDespre && despreMaiMult) {

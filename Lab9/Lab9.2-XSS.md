@@ -61,7 +61,7 @@ Soluția: înainte de a pune un text în HTML, transformați caracterele care au
 PHP are o funcție care face asta: `htmlspecialchars`. Numele e lung și se folosește peste tot, așa că adăugați în `parti/functii.php` o funcție cu nume scurt:
 
 ```php
-// Lab 9: textul venit de la vizitator, făcut sigur pentru HTML
+// Lab 9: textul venit de la vizitator, facut sigur pentru HTML
 function e($text)
 {
     return htmlspecialchars($text);

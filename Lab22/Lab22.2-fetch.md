@@ -51,7 +51,7 @@ Sub câmpul de dată din `rezervare.php`, un loc pentru mesaj:
 În `site.js`:
 
 ```js
-// Lab 22: locurile libere din ziua aleasă, cerute serverului fără reîncărcarea paginii
+// Lab 22: locurile libere din ziua aleasa, cerute serverului fara reincarcarea paginii
 const campData = document.querySelector('#data');
 const locuriLibere = document.querySelector('#locuri-libere');
 if (campData && locuriLibere) {

@@ -51,9 +51,9 @@ sudo apt-get update
 sudo apt-get install -y nginx php-fpm php-cli php-mbstring
 sudo service php8.3-fpm start
 mkdir -p ~/site
-# ... aici scriptul creează fișierele site-ului ...
+# ... aici scriptul creeaza fisierele site-ului ...
 chmod o+x ~
-sudo tee /etc/nginx/sites-available/default  # aceeași configurație ca în Laboratorul 7
+sudo tee /etc/nginx/sites-available/default  # aceeasi configuratie ca in Laboratorul 7
 sudo nginx -t
 sudo service nginx restart
 ```

@@ -42,7 +42,7 @@ Fiecare formular de ștergere primește numele produsului, ca mesajul să spună
 În `css/stil.css`:
 
 ```css
-/* Lab 21: confirmarea ștergerii */
+/* Lab 21: confirmarea stergerii */
 dialog {
     max-width: 420px;
     padding: 24px;
@@ -67,7 +67,7 @@ button.secundar {
 În `site.js`:
 
 ```js
-// Lab 21: confirmarea ștergerii unui produs, cu un mesaj în pagină
+// Lab 21: confirmarea stergerii unui produs, cu un mesaj in pagina
 const dialogStergere = document.querySelector('#confirmare-stergere');
 if (dialogStergere) {
     let formularDeTrimis = null;

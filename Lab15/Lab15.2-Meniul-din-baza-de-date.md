@@ -21,7 +21,7 @@ $produse = db()->query(
      ORDER BY c.id, p.nume'
 )->fetchAll();
 
-// Grupăm produsele pe categorii: ['Cafea' => [...], 'Deserturi' => [...]]
+// Grupam produsele pe categorii: ['Cafea' => [...], 'Deserturi' => [...]]
 $categorii = [];
 foreach ($produse as $produs) {
     $categorii[$produs['categorie']][] = $produs;
@@ -117,7 +117,7 @@ Deschideți `http://IP:PORT_SITE/meniu.php`.
 Reparați funcția `pret()` din `parti/functii.php`:
 
 ```php
-// Prețul afișat: 12 -> "12 lei"; fără preț -> "-"
+// Pretul afisat: 12 -> "12 lei"; fara pret -> "-"
 // Lab 15: din MySQL vine textul "12.00" -> "12 lei"; "12.50" -> "12,50 lei"
 function pret($lei)
 {

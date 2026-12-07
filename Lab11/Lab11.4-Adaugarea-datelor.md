@@ -9,7 +9,7 @@ Comenzile lungi se scriu greu direct în `mysql>`: o greșeală pe rândul 5 în
 În VS Code, creați folderul `sql` în folderul personal și fișierul `~/sql/meniu.sql`:
 
 ```sql
--- Restul meniului cafenelei. Espresso e deja în tabel.
+-- Restul meniului cafenelei. Espresso e deja in tabel.
 INSERT INTO produse (nume, pret, pret_mare) VALUES
     ('Cappuccino', 12, 15),
     ('Latte', 13, 16),

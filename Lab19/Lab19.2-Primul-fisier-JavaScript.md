@@ -8,7 +8,7 @@ Ca CSS-ul, JavaScript-ul stă într-un fișier separat, inclus în toate paginil
 
 ```js
 // JavaScript-ul site-ului Boabe
-// Fiecare bucată verifică întâi dacă elementele ei există pe pagina curentă.
+// Fiecare bucata verifica intai daca elementele ei exista pe pagina curenta.
 
 console.log('site.js a pornit');
 ```
@@ -47,10 +47,10 @@ Cu `defer`, browserul descarcă fișierul în paralel, dar îl rulează abia **d
 Pe pagina de contact, programul are două rânduri: „Luni - Vineri” și „Sâmbătă - Duminică”. Faceți rândul valabil azi să iasă în evidență. Adăugați în `site.js`:
 
 ```js
-// Lab 19: ziua de azi, evidențiată în programul de pe pagina de contact
+// Lab 19: ziua de azi, evidentiata in programul de pe pagina de contact
 const programul = document.querySelectorAll('#program li');
 if (programul.length === 2) {
-    const zi = new Date().getDay(); // 0 = duminică, 1 = luni, ..., 6 = sâmbătă
+    const zi = new Date().getDay(); // 0 = duminica, 1 = luni, ..., 6 = sambata
     const esteWeekend = zi === 0 || zi === 6;
     if (esteWeekend) {
         programul[1].classList.add('azi');

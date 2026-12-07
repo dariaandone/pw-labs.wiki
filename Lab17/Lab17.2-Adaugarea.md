@@ -7,8 +7,8 @@
 Același formular îl veți folosi și la modificare, în pagina 3. Și validarea e aceeași. O scrieți o singură dată, ca funcție, în `parti/functii.php`:
 
 ```php
-// Lab 17: verifică datele unui produs trimise din formular.
-// Întoarce valorile curățate și erorile, câte una pentru fiecare câmp greșit.
+// Lab 17: verifica datele unui produs trimise din formular.
+// Intoarce valorile curatate si erorile, cate una pentru fiecare camp gresit.
 function verificaProdus($date, $categorii)
 {
     $produs = [
@@ -57,8 +57,8 @@ Creați `parti/formular-produs.php`:
 
 ```php
 <?php
-// Lab 17: formularul unui produs, folosit la adăugare și la modificare.
-// Pagina care îl include stabilește $produs, $erori, $categorii și $textButon.
+// Lab 17: formularul unui produs, folosit la adaugare si la modificare.
+// Pagina care il include stabileste $produs, $erori, $categorii si $textButon.
 ?>
 <?php if (count($erori) > 0): ?>
         <p class="erori">Produsul nu a fost salvat. Corectați câmpurile marcate.</p>
@@ -131,7 +131,7 @@ Creați `parti/formular-produs.php`:
 require '../parti/functii.php';
 require '../parti/doar-admin.php';
 
-// Categoriile, ca listă id => nume: [1 => 'Cafea', 2 => 'Deserturi', ...]
+// Categoriile, ca lista id => nume: [1 => 'Cafea', 2 => 'Deserturi', ...]
 $categorii = db()->query('SELECT id, nume FROM categorii ORDER BY id')->fetchAll(PDO::FETCH_KEY_PAIR);
 
 // Formularul gol, la prima deschidere

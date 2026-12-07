@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $numeUtilizator = trim($_POST['utilizator'] ?? '');
     $parola = $_POST['parola'] ?? '';
 
-    // Lab 18: căutăm utilizatorul în baza de date
+    // Lab 18: cautam utilizatorul in baza de date
     $cerere = db()->prepare(
         'SELECT id, nume_utilizator, parola_hash FROM utilizatori WHERE nume_utilizator = :nume'
     );

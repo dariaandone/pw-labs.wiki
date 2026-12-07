@@ -41,7 +41,7 @@ Locul comenzii, înainte de „Prețurile includ TVA”:
 În `site.js`, aceeași regulă ca `pret()` din [Lab 15.2](Lab15.2-Meniul-din-baza-de-date):
 
 ```js
-// Lab 21: prețul afișat, ca funcția pret() din PHP: 12 -> "12 lei", 12.5 -> "12,50 lei"
+// Lab 21: pretul afisat, ca functia pret() din PHP: 12 -> "12 lei", 12.5 -> "12,50 lei"
 function formateazaPret(lei) {
     return lei.toFixed(2).replace('.', ',').replace(',00', '') + ' lei';
 }
@@ -59,7 +59,7 @@ if (sectiuneComanda) {
     const totalComanda = document.querySelector('#total-comanda');
     let total = 0;
 
-    // O coloană nouă în fiecare tabel, cu un buton pe fiecare rând
+    // O coloana noua in fiecare tabel, cu un buton pe fiecare rand
     document.querySelectorAll('main thead tr').forEach(function (rand) {
         const cap = document.createElement('th');
         cap.textContent = 'Comandă';

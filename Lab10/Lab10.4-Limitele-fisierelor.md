@@ -35,7 +35,7 @@ Creați, în folderul personal (**nu** în `~/site`), fișierul `~/genereaza.php
 
 ```php
 <?php
-// Scrie 300 000 de rezervări de test, toate pe 1 iunie 2027
+// Scrie 300 000 de rezervari de test, toate pe 1 iunie 2027
 $iesire = fopen('php://stdout', 'w');
 for ($i = 1; $i <= 300000; $i++) {
     fputcsv($iesire, ['2026-01-01 10:00:00', '2027-06-01', '18:00', 2, 'interior',

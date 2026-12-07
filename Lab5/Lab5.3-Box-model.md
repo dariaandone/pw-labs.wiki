@@ -68,9 +68,9 @@ Proprietățile cu patru laturi se pot scrie în mai multe feluri:
 
 ```css
 padding: 12px;              /* toate laturile */
-padding: 12px 24px;         /* sus și jos 12, stânga și dreapta 24 */
-padding: 4px 8px 12px 16px; /* sus, dreapta, jos, stânga: ca acele ceasornicului */
-padding-top: 4px;           /* o singură latură */
+padding: 12px 24px;         /* sus si jos 12, stanga si dreapta 24 */
+padding: 4px 8px 12px 16px; /* sus, dreapta, jos, stanga: ca acele ceasornicului */
+padding-top: 4px;           /* o singura latura */
 ```
 
 ## 4. Lățimea conținutului

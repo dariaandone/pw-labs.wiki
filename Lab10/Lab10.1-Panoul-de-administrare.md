@@ -16,7 +16,7 @@ Creați `admin/rezervari.php`:
 <?php
 require '../parti/functii.php';
 
-// 1. Citim toate rezervările din fișier
+// 1. Citim toate rezervarile din fisier
 $rezervari = [];
 if (file_exists(FISIER_REZERVARI)) {
     $fisier = fopen(FISIER_REZERVARI, 'r');
@@ -135,7 +135,7 @@ Pentru că programul doar le-a copiat din `$_POST`. Ele au fost scrise de un viz
 Proprietarul vrea să vadă doar rezervările dintr-o anumită zi. Adăugați, înainte de `$titlu = ...`:
 
 ```php
-// 2. Păstrăm doar ziua aleasă, dacă s-a ales una
+// 2. Pastram doar ziua aleasa, daca s-a ales una
 $zi = $_GET['zi'] ?? '';
 if ($zi !== '') {
     $dinZiua = [];
@@ -174,7 +174,7 @@ Sub formular, afișați câte rezervări sunt și câte persoane vin în total. 
 Înainte de `$titlu = ...`:
 
 ```php
-// 3. Câte persoane vin în total
+// 3. Cate persoane vin in total
 $totalPersoane = 0;
 foreach ($rezervari as $r) {
     $totalPersoane += $r[3];

@@ -34,7 +34,7 @@ Un vizitator nu are ce face cu o pagină goală. Nici nu știe dacă a greșit e
 În `parti/functii.php`, puneți crearea conexiunii într-un bloc `try`. Funcția `db()` devine:
 
 ```php
-// Lab 15: conexiunea la baza de date, creată o singură dată pe pagină
+// Lab 15: conexiunea la baza de date, creata o singura data pe pagina
 function db()
 {
     static $pdo = null;
@@ -51,7 +51,7 @@ function db()
                 ]
             );
         } catch (PDOException $eroare) {
-            // Detaliile merg în jurnal, vizitatorul primește un mesaj scurt
+            // Detaliile merg in jurnal, vizitatorul primeste un mesaj scurt
             error_log('Conectarea la MySQL a eșuat: ' . $eroare->getMessage());
             http_response_code(503);
             exit('Site-ul nu este disponibil acum. Reveniți în câteva minute.');

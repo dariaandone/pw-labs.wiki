@@ -13,16 +13,16 @@ Ideea: o funcție generală primește formularul și un obiect cu câte o regul�
 ## 2. Funcția generală
 
 ```js
-// Lab 20: verifică un formular după un set de reguli, câmp cu câmp.
+// Lab 20: verifica un formular dupa un set de reguli, camp cu camp.
 // reguli = { idCamp: function (valoare) { return 'mesajul de eroare' sau ''; } }
 function activeazaValidarea(formular, reguli) {
-    // Mesajele noastre le înlocuiesc pe cele ale browserului
+    // Mesajele noastre le inlocuiesc pe cele ale browserului
     formular.noValidate = true;
 
     for (const id in reguli) {
         const camp = formular.querySelector('#' + id);
 
-        // După ce vizitatorul a părăsit câmpul o dată, verificăm la fiecare tastă
+        // Dupa ce vizitatorul a parasit campul o data, verificam la fiecare tasta
         camp.addEventListener('blur', function () {
             camp.dataset.atins = 'da';
             arataEroare(camp, reguli[id](camp.value));
@@ -68,7 +68,7 @@ function activeazaValidarea(formular, reguli) {
 Regulile sunt cele din `rezerva.php` ([Lab 9.3](Lab9.3-Validare-pe-server)), scrise în JavaScript:
 
 ```js
-// Lab 20: data de azi, după calendarul vizitatorului, în formatul 2026-12-07
+// Lab 20: data de azi, dupa calendarul vizitatorului, in formatul 2026-12-07
 function dataDeAzi() {
     const acum = new Date();
     const luna = String(acum.getMonth() + 1).padStart(2, '0');
@@ -76,7 +76,7 @@ function dataDeAzi() {
     return `${acum.getFullYear()}-${luna}-${zi}`;
 }
 
-// Lab 20: regulile formularului de rezervare, aceleași ca în rezerva.php
+// Lab 20: regulile formularului de rezervare, aceleasi ca in rezerva.php
 const formularRezervare = document.querySelector('#formular-rezervare');
 if (formularRezervare) {
     activeazaValidarea(formularRezervare, {

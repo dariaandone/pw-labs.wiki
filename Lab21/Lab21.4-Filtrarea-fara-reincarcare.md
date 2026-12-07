@@ -13,7 +13,7 @@ Pentru un meniu de câteva produse, toate sunt deja pe pagină. JavaScript-ul le
 Pe server, MySQL găsea „Brioșă” și când căutați `briosa` ([Lab 12.2](Lab12.2-Filtrare)). În JavaScript, `'Brioșă'.includes('briosa')` e `false`. Trebuie să simplificați textul întâi. În `site.js`:
 
 ```js
-// Lab 21: textul fără diacritice și cu litere mici: „Brioșă” -> „briosa”
+// Lab 21: textul fara diacritice si cu litere mici: „Briosa” -> „briosa”
 function simplifica(text) {
     return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
@@ -38,7 +38,7 @@ function simplifica(text) {
 În `site.js`:
 
 ```js
-// Lab 21: căutarea din meniu filtrează rândurile în timp ce scrieți
+// Lab 21: cautarea din meniu filtreaza randurile in timp ce scrieti
 const campCautare = document.querySelector('#q');
 const niciunRezultat = document.querySelector('#niciun-rezultat');
 if (campCautare && niciunRezultat) {

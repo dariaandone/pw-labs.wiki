@@ -20,14 +20,14 @@ Creați `admin/disponibil.php`:
 
 ```php
 <?php
-// Lab 22: schimbă disponibilitatea unui produs. Primește și trimite JSON.
+// Lab 22: schimba disponibilitatea unui produs. Primeste si trimite JSON.
 // Cerere: POST {"id": 3, "disponibil": false}
 require '../parti/functii.php';
 pornesteSesiunea();
 
 header('Content-Type: application/json; charset=utf-8');
 
-// Fără autentificare: 401 și un răspuns JSON, nu o redirecționare spre login.php
+// Fara autentificare: 401 si un raspuns JSON, nu o redirectionare spre login.php
 if (empty($_SESSION['utilizator_id'])) {
     http_response_code(401);
     echo json_encode(['eroare' => 'Nu sunteți autentificat.'], JSON_UNESCAPED_UNICODE);
@@ -54,7 +54,7 @@ if (!is_int($id) || !is_bool($disponibil)) {
 $cerere = db()->prepare('UPDATE produse SET disponibil = :disponibil WHERE id = :id');
 $cerere->execute(['disponibil' => $disponibil ? 1 : 0, 'id' => $id]);
 
-// rowCount() e 0 și dacă valoarea era deja aceeași, deci verificăm că produsul există
+// rowCount() e 0 si daca valoarea era deja aceeasi, deci verificam ca produsul exista
 $verificare = db()->prepare('SELECT disponibil FROM produse WHERE id = :id');
 $verificare->execute(['id' => $id]);
 $produs = $verificare->fetch();
@@ -102,7 +102,7 @@ Fără JavaScript, celula arată ca înainte: `da` sau `nu`.
 În `site.js`:
 
 ```js
-// Lab 22: disponibilitatea unui produs, schimbată din panou fără reîncărcare
+// Lab 22: disponibilitatea unui produs, schimbata din panou fara reincarcare
 document.querySelectorAll('td.disponibil').forEach(function (celula) {
     const caseta = document.createElement('input');
     caseta.type = 'checkbox';
@@ -124,7 +124,7 @@ document.querySelectorAll('td.disponibil').forEach(function (celula) {
             }
             caseta.checked = date.disponibil;
         } catch (eroare) {
-            // Modificarea nu a ajuns în baza de date: caseta revine cum era
+            // Modificarea nu a ajuns in baza de date: caseta revine cum era
             caseta.checked = !caseta.checked;
             alertaPanou('Nu s-a putut salva: ' + eroare.message);
         } finally {
@@ -133,7 +133,7 @@ document.querySelectorAll('td.disponibil').forEach(function (celula) {
     });
 });
 
-// Lab 22: un mesaj de eroare în panou, deasupra tabelului
+// Lab 22: un mesaj de eroare in panou, deasupra tabelului
 function alertaPanou(text) {
     let mesaj = document.querySelector('#mesaj-panou');
     if (!mesaj) {

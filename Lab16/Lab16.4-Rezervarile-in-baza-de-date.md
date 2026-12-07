@@ -18,7 +18,7 @@ Deschideți `rezerva.php`. Pașii 1–3 (citirea datelor, verificarea, erorile c
 Înlocuiți pasul 4, de la `// 4. Datele sunt bune...` până la `fclose($fisier);`, cu:
 
 ```php
-// 4. Datele sunt bune: le salvăm în baza de date (Lab 16)
+// 4. Datele sunt bune: le salvam in baza de date (Lab 16)
 $cerere = db()->prepare(
     'INSERT INTO rezervari (data, ora, persoane, zona, nume, telefon, email, ocazie, mesaj, newsletter)
      VALUES (:data, :ora, :persoane, :zona, :nume, :telefon, :email, :ocazie, :mesaj, :newsletter)'
@@ -83,7 +83,7 @@ E cu 2 ore în urmă iarna, sau cu 3 ore vara. `creata_la` primește `CURRENT_TI
 Faceți MySQL să folosească, pentru conexiunea site-ului, același fus orar ca PHP. În `parti/functii.php`, în funcția `db()`, imediat după blocul `try ... catch`:
 
 ```php
-        // Lab 16: MySQL folosește același fus orar ca PHP: +02:00 iarna, +03:00 vara
+        // Lab 16: MySQL foloseste acelasi fus orar ca PHP: +02:00 iarna, +03:00 vara
         $pdo->exec("SET time_zone = '" . date('P') . "'");
 ```
 

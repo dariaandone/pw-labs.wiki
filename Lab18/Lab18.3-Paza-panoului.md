@@ -8,11 +8,11 @@
 
 ```php
 <?php
-// Se include la începutul fiecărei pagini de administrare.
+// Se include la inceputul fiecarei pagini de administrare.
 // Cine nu s-a autentificat e trimis la login.php.
 pornesteSesiunea();
 
-// Lab 18: în sesiune stă id-ul utilizatorului autentificat
+// Lab 18: in sesiune sta id-ul utilizatorului autentificat
 if (empty($_SESSION['utilizator_id'])) {
     header('Location: login.php');
     exit;

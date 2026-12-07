@@ -30,7 +30,7 @@ pdo_mysql
 Programul are nevoie de numele bazei, de utilizator și de parolă. Le puneți lângă hash-ul parolei de administrator, în `parti/config.php`. Adăugați la sfârșitul fișierului:
 
 ```php
-// Lab 15: conectarea la MySQL, cu utilizatorul aplicației din Lab 14.3
+// Lab 15: conectarea la MySQL, cu utilizatorul aplicatiei din Lab 14.3
 const DB_NUME = 'cafenea';
 const DB_UTILIZATOR = 'boabe_app';
 const DB_PAROLA = 'Cafea-Buna-2026';
@@ -43,7 +43,7 @@ Utilizatorul e `boabe_app`, nu `root`: în [Lab 14.3](Lab14.3-Utilizatorul-aplic
 Adăugați la sfârșitul fișierului `parti/functii.php`:
 
 ```php
-// Lab 15: conexiunea la baza de date, creată o singură dată pe pagină
+// Lab 15: conexiunea la baza de date, creata o singura data pe pagina
 function db()
 {
     static $pdo = null;

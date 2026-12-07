@@ -18,7 +18,7 @@ Acum scrieți coloana a doua.
 Înlocuiți partea cu `print_r` din `rezerva.php` (păstrați `require` și verificarea metodei de la început) cu:
 
 ```php
-// 1. Citim datele. Dacă un câmp lipsește, ?? pune în loc un text gol.
+// 1. Citim datele. Daca un camp lipseste, ?? pune in loc un text gol.
 $nume     = trim($_POST['nume'] ?? '');
 $telefon  = trim($_POST['telefon'] ?? '');
 $email    = trim($_POST['email'] ?? '');
@@ -38,7 +38,7 @@ Ultima linie folosește operatorul `? :`, un `if` scurt: „dacă e bifată căs
 Ideea: porniți cu o listă goală de erori și adăugați câte un mesaj pentru fiecare regulă încălcată.
 
 ```php
-// 2. Verificăm fiecare câmp, cu aceleași reguli ca în formular
+// 2. Verificam fiecare camp, cu aceleasi reguli ca in formular
 $erori = [];
 
 if ($nume === '' || mb_strlen($nume) > 100) {
@@ -148,7 +148,7 @@ if (mb_strlen($mesaj) > 500) {
 Ștergeți `print_r`-ul de test și adăugați după reguli:
 
 ```php
-// 3. Date greșite: afișăm erorile și ne oprim
+// 3. Date gresite: afisam erorile si ne oprim
 if (count($erori) > 0) {
     http_response_code(422);
     $titlu = 'Rezervare | Boabe';

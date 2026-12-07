@@ -148,7 +148,7 @@ Adăugați la **începutul** fișierului `index.php`, înainte de `<!DOCTYPE htm
 ```php
 <?php
 date_default_timezone_set('Europe/Bucharest');
-$zi = date('N');     // ziua săptămânii: 1 = luni ... 7 = duminică
+$zi = date('N');     // ziua saptamanii: 1 = luni ... 7 = duminica
 $ora = date('H:i');  // ora, de exemplu 14:05
 ?>
 ```
@@ -184,7 +184,7 @@ if ($deschis) {
 Adăugați la sfârșitul lui `css/stil.css`:
 
 ```css
-/* Lab 8: deschis sau închis */
+/* Lab 8: deschis sau inchis */
 .stare {
     display: inline-block;
     padding: 4px 12px;

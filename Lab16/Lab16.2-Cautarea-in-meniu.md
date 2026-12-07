@@ -18,11 +18,11 @@ Câte condiții are `WHERE` depinde de ce a completat vizitatorul. Comanda se co
 În `meniu.php`, înlocuiți blocul care începe cu `// Lab 15: meniul vine din baza de date`, până la `// Grupăm produsele...`, cu:
 
 ```php
-// Lab 16: căutarea după nume și filtrul pe categorie, din adresă
+// Lab 16: cautarea dupa nume si filtrul pe categorie, din adresa
 $q = trim($_GET['q'] ?? '');
 $categorieAleasa = $_GET['categorie'] ?? '';
 
-// Condițiile și valorile lor se adaugă doar dacă vizitatorul a cerut ceva
+// Conditiile si valorile lor se adauga doar daca vizitatorul a cerut ceva
 $conditii = ['p.disponibil = TRUE'];
 $valori = [];
 if ($q !== '') {

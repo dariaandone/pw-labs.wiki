@@ -46,7 +46,7 @@ if (campMesaj && contorMesaj) {
 În `css/stil.css`:
 
 ```css
-/* Lab 20: validarea în timp ce scrieți */
+/* Lab 20: validarea in timp ce scrieti */
 .contor {
     display: block;
     margin-top: 0.25rem;

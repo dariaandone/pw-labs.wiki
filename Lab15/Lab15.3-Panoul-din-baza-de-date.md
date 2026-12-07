@@ -22,7 +22,7 @@ Proprietarul vrea, deocamdată, toate rezervările de azi încolo, în ordinea �
 require '../parti/functii.php';
 require '../parti/doar-admin.php';
 
-// Lab 15: rezervările de azi încolo, citite din baza de date
+// Lab 15: rezervarile de azi incolo, citite din baza de date
 $rezervari = db()->query(
     'SELECT data, ora, persoane, zona, nume, telefon, mesaj
      FROM rezervari
@@ -30,7 +30,7 @@ $rezervari = db()->query(
      ORDER BY data, ora'
 )->fetchAll();
 
-// Totalul îl calculează tot MySQL
+// Totalul il calculeaza tot MySQL
 $total = db()->query(
     'SELECT COUNT(*) AS rezervari, SUM(persoane) AS persoane
      FROM rezervari

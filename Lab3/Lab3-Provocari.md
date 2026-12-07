@@ -150,11 +150,11 @@ sudo tail -n 3 /var/log/nginx/error.log
 <summary>Soluție</summary>
 
 ```bash
-curl -kI https://localhost/admin/              # 401, Nginx: lipsește parola
-curl -I localhost/documente/                   # 403, Nginx: folder fără index
-curl -I localhost/nu-exista                    # 404, Nginx: fișierul nu există
+curl -kI https://localhost/admin/              # 401, Nginx: lipseste parola
+curl -I localhost/documente/                   # 403, Nginx: folder fara index
+curl -I localhost/nu-exista                    # 404, Nginx: fisierul nu exista
 for i in $(seq 1 5); do curl -s -o /dev/null -w "%{http_code} " localhost/cautare/; done   # 429, Nginx: limita
-curl -I localhost/indisponibil/                # 502, Nginx: serverul din spate nu răspunde
+curl -I localhost/indisponibil/                # 502, Nginx: serverul din spate nu raspunde
 ```
 
 Toate sunt generate de Nginx. La `502`, jurnalul de erori arată `connect() failed (111: Connection refused) while connecting to upstream`: Nginx funcționează, dar serverul căruia trebuia să-i trimită cererea nu există.

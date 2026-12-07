@@ -46,7 +46,7 @@ Creați `~/adauga-utilizator.php`:
 
 ```php
 <?php
-// Lab 18: adaugă un utilizator pentru panoul de administrare.
+// Lab 18: adauga un utilizator pentru panoul de administrare.
 // Rulare, din terminal: php ~/adauga-utilizator.php
 require '/home/student/site/parti/functii.php';
 

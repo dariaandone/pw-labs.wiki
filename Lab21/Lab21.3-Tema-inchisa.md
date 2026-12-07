@@ -17,7 +17,7 @@
 Tema închisă e o clasă pe `<html>`, ca `js` din [Lab 19.4](Lab19.4-Meniul-pentru-telefon). În `css/stil.css`:
 
 ```css
-/* Lab 21: tema închisă */
+/* Lab 21: tema inchisa */
 .tema-inchisa body {
     color: #efe3d6;
     background-color: #1f1712;
@@ -44,7 +44,7 @@ Tema închisă e o clasă pe `<html>`, ca `js` din [Lab 19.4](Lab19.4-Meniul-pen
 ## 3. Comutarea
 
 ```js
-// Lab 21: tema închisă, ținută minte de browser între vizite
+// Lab 21: tema inchisa, tinuta minte de browser intre vizite
 const butonTema = document.querySelector('#buton-tema');
 if (butonTema) {
     function aplicaTema(inchisa) {
@@ -84,7 +84,7 @@ Browserul are un spațiu în care un site își poate păstra mici valori, ca te
     try {
         temaSalvata = localStorage.getItem('tema');
     } catch (eroare) {
-        // Unele browsere, de exemplu în anumite ferestre private, nu dau voie
+        // Unele browsere, de exemplu in anumite ferestre private, nu dau voie
     }
     aplicaTema(temaSalvata === 'inchisa');
     butonTema.hidden = false;
@@ -96,7 +96,7 @@ Browserul are un spațiu în care un site își poate păstra mici valori, ca te
         try {
             localStorage.setItem('tema', inchisa ? 'inchisa' : 'deschisa');
         } catch (eroare) {
-            // Tema se schimbă, doar că nu va fi ținută minte
+            // Tema se schimba, doar ca nu va fi tinuta minte
         }
 ```
 

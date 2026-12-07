@@ -9,10 +9,10 @@
 În `admin/rezervari.php`, înlocuiți tot ce e între `require '../parti/doar-admin.php';` și `$titlu = ...` cu:
 
 ```php
-// Lab 16: ziua aleasă în filtru; fără filtru, ziua de azi
+// Lab 16: ziua aleasa in filtru; fara filtru, ziua de azi
 $zi = $_GET['zi'] ?? date('Y-m-d');
 
-// VARIANTA GREȘITĂ: valoarea din adresă e lipită în textul comenzii
+// VARIANTA GRESITA: valoarea din adresa e lipita in textul comenzii
 $rezervari = db()->query(
     "SELECT data, ora, persoane, zona, nume, telefon, mesaj
      FROM rezervari
@@ -106,7 +106,7 @@ Problema: comanda și valoarea sunt lipite în același text, iar MySQL nu mai �
 Înlocuiți interogarea:
 
 ```php
-// Lab 16: instrucțiune pregătită. Valoarea pleacă separat de textul comenzii.
+// Lab 16: instructiune pregatita. Valoarea pleaca separat de textul comenzii.
 $cerere = db()->prepare(
     'SELECT data, ora, persoane, zona, nume, telefon, mesaj
      FROM rezervari
@@ -148,7 +148,7 @@ Repetați atacurile de la pașii 2 și 3.
 Instrucțiunile pregătite opresc atacul. Validarea din [Lab 9.3](Lab9.3-Validare-pe-server) rămâne necesară, ca programul să primească doar valori care au sens. Înlocuiți linia cu `$zi = ...`:
 
 ```php
-// Lab 16: ziua aleasă în filtru; fără filtru sau cu o valoare greșită, ziua de azi
+// Lab 16: ziua aleasa in filtru; fara filtru sau cu o valoare gresita, ziua de azi
 $zi = $_GET['zi'] ?? '';
 if (!preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/', $zi)) {
     $zi = date('Y-m-d');

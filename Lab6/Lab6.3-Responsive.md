@@ -58,7 +58,7 @@ O **media query** aplică reguli doar când ecranul îndeplinește o condiție:
 
 ```css
 @media (max-width: 600px) {
-    /* reguli aplicate doar când fereastra are cel mult 600 de pixeli */
+    /* reguli aplicate doar cand fereastra are cel mult 600 de pixeli */
 }
 ```
 

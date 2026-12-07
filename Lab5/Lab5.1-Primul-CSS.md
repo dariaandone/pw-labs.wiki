@@ -9,15 +9,15 @@ HTML spune **ce** este în pagină. CSS (Cascading Style Sheets) spune **cum ara
 Există trei locuri:
 
 ```html
-<!-- 1. În atributul style al unui element -->
+<!-- 1. In atributul style al unui element -->
 <h1 style="color: brown;">Boabe</h1>
 
-<!-- 2. Într-un element <style>, în <head> -->
+<!-- 2. Intr-un element <style>, in <head> -->
 <style>
     h1 { color: brown; }
 </style>
 
-<!-- 3. Într-un fișier separat, legat din <head> -->
+<!-- 3. Intr-un fisier separat, legat din <head> -->
 <link rel="stylesheet" href="css/stil.css">
 ```
 

@@ -20,7 +20,7 @@ require '../parti/doar-admin.php';
 
 $categorii = db()->query('SELECT id, nume FROM categorii ORDER BY id')->fetchAll(PDO::FETCH_KEY_PAIR);
 
-// Ce produs modificăm: id-ul vine din adresă, produs-modifica.php?id=3
+// Ce produs modificam: id-ul vine din adresa, produs-modifica.php?id=3
 $id = $_GET['id'] ?? '';
 $produs = false;
 if (ctype_digit($id)) {

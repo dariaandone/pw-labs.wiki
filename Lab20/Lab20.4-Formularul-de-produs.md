@@ -35,7 +35,7 @@ Adăugați și:
 În `site.js`, regulile din `verificaProdus()`, scrise în JavaScript:
 
 ```js
-// Lab 20: regulile formularului de produs din panou, aceleași ca în verificaProdus()
+// Lab 20: regulile formularului de produs din panou, aceleasi ca in verificaProdus()
 const formularProdus = document.querySelector('#formular-produs');
 if (formularProdus) {
     const regulaPret = /^[0-9]{1,4}([.,][0-9]{1,2})?$/;

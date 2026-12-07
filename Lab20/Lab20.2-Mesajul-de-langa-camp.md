@@ -39,7 +39,7 @@ input[aria-invalid="true"] {
 În `js/site.js`:
 
 ```js
-// Lab 20: afișează sau șterge mesajul de eroare de lângă un câmp
+// Lab 20: afiseaza sau sterge mesajul de eroare de langa un camp
 function arataEroare(camp, text) {
     const loc = document.querySelector('#eroare-' + camp.id);
     if (loc) {
@@ -56,7 +56,7 @@ Cu text gol, mesajul dispare și câmpul nu mai e marcat. `aria-invalid` îi spu
 Adăugați, tot în `site.js`:
 
 ```js
-// Lab 20: telefonul, verificat în timp ce scrieți
+// Lab 20: telefonul, verificat in timp ce scrieti
 const campTelefon = document.querySelector('#telefon');
 if (campTelefon) {
     function verificaTelefon() {

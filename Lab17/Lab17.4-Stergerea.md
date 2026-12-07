@@ -11,7 +11,7 @@ Pagina nu afișează nimic. Șterge și trimite browserul înapoi la listă:
 require '../parti/functii.php';
 require '../parti/doar-admin.php';
 
-// Lab 17: ștergerea se face doar cu POST
+// Lab 17: stergerea se face doar cu POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     exit('Folosiți butonul Șterge din lista de produse.');

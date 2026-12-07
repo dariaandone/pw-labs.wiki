@@ -98,7 +98,7 @@ $q = trim($_GET['q'] ?? '');
 Adăugați în `parti/functii.php` o funcție care păstrează doar produsele al căror nume conține textul căutat:
 
 ```php
-// Lab 9: produsele al căror nume conține textul căutat
+// Lab 9: produsele al caror nume contine textul cautat
 function cauta($produse, $text)
 {
     $gasite = [];

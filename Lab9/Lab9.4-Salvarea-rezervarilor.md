@@ -17,7 +17,7 @@ PHP are funcții gata făcute pentru CSV: `fputcsv` scrie o linie, `fgetcsv` cit
 În `rezerva.php`, înlocuiți `echo 'Datele sunt corecte.';` cu:
 
 ```php
-// 4. Datele sunt bune: adăugăm un rând la sfârșitul fișierului
+// 4. Datele sunt bune: adaugam un rand la sfarsitul fisierului
 $rand = [date('Y-m-d H:i:s'), $data, $ora, $persoane, $zona, $nume, $telefon, $email, $ocazie, $mesaj, $newsletter];
 
 $fisier = fopen('rezervari.csv', 'a');
@@ -112,7 +112,7 @@ Rezultatul: `drwxrwx--- student www-data`. Voi și PHP puteți scrie în folder,
 Calea fișierului o puneți **o singură dată**, în `parti/functii.php`, ca **constantă**, o valoare care nu se schimbă:
 
 ```php
-// Lab 9: fișierul cu rezervări, în afara folderului site-ului
+// Lab 9: fisierul cu rezervari, in afara folderului site-ului
 const FISIER_REZERVARI = '/home/student/date/rezervari.csv';
 ```
 
@@ -155,7 +155,7 @@ Ați văzut întrebarea în [Lab 7.3](Lab7.3-GET-si-POST). Atunci nu avea consec
 Soluția standard: după ce salvează, programul nu afișează nimic, ci trimite browserul la altă pagină. Înlocuiți `echo 'Rezervarea a fost salvată.';` cu:
 
 ```php
-// 5. Trimitem browserul la pagina de mulțumire (Post/Redirect/Get)
+// 5. Trimitem browserul la pagina de multumire (Post/Redirect/Get)
 header('Location: multumim.php');
 exit;
 ```
@@ -180,7 +180,7 @@ Verificați: trimiteți o rezervare, apăsați F5 de câteva ori, apoi `wc -l ~/
 
 ```php
 <?php
-// Primește formularul de rezervare: verifică datele, le salvează, trimite la pagina de mulțumire
+// Primeste formularul de rezervare: verifica datele, le salveaza, trimite la pagina de multumire
 require 'parti/functii.php';
 
 // Aici se ajunge doar prin trimiterea formularului
@@ -189,7 +189,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// 1. Citim datele. Dacă un câmp lipsește, ?? pune în loc un text gol.
+// 1. Citim datele. Daca un camp lipseste, ?? pune in loc un text gol.
 $nume     = trim($_POST['nume'] ?? '');
 $telefon  = trim($_POST['telefon'] ?? '');
 $email    = trim($_POST['email'] ?? '');
@@ -201,7 +201,7 @@ $ocazie   = $_POST['ocazie'] ?? '';
 $mesaj    = trim($_POST['mesaj'] ?? '');
 $newsletter = isset($_POST['newsletter']) ? 'da' : 'nu';
 
-// 2. Verificăm fiecare câmp, cu aceleași reguli ca în formular
+// 2. Verificam fiecare camp, cu aceleasi reguli ca in formular
 $erori = [];
 
 if ($nume === '' || mb_strlen($nume) > 100) {
@@ -232,7 +232,7 @@ if (mb_strlen($mesaj) > 500) {
     $erori[] = 'Mesajul poate avea cel mult 500 de caractere.';
 }
 
-// 3. Date greșite: afișăm erorile și ne oprim
+// 3. Date gresite: afisam erorile si ne oprim
 if (count($erori) > 0) {
     http_response_code(422);
     $titlu = 'Rezervare | Boabe';
@@ -253,14 +253,14 @@ if (count($erori) > 0) {
     exit;
 }
 
-// 4. Datele sunt bune: adăugăm un rând la sfârșitul fișierului
+// 4. Datele sunt bune: adaugam un rand la sfarsitul fisierului
 $rand = [date('Y-m-d H:i:s'), $data, $ora, $persoane, $zona, $nume, $telefon, $email, $ocazie, $mesaj, $newsletter];
 
 $fisier = fopen(FISIER_REZERVARI, 'a');
 fputcsv($fisier, $rand);
 fclose($fisier);
 
-// 5. Trimitem browserul la pagina de mulțumire (Post/Redirect/Get)
+// 5. Trimitem browserul la pagina de multumire (Post/Redirect/Get)
 header('Location: multumim.php');
 exit;
 ```

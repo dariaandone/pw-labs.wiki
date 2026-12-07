@@ -40,7 +40,7 @@ După o adăugare, programul trimite browserul înapoi la listă, cu Post/Redire
 Mesajul trece de la o cerere la alta prin sesiune ([Lab 10.3](Lab10.3-Sesiuni-si-autentificare)). Adăugați în `parti/functii.php`:
 
 ```php
-// Lab 17: un mesaj afișat o singură dată, pe pagina la care ajungeți după o redirecționare
+// Lab 17: un mesaj afisat o singura data, pe pagina la care ajungeti dupa o redirectionare
 function seteazaMesaj($text)
 {
     $_SESSION['mesaj'] = $text;
@@ -63,7 +63,7 @@ function preiaMesaj()
 require '../parti/functii.php';
 require '../parti/doar-admin.php';
 
-// Lab 17: toate produsele, și cele indisponibile, și cele fără categorie
+// Lab 17: toate produsele, si cele indisponibile, si cele fara categorie
 $produse = db()->query(
     'SELECT p.id, p.nume, p.pret, p.pret_mare, p.disponibil, c.nume AS categorie
      FROM produse p
