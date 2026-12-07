@@ -193,9 +193,13 @@ Sub formular:
 
 ## 5. Accesul la panou
 
-Deschideți `http://IP:PORT_SITE/admin/rezervari.php` de pe telefon, dintr-o fereastră privată sau de pe calculatorul colegului.
+Deschideți `http://IP:PORT_SITE/admin/rezervari.php` într-o fereastră de navigare privată (Incognito).
 
-Oricine știe adresa vede numele și telefoanele tuturor clienților. Panoul trebuie protejat. Dar cum știe serverul **cine** cere pagina, dacă fiecare cerere HTTP e independentă de cele dinainte? Răspunsul, în paginile următoare.
+Observați că puteți vedea numele și telefoanele clienților fără să vă autentificați. Oricine știe adresa poate face același lucru, deci panoul trebuie protejat.
+
+**Întrebare:** cum știe serverul **cine** cere pagina, dacă fiecare cerere HTTP este independentă de cele anterioare?
+
+Răspunsul îl aflați în paginile următoare, unde vorbim despre cookie-uri și sesiuni.
 
 ## Checkpoint
 

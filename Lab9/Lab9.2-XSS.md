@@ -42,7 +42,7 @@ Titlul paginii devine „Titlu modificat”. Browserul a rulat codul JavaScript 
 
 </details>
 
-Copiați adresa din bara browserului. E un link obișnuit spre site-ul cafenelei. Deschideți-l într-o fereastră privată sau trimiteți-l colegului de alături: oricine îl deschide vede pe **site-ul vostru** un mesaj pe care nu l-ați scris.
+Copiați adresa din bara browserului. E un link obișnuit spre site-ul cafenelei. Deschideți-l într-o fereastră privată: oricine ar deschide acest link ar vedea pe **site-ul vostru** un mesaj pe care nu l-ați scris.
 
 Aceasta este o vulnerabilitate **XSS** (*Cross-Site Scripting*), una dintre cele mai frecvente în aplicațiile web. Aici, scriptul doar schimbă un titlu. Dar un script care rulează în pagina voastră poate face orice poate face pagina: poate citi ce scrie vizitatorul în formular, poate trimite date în altă parte sau poate citi cookie-urile site-ului. În [Laboratorul 10](Lab10.2-Cookie-uri) veți vedea de ce cookie-urile contează.
 
