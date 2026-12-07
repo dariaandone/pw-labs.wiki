@@ -139,12 +139,9 @@ ERROR 1045 (28000): Access denied for user 'boabe_app'@'localhost' (using passwo
 <details>
 <summary>Răspuns</summary>
 
-Nu trebuie să poată fi descărcat din browser. Cât timp Nginx trimite fișierele `.php` la PHP-FPM, codul nu ajunge la vizitator. Dar o greșeală de configurare l-ar arăta pe tot, cu parola. De aceea, fișierul cu parola se pune într-un folder blocat în Nginx sau, și mai bine, în afara folderului site-ului. Tema 2 cere exact asta, la S3.
+Nu trebuie să poată fi descărcat din browser. Cât timp Nginx trimite fișierele `.php` la PHP-FPM, codul nu ajunge la vizitator. Dar o greșeală de configurare l-ar arăta pe tot, cu parola. De aceea, fișierul cu parola se pune într-un folder blocat în Nginx sau, și mai bine, în afara folderului site-ului.
 
 </details>
-
-> [!IMPORTANT]
-> În Tema 2: baza voastră se numește `app_NUME`, iar utilizatorul `NUME_app`, cu drepturi doar pe `app_NUME`. Cerința D3 cere captura cu `SHOW GRANTS`. Comenzile sunt aceleași ca mai sus.
 
 ## Checkpoint
 

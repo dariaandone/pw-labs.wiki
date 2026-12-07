@@ -136,9 +136,6 @@ meniu.php?q=%
 
 </details>
 
-> [!IMPORTANT]
-> Tema 2, cerința F2: căutare după un câmp text și filtrare după categorie, cu GET, cu parametrii vizibili în adresă. Codul de mai sus e exact modelul de care aveți nevoie.
-
 ## Checkpoint
 
 * Cum construiți un `WHERE` cu un număr variabil de condiții?

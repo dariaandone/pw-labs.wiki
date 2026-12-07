@@ -83,9 +83,6 @@ După fiecare operație, ultima cerere e un GET. Apăsați **F5**: se repetă do
 
 </details>
 
-> [!IMPORTANT]
-> Tema 2, cerința F6: captura e exact aceasta, din **Network**, cu **Preserve log**: cererea `POST` cu `302`, urmată de `GET` cu `200`.
-
 ## 4. Experiment: o categorie cu produse
 
 În Laboratorul 13 ați ales `RESTRICT` pentru ștergerea categoriilor ([Lab 13.4](Lab13.4-Stergerea-unei-categorii)). Panoul nu are încă o pagină de categorii, dar vă puteți imagina una, cu aceeași pagină de ștergere.

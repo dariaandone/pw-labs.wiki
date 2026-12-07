@@ -192,7 +192,7 @@ sudo service mysql start
 Mesajul `su: warning: cannot change directory to /nonexistent` e inofensiv: utilizatorul `mysql` nu are folder personal.
 
 > [!IMPORTANT]
-> Containerul nu are `systemd`: după o repornire a containerului, MySQL nu pornește singur. Pe mașina virtuală din Tema 2 pornește singur, ca Nginx.
+> Containerul nu are `systemd`: după o repornire a containerului, MySQL nu pornește singur.
 
 Conectați-vă din nou cu `sudo mysql` și lăsați terminalul deschis pentru pagina următoare.
 

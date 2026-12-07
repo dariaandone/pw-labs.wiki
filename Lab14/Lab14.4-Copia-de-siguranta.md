@@ -117,9 +117,6 @@ rm ~/site/cafenea.sql
 
 Copiile de siguranță stau **în afara** folderului site-ului, ca `~/date` din [Lab 9.4](Lab9.4-Salvarea-rezervarilor).
 
-> [!IMPORTANT]
-> Tema 2 cere `baza.sql`, făcut cu `mysqldump`, în arhiva predată, dar **nu** în folderul aplicației de pe server (cerința S3). Faceți exportul în folderul personal, de exemplu `sudo mysqldump app_NUME > ~/baza.sql`.
-
 ## 5. Ce urmează
 
 Baza de date e gata: tabele legate, date cu tipuri, un index, un utilizator pentru site, o copie de siguranță. Site-ul încă citește rezervările din fișierul CSV.

@@ -104,9 +104,6 @@ Comparați ce aveați la începutul Laboratorului 10 cu ce aveți acum:
 | `persoane` putea conține orice text | `TINYINT UNSIGNED`, iar validarea din PHP rămâne |
 | panoul citea tot fișierul | MySQL trimite doar ziua cerută, folosind indexul |
 
-> [!IMPORTANT]
-> În Tema 2 aveți același drum: formular → validare pe server → `INSERT` pregătit → redirecționare. Cerințele F4, F6, P1 și P2 se sprijină pe el.
-
 ## Checkpoint
 
 * Ce s-a schimbat în `rezerva.php`? Ce a rămas la fel?

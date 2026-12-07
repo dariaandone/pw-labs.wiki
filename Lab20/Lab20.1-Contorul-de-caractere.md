@@ -75,9 +75,6 @@ Doar când ieșiți din câmp. `change` apare o singură dată, când vizitatoru
 
 </details>
 
-> [!TIP]
-> Tema 2, cerința J3: contorul de caractere e una dintre funcționalitățile la alegere.
-
 ## Checkpoint
 
 * Ce conține `campMesaj.value`?

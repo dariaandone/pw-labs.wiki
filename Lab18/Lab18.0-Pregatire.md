@@ -2,7 +2,7 @@
 
 **Obiectiv:** aduceți containerul în starea de care are nevoie acest laborator. Laboratorul 18 nu depinde de laboratoarele anterioare: ajunge să urmați această pagină, chiar dacă ați lipsit data trecută sau ați primit alt container.
 
-Tema laboratorului: **Utilizatori și autentificare**. Panoul are o singură parolă, scrisă în cod, pe care o știu toți angajații. Azi fiecare angajat primește contul lui, păstrat în baza de date. Apoi legați tot ce ați învățat în Laboratoarele 15–18 de cerințele Temei 2.
+Tema laboratorului: **Utilizatori și autentificare**. Panoul are o singură parolă, scrisă în cod, pe care o știu toți angajații. Azi fiecare angajat primește contul lui, păstrat în baza de date.
 
 ## 1. Conectarea
 

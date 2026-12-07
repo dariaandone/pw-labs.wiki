@@ -155,9 +155,6 @@ Când o valoare începe să vină din altă parte decât codul vostru, verifica�
 
 </details>
 
-> [!IMPORTANT]
-> Tema 2, cerința F3: o pagină de detalii pentru fiecare înregistrare. Pagina de mai sus e modelul: `id` din adresă, `ctype_digit`, instrucțiune pregătită, `404` dacă nu există.
-
 ## Checkpoint
 
 * De ce a trebuit să adăugați coloana `descriere` cu `sudo mysql` și nu din site?

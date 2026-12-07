@@ -75,8 +75,6 @@ Reporniți JavaScript-ul: **Ctrl+Shift+P** → `Enable JavaScript`.
 
 </details>
 
-Veți folosi aceeași comandă pentru captura P1 din Tema 2: validarea pe server se verifică cu JavaScript-ul oprit.
-
 ## 5. Experiment: o greșeală
 
 Scrieți greșit numele unei variabile: `butonDespre.addEventListener` devine `butonDespr.addEventListener`. Reîncărcați.

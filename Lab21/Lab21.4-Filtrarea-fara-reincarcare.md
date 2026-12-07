@@ -89,9 +89,6 @@ Filtrarea din JavaScript lucrează doar cu ce e deja pe pagină. Pentru un catal
 
 </details>
 
-> [!TIP]
-> Tema 2, cerința J3: „căutare care filtrează lista fără reîncărcarea paginii” e una dintre funcționalitățile la alegere. Modelul e cel de mai sus.
-
 ## Checkpoint
 
 * Ce face `simplifica()`? De ce e nevoie de ea în JavaScript, dar nu și în SQL?

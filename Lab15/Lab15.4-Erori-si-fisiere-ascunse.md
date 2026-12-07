@@ -170,9 +170,6 @@ curl -I localhost/meniu.php
 
 Acum `403` pentru `config.php` și `200` pentru meniu. Paginile includ în continuare fișierele din `parti/`: `require` citește fișierul direct de pe disc, nu trece prin Nginx.
 
-> [!IMPORTANT]
-> În Tema 2, cerința S3 cere exact asta pentru folderul `inc/`: `curl -I` pe fișierul de conexiune trebuie să dea `403` sau `404`, nu `200`. Fără `^~`, fișierele `.php` din folder rămân accesibile.
-
 ## Checkpoint
 
 * Ce vede vizitatorul când MySQL e oprit? Ce vedeți voi, în jurnal?

@@ -188,7 +188,7 @@ CREATE TABLE rezervari (
 | `newsletter` `BOOLEAN` | răspunsul e da sau nu, deci adevărat sau fals |
 | `VARCHAR(255)` la e-mail | o adresă de e-mail poate fi lungă. 255 e alegerea obișnuită |
 
-Dacă ați ales altceva la o coloană, nu e neapărat greșit. Important e să știți de ce ați ales așa. În Tema 2, explicați alegerile de acest fel în raport.
+Dacă ați ales altceva la o coloană, nu e neapărat greșit. Important e să știți de ce ați ales așa.
 
 </details>
 
@@ -204,6 +204,6 @@ DESCRIBE rezervari;
 * De ce banii se păstrează în `DECIMAL`, nu în `FLOAT`?
 * În ce format se scriu datele și orele în SQL?
 * Ce face MySQL cu un text prea lung pentru coloană?
-* Ce face `ENUM`? La ce coloane din Tema 2 l-ați putea folosi?
+* Ce face `ENUM`?
 
 **Pasul următor:** [4. Adăugarea datelor](Lab11.4-Adaugarea-datelor)

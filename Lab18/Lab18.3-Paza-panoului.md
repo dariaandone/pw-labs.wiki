@@ -40,9 +40,6 @@ Doar antetele: `302`, `Location: login.php` și nimic după. Nicio bucată din p
 
 Încercați la fel `rezervari.php`, `produse.php`, `produs-modifica.php?id=1`.
 
-> [!IMPORTANT]
-> Tema 2, cerința P4: captura e exact `curl -i` pe o pagină de administrare, fără autentificare. Trebuie să se vadă `302`, `Location:` și **niciun** conținut din pagină.
-
 ## 3. Experiment: o pagină uitată
 
 Pe o aplicație adevărată, paginile de administrare se adaugă una câte una, în luni diferite. E ușor să uitați paza într-una.
@@ -117,4 +114,6 @@ Refaceți contul: `php ~/adauga-utilizator.php`, `mihai`, `Cafea-Mihai-2026`.
 * Ce face `grep -L`? Ce fișiere trebuie să afișeze?
 * De ce mai are acces un utilizator șters?
 
-**Pasul următor:** [4. De la cafenea la Tema 2](Lab18.4-De-la-cafenea-la-Tema-2)
+**Pasul următor:** [Provocări opționale](Lab18-Provocari)
+
+**Laboratorul următor:** [Laborator 19: Pregătire](Lab19.0-Pregatire)

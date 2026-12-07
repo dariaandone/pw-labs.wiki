@@ -12,7 +12,7 @@ if (!confirm('Sigur ștergeți?')) {
 }
 ```
 
-Funcționează, dar fereastra o desenează browserul: nu o puteți stiliza, butoanele se numesc „OK” și „Cancel”, iar unele browsere permit vizitatorului să le oprească pe toate. Tema 2 cere, la J2, un mesaj **în pagină**.
+Funcționează, dar fereastra o desenează browserul: nu o puteți stiliza, butoanele se numesc „OK” și „Cancel”, iar unele browsere permit vizitatorului să le oprească pe toate. Un mesaj **în pagină** se poate stiliza și arată la fel în toate browserele.
 
 ## 2. Elementul `<dialog>`
 
@@ -129,9 +129,6 @@ Nici nu e o măsură de securitate: un atacator nu trece prin butoanele voastre,
 </details>
 
 Reporniți JavaScript-ul.
-
-> [!IMPORTANT]
-> Tema 2, cerința J2: exact acest comportament. Captura: fereastra deschisă, cu butoanele **Șterge** și **Renunță**.
 
 ## Checkpoint
 

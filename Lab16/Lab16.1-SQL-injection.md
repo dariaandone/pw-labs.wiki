@@ -161,9 +161,6 @@ if (!preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/', $zi)) {
 
 „Primită de la vizitator” înseamnă `$_GET`, `$_POST`, `$_COOKIE`, dar și orice valoare scrisă cândva de un vizitator și citită apoi din baza de date. Comenzile fără nicio valoare din afară, ca meniul din [Lab 15.2](Lab15.2-Meniul-din-baza-de-date), pot rămâne cu `query`.
 
-> [!IMPORTANT]
-> Tema 2, cerința P2: toate interogările cu valori primite folosesc instrucțiuni pregătite. În raport puneți una dintre ele, ca text.
-
 ## Checkpoint
 
 * De ce a afișat `' OR '1'='1` toate rezervările?

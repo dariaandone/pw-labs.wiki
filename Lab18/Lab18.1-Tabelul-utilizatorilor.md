@@ -102,9 +102,6 @@ SELECT * FROM utilizatori;
 +----+-----------------+--------------------------------------------------------------+---------------------+
 ```
 
-> [!IMPORTANT]
-> Tema 2, cerința F5: captura e exact `SELECT * FROM` tabelul vostru de utilizatori, cu parolele ca hash.
-
 ## 4. Experiment: același nume, încă o dată
 
 Rulați din nou programul, cu numele `ioana` și altă parolă.

@@ -23,9 +23,6 @@ console.log('site.js a pornit');
 
 Reîncărcați orice pagină: în **Console** apare `site.js a pornit`.
 
-> [!NOTE]
-> Tema 2 cere ca JavaScript-ul să stea în fișiere `.js` separate, nu în atribute ca `onclick="..."` în HTML. Motivul e același ca la CSS: HTML-ul descrie conținutul, iar comportamentul stă într-un singur loc, ușor de găsit.
-
 ## 2. Experiment: fără `defer`
 
 Ștergeți `defer` și adăugați în `site.js`:

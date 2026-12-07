@@ -87,6 +87,6 @@ sudo service mysql start
 3. Un al doilea terminal pentru comenzi obișnuite.
 
 > [!TIP]
-> Comenzile SQL sunt uneori lungi. Le puteți scrie întâi într-un fișier din VS Code, de exemplu `~/sql/lab11.sql`, apoi le copiați în terminal. La final aveți toate comenzile laboratorului într-un singur loc, utile pentru Tema 2.
+> Comenzile SQL sunt uneori lungi. Le puteți scrie întâi într-un fișier din VS Code, de exemplu `~/sql/lab11.sql`, apoi le copiați în terminal. La final aveți toate comenzile laboratorului într-un singur loc, utile la recapitulare.
 
 **Pasul următor:** [1. Serverul MySQL](Lab11.1-Serverul-MySQL)

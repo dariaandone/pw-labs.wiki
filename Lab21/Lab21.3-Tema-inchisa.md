@@ -125,9 +125,6 @@ Rezolvarea e provocarea 2 a acestui laborator.
 
 </details>
 
-> [!TIP]
-> Tema 2, cerința J3: comutarea între temă deschisă și închisă e una dintre funcționalitățile la alegere.
-
 ## Checkpoint
 
 * De ce tema se pierdea la trecerea pe altă pagină?

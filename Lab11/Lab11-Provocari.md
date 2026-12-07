@@ -21,7 +21,7 @@ SHOW CREATE TABLE rezervari\G
 * **utf8mb4** e codificarea textului: UTF-8 complet, cu diacritice și emoji.
 * **utf8mb4_0900_ai_ci** e regula de comparare a textului: `ci` (*case insensitive*) înseamnă că `'Ana' = 'ana'`, iar `ai` (*accent insensitive*) înseamnă că `'ă' = 'a'`. Veți vedea efectul în [Lab 12.2](Lab12.2-Filtrare).
 
-În Tema 2, raportul cere comenzile `CREATE TABLE`: `SHOW CREATE TABLE` vi le dă exact.
+`SHOW CREATE TABLE` vă dă exact comenzile `CREATE TABLE` cu care ați crea din nou tabelul.
 
 </details>
 

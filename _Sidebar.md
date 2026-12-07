@@ -171,7 +171,6 @@
 - [1. Tabelul utilizatorilor](Lab18.1-Tabelul-utilizatorilor)
 - [2. Autentificarea cu utilizator](Lab18.2-Autentificarea-cu-utilizator)
 - [3. Paza panoului](Lab18.3-Paza-panoului)
-- [4. De la cafenea la Tema 2](Lab18.4-De-la-cafenea-la-Tema-2)
 - [Provocări](Lab18-Provocari)
 
 ## Partea 6. JavaScript (Laboratoarele 19–22)

@@ -124,16 +124,12 @@ DELETE FROM categorii WHERE nume = 'Sandvișuri';
 SELECT * FROM categorii ORDER BY id;
 ```
 
-> [!IMPORTANT]
-> În Tema 2, cerința D1 vă cere să alegeți ce se întâmplă cu înregistrările când se șterge o categorie și să explicați alegerea în raport, la „Trei decizii”. Răspunsul bun nu e o anumită variantă, ci motivul pentru care se potrivește cu datele voastre.
-
 ## Checkpoint
 
 * Ce face implicit MySQL când ștergeți o categorie care are produse?
 * Ce face `ON DELETE CASCADE`? De ce e periculos?
 * Ce face `ON DELETE SET NULL`? Ce condiție trebuie să respecte coloana?
 * Cum schimbați varianta unei chei străine?
-* Ce variantă ați alege pentru subiectul vostru din Tema 2? De ce?
 
 **Pasul următor:** [Provocări opționale](Lab13-Provocari)
 

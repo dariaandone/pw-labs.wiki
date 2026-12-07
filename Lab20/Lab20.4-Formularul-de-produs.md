@@ -71,7 +71,7 @@ Deschideți **Produse → Adaugă un produs**. Încercați un preț `abc`, apoi 
 
 ## 3. Experiment: validarea serverului
 
-Validarea din JavaScript nu înlocuiește validarea pe server. Verificați că aceasta din urmă funcționează încă, exact cum cere Tema 2 la cerința P1:
+Validarea din JavaScript nu înlocuiește validarea pe server. Verificați că aceasta din urmă funcționează încă,:
 
 1. Deschideți pagina **Adaugă un produs**.
 2. DevTools → **Ctrl+Shift+P** → `Disable JavaScript` → **Enter**.
@@ -90,9 +90,6 @@ Fără pașii 2 și 3, ar fi oprit trimiterea JavaScript-ul sau browserul, iar c
 </details>
 
 Reporniți JavaScript-ul: **Ctrl+Shift+P** → `Enable JavaScript`.
-
-> [!IMPORTANT]
-> Tema 2, cerința J1: validarea formularului de adăugare în timp ce utilizatorul scrie, cu mesaje afișate de codul vostru lângă câmp, iar validarea pe server rămâne. Aveți modelul complet: locurile `#eroare-...`, `activeazaValidarea` și regulile.
 
 ## Checkpoint
 

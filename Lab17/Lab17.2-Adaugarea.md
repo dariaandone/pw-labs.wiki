@@ -207,9 +207,6 @@ Puneți `e()` la loc. Valorile din `value` trec prin `e()` exact ca textul din p
 
 </details>
 
-> [!IMPORTANT]
-> Tema 2: P1 cere validare pe server cu mesaje care spun ce e greșit, P3 cere `htmlspecialchars` și în `value`, iar F4 cere adăugarea prin formular trimis cu POST. Captura pentru P1 se face exact ca la pasul 4.3.
-
 ## Checkpoint
 
 * De ce validarea și formularul sunt în fișiere separate, în `parti/`?

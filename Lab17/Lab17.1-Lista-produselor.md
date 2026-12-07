@@ -13,7 +13,7 @@ Patru pagini noi, toate în `admin/`, toate protejate cu `doar-admin.php`:
 | `produs-modifica.php?id=3` | formularul completat; la trimitere, `UPDATE` | GET, apoi POST |
 | `produs-sterge.php` | `DELETE`, apoi înapoi la listă | doar POST |
 
-Acesta e tiparul de bază al oricărei aplicații cu date: **listă, adăugare, modificare, ștergere**. Îl veți face întocmai în Tema 2, pentru tabelul vostru.
+Acesta e tiparul de bază al oricărei aplicații cu date: **listă, adăugare, modificare, ștergere**.
 
 ## 2. Meniul panoului
 

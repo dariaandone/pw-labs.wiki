@@ -99,9 +99,6 @@ Numele claselor sunt comune pentru toată pagina. Alegeți nume care spun **ce**
 
 </details>
 
-> [!TIP]
-> Tema 2, cerința J3: meniul pentru telefon e una dintre funcționalitățile la alegere. Dacă îl alegeți, explicați în raport și de ce meniul rămâne folosibil fără JavaScript.
-
 ## Checkpoint
 
 * De ce butonul și meniul ascuns depind de clasa `js`?
