@@ -10,7 +10,7 @@
 | `TINYINT UNSIGNED` | număr întreg mic, de la 0 la 255 | numărul de persoane |
 | `DECIMAL(6,2)` | număr cu zecimale exacte | prețuri, sume de bani |
 | `VARCHAR(n)` | text de cel mult `n` caractere | nume, e-mail |
-| `CHAR(n)` | text de exact `n` caractere | un telefon de 10 cifre |
+| `CHAR(n)` | rezervă o lungime fixă `n` și completează valorile mai scurte cu spații; nu validează singur numărul exact de caractere, lungimea o verifică PHP | un telefon de 10 cifre |
 | `DATE` | o dată: `'2026-12-24'` | data rezervării |
 | `TIME` | o oră: `'18:30'` | ora rezervării |
 | `DATETIME` | dată și oră: `'2026-12-24 18:30:00'` | când s-a făcut rezervarea |
